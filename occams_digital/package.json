@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.7"
+  },
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./src/assets/css/styles.css -o ./src/assets/css/output.css --watch"
+  },
+  "name": "digital",
+  "version": "1.0.0",
+  "description": "",
+  "main": "tailwind.config.js",
+  "devDependencies": {
+    "tailwindcss": "^4.1.10"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
