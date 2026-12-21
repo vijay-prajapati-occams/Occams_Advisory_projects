@@ -1,0 +1,332 @@
+{
+  "/ @1440": {
+    "mismatched": 6875,
+    "ratio": 0.0018,
+    "refH": 2588,
+    "curH": 2588
+  },
+  "/ @1366": {
+    "mismatched": 12880,
+    "ratio": 0.0038,
+    "refH": 2501,
+    "curH": 2501
+  },
+  "/ @1024": {
+    "mismatched": 17002,
+    "ratio": 0.007,
+    "refH": 2379,
+    "curH": 2380
+  },
+  "/ @768": {
+    "mismatched": 2168165,
+    "ratio": 0.5406,
+    "refH": 5045,
+    "curH": 2223
+  },
+  "/ @390": {
+    "mismatched": 9343,
+    "ratio": 0.0089,
+    "refH": 2700,
+    "curH": 2700
+  },
+  "/about/ @1440": {
+    "mismatched": 13253,
+    "ratio": 0.0041,
+    "refH": 2255,
+    "curH": 2255
+  },
+  "/about/ @1366": {
+    "mismatched": 35358,
+    "ratio": 0.0122,
+    "refH": 2130,
+    "curH": 2129
+  },
+  "/about/ @1024": {
+    "mismatched": 16672,
+    "ratio": 0.0055,
+    "refH": 2944,
+    "curH": 2944
+  },
+  "/about/ @768": {
+    "mismatched": 3557717,
+    "ratio": 0.7555,
+    "refH": 5923,
+    "curH": 2414
+  },
+  "/about/ @390": {
+    "mismatched": 48380,
+    "ratio": 0.0399,
+    "refH": 3109,
+    "curH": 3106
+  },
+  "/our-services/ @1440": {
+    "mismatched": 3201,
+    "ratio": 0.0008,
+    "refH": 2775,
+    "curH": 2775
+  },
+  "/our-services/ @1366": {
+    "mismatched": 53949,
+    "ratio": 0.015,
+    "refH": 2631,
+    "curH": 2631
+  },
+  "/our-services/ @1024": {
+    "mismatched": 1557935,
+    "ratio": 0.5076,
+    "refH": 2997,
+    "curH": 2355
+  },
+  "/our-services/ @768": {
+    "mismatched": 3174295,
+    "ratio": 0.74,
+    "refH": 5396,
+    "curH": 1931
+  },
+  "/our-services/ @390": {
+    "mismatched": 21318,
+    "ratio": 0.0193,
+    "refH": 2836,
+    "curH": 2836
+  },
+  "/debt-capital-advisory/ @1440": {
+    "mismatched": 7280,
+    "ratio": 0.0022,
+    "refH": 2298,
+    "curH": 2298
+  },
+  "/debt-capital-advisory/ @1366": {
+    "mismatched": 53214,
+    "ratio": 0.0169,
+    "refH": 2304,
+    "curH": 2307
+  },
+  "/debt-capital-advisory/ @1024": {
+    "mismatched": 830668,
+    "ratio": 0.2894,
+    "refH": 2803,
+    "curH": 2338
+  },
+  "/debt-capital-advisory/ @768": {
+    "mismatched": 2810455,
+    "ratio": 0.5787,
+    "refH": 6109,
+    "curH": 2696
+  },
+  "/debt-capital-advisory/ @390": {
+    "mismatched": 43325,
+    "ratio": 0.0247,
+    "refH": 4487,
+    "curH": 4490
+  },
+  "/smb-ma-and-strategic-advisory/ @1440": {
+    "mismatched": 40446,
+    "ratio": 0.0124,
+    "refH": 2262,
+    "curH": 2264
+  },
+  "/smb-ma-and-strategic-advisory/ @1366": {
+    "mismatched": 46672,
+    "ratio": 0.0154,
+    "refH": 2221,
+    "curH": 2223
+  },
+  "/smb-ma-and-strategic-advisory/ @1024": {
+    "mismatched": 828512,
+    "ratio": 0.2948,
+    "refH": 2745,
+    "curH": 2320
+  },
+  "/smb-ma-and-strategic-advisory/ @768": {
+    "mismatched": 2803799,
+    "ratio": 0.5912,
+    "refH": 5965,
+    "curH": 2596
+  },
+  "/smb-ma-and-strategic-advisory/ @390": {
+    "mismatched": 46979,
+    "ratio": 0.0271,
+    "refH": 4439,
+    "curH": 4444
+  },
+  "/principal-investing/ @1440": {
+    "mismatched": 2699,
+    "ratio": 0.0019,
+    "refH": 984,
+    "curH": 984
+  },
+  "/principal-investing/ @1366": {
+    "mismatched": 3044,
+    "ratio": 0.0024,
+    "refH": 941,
+    "curH": 941
+  },
+  "/principal-investing/ @1024": {
+    "mismatched": 12982,
+    "ratio": 0.014,
+    "refH": 907,
+    "curH": 908
+  },
+  "/principal-investing/ @768": {
+    "mismatched": 2168308,
+    "ratio": 0.726,
+    "refH": 3757,
+    "curH": 935
+  },
+  "/principal-investing/ @390": {
+    "mismatched": 14557,
+    "ratio": 0.0308,
+    "refH": 1211,
+    "curH": 1209
+  },
+  "/our-team/ @1440": {
+    "mismatched": 2713,
+    "ratio": 0.0013,
+    "refH": 1436,
+    "curH": 1436
+  },
+  "/our-team/ @1366": {
+    "mismatched": 3524,
+    "ratio": 0.0019,
+    "refH": 1357,
+    "curH": 1357
+  },
+  "/our-team/ @1024": {
+    "mismatched": 4886,
+    "ratio": 0.0038,
+    "refH": 1236,
+    "curH": 1236
+  },
+  "/our-team/ @768": {
+    "mismatched": 2171277,
+    "ratio": 0.6836,
+    "refH": 3995,
+    "curH": 1173
+  },
+  "/our-team/ @390": {
+    "mismatched": 18084,
+    "ratio": 0.0134,
+    "refH": 3381,
+    "curH": 3380
+  },
+  "/contacts/ @1440": {
+    "mismatched": 22061,
+    "ratio": 0.0084,
+    "refH": 1820,
+    "curH": 1821
+  },
+  "/contacts/ @1366": {
+    "mismatched": 10262,
+    "ratio": 0.0042,
+    "refH": 1785,
+    "curH": 1785
+  },
+  "/contacts/ @1024": {
+    "mismatched": 4407,
+    "ratio": 0.0019,
+    "refH": 2223,
+    "curH": 2223
+  },
+  "/contacts/ @768": {
+    "mismatched": 2177602,
+    "ratio": 0.5512,
+    "refH": 4969,
+    "curH": 2145
+  },
+  "/contacts/ @390": {
+    "mismatched": 19706,
+    "ratio": 0.0219,
+    "refH": 2312,
+    "curH": 2311
+  },
+  "/terms-conditions/ @1440": {
+    "mismatched": 38180,
+    "ratio": 0.0028,
+    "refH": 9441,
+    "curH": 9441
+  },
+  "/terms-conditions/ @1366": {
+    "mismatched": 91089,
+    "ratio": 0.0065,
+    "refH": 10304,
+    "curH": 10304
+  },
+  "/terms-conditions/ @1024": {
+    "mismatched": 13170,
+    "ratio": 0.0013,
+    "refH": 10165,
+    "curH": 10166
+  },
+  "/terms-conditions/ @768": {
+    "mismatched": 2168496,
+    "ratio": 0.1801,
+    "refH": 15148,
+    "curH": 12326
+  },
+  "/terms-conditions/ @390": {
+    "mismatched": 127015,
+    "ratio": 0.0173,
+    "refH": 18788,
+    "curH": 18787
+  },
+  "/privacy-policy/ @1440": {
+    "mismatched": 69153,
+    "ratio": 0.0039,
+    "refH": 12443,
+    "curH": 12443
+  },
+  "/privacy-policy/ @1366": {
+    "mismatched": 154773,
+    "ratio": 0.0089,
+    "refH": 12744,
+    "curH": 12747
+  },
+  "/privacy-policy/ @1024": {
+    "mismatched": 14340,
+    "ratio": 0.0011,
+    "refH": 12900,
+    "curH": 12901
+  },
+  "/privacy-policy/ @768": {
+    "mismatched": 2168312,
+    "ratio": 0.1534,
+    "refH": 17776,
+    "curH": 14954
+  },
+  "/privacy-policy/ @390": {
+    "mismatched": 206778,
+    "ratio": 0.0237,
+    "refH": 22396,
+    "curH": 22395
+  },
+  "/this-page-does-not-exist/ @1440": {
+    "mismatched": 3964,
+    "ratio": 0.0018,
+    "refH": 1559,
+    "curH": 1559
+  },
+  "/this-page-does-not-exist/ @1366": {
+    "mismatched": 18177,
+    "ratio": 0.0095,
+    "refH": 1406,
+    "curH": 1407
+  },
+  "/this-page-does-not-exist/ @1024": {
+    "mismatched": 8264,
+    "ratio": 0.0063,
+    "refH": 1290,
+    "curH": 1290
+  },
+  "/this-page-does-not-exist/ @768": {
+    "mismatched": 2169917,
+    "ratio": 0.6868,
+    "refH": 3974,
+    "curH": 1152
+  },
+  "/this-page-does-not-exist/ @390": {
+    "mismatched": 13447,
+    "ratio": 0.0281,
+    "refH": 1225,
+    "curH": 1223
+  }
+}

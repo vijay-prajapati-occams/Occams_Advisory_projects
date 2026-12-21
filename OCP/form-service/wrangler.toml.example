@@ -1,0 +1,22 @@
+# Copy to wrangler.toml and adjust. Deploy with: npx wrangler deploy
+name = "occams-contact-form"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+MAIL_TO = "admin@occamscapital.com"
+# Matches the WPForms notification ("Contact Form <team@occamscapital.com>").
+# The address must be on a domain verified in Resend.
+MAIL_FROM = "Contact Form <team@occamscapital.com>"
+ALLOWED_ORIGINS = "https://occamscapital.com"
+
+# Per-IP rate limit: 5 submissions per 60 seconds.
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Secrets (do not put them in this file):
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put TURNSTILE_SECRET   # optional
