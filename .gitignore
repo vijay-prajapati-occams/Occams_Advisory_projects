@@ -2,3 +2,8 @@
 !/.gitignore
 !/OCP/
 !/super_dashboard/
+!/git/
+/git/*
+!/git/mindclaire/
+!/git/occams21m/
+.DS_Store

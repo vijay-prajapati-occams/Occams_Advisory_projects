@@ -1,0 +1,12 @@
+@import 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap';
+
+.heading-2 {
+    font-size: clamp(24px,
+            calc(24px + (40 - 24) * ((100vw - 400px) / (1920 - 400))),
+            40px);
+    line-height: clamp(30px,
+            calc(30px + (48 - 30) * ((100vw - 400px) / (1920 - 400))),
+            48px);
+    font-family: inter;
+    font-weight: 600;
+}
