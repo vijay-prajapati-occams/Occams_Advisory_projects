@@ -1,0 +1,54 @@
+# Production Nginx (bare metal / VM) – HTTPS with wildcard routing.
+#
+# DNS
+#   admin.example.com        A      <server ip>        → dashboard   (TENANCY_CENTRAL_DOMAINS=admin.example.com)
+#   *.demo.example.com       A      <server ip>        → managed agency subdomains (TENANCY_BASE_DOMAIN=demo.example.com)
+#   sites.example.com        A      <server ip>        → CNAME target for custom domains (TENANCY_CNAME_TARGET)
+#
+# Certificates
+#   - Managed subdomains: ONE wildcard certificate for *.demo.example.com (DNS-01 challenge, e.g. certbot + your DNS plugin).
+#   - Custom domains: issue a certificate per VERIFIED domain (certbot --nginx -d www.agencyone.com), or put a proxy with
+#     on-demand TLS (e.g. Caddy) in front. Only request certificates for domains the dashboard shows as "Active".
+
+map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+
+server {
+    listen 80 default_server;
+    server_name _;
+    location /.well-known/acme-challenge/ { root /var/www/letsencrypt; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl default_server;
+    http2 on;
+    server_name admin.example.com *.demo.example.com;      # add verified custom domains here (or use a per-domain server block)
+
+    ssl_certificate     /etc/letsencrypt/live/demo.example.com/fullchain.pem;   # wildcard certificate
+    ssl_certificate_key /etc/letsencrypt/live/demo.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:SSL:20m;
+
+    root /var/www/travel-factory/current/public;
+    index index.php;
+    client_max_body_size 100m;
+    server_tokens off;
+
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript image/svg+xml application/xml;
+
+    location ^~ /build/   { expires 1y; add_header Cache-Control "public, immutable"; access_log off; try_files $uri =404; }
+    location ^~ /storage/ { expires 30d; add_header Cache-Control "public"; add_header X-Content-Type-Options "nosniff";
+                            add_header Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"; try_files $uri =404; }
+
+    location / { try_files $uri $uri/ /index.php?$query_string; }
+
+    location ~ \.php$ {
+        try_files $uri =404;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    location ~ /\.(?!well-known) { deny all; }
+}

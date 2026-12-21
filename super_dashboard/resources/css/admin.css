@@ -1,0 +1,220 @@
+/*
+ | Super Admin dashboard design system (Tailwind v4).
+ | A calm, dense, editorial SaaS look: warm paper canvas, ink sidebar, a single amber accent.
+ */
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@source '../js/admin';
+@source '../views/admin.blade.php';
+
+@theme {
+    --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+    /* Surfaces */
+    --color-canvas: #f6f5f1;
+    --color-surface: #ffffff;
+    --color-sunken: #f1efea;
+    --color-line: #e7e4dc;
+    --color-line-strong: #d6d2c7;
+
+    /* Text */
+    --color-ink: #14171c;
+    --color-body: #3b4048;
+    --color-muted: #717782;
+    --color-faint: #a2a7b0;
+
+    /* Sidebar */
+    --color-night: #0d1016;
+    --color-night-2: #161a22;
+    --color-night-line: #232833;
+    --color-night-text: #a9afbb;
+
+    /* Brand accent */
+    --color-brand-50: #fff8eb;
+    --color-brand-100: #feeccb;
+    --color-brand-200: #fbd88f;
+    --color-brand-300: #f6bf55;
+    --color-brand-400: #f1a628;
+    --color-brand-500: #e58f0d;
+    --color-brand-600: #c77208;
+    --color-brand-700: #9a560a;
+
+    /* Semantic */
+    --color-success: #1a8f5c;
+    --color-success-soft: #e5f5ec;
+    --color-warning: #b7791f;
+    --color-warning-soft: #fdf3dc;
+    --color-danger: #c8372d;
+    --color-danger-soft: #fdeceb;
+    --color-info: #2563c9;
+    --color-info-soft: #e8f0fd;
+    --color-violet: #6d4fc4;
+    --color-violet-soft: #efeafb;
+
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+
+    --shadow-card: 0 1px 0 rgb(20 23 28 / 0.02), 0 1px 2px rgb(20 23 28 / 0.04);
+    --shadow-pop: 0 0 0 1px rgb(20 23 28 / 0.05), 0 12px 32px -8px rgb(20 23 28 / 0.18), 0 4px 10px -4px rgb(20 23 28 / 0.08);
+    --shadow-modal: 0 0 0 1px rgb(20 23 28 / 0.06), 0 40px 80px -24px rgb(20 23 28 / 0.4);
+
+    --ease-out-soft: cubic-bezier(0.22, 0.8, 0.2, 1);
+
+    --animate-pop-in: pop-in 0.16s var(--ease-out-soft);
+    --animate-fade-in: fade-in 0.2s ease-out;
+    --animate-slide-up: slide-up 0.28s var(--ease-out-soft);
+    --animate-slide-left: slide-left 0.3s var(--ease-out-soft);
+
+    @keyframes pop-in {
+        from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes slide-up {
+        from { opacity: 0; transform: translateY(12px) scale(0.985); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes slide-left {
+        from { opacity: 0; transform: translateX(24px); }
+        to { opacity: 1; transform: none; }
+    }
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        font-feature-settings: 'ss01', 'cv11';
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        background: var(--color-canvas);
+        color: var(--color-body);
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    h1, h2, h3, h4 {
+        color: var(--color-ink);
+        letter-spacing: -0.015em;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-500);
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background: var(--color-brand-200);
+        color: var(--color-ink);
+    }
+
+    button:not(:disabled),
+    [role='button']:not(:disabled),
+    summary,
+    label[for] {
+        cursor: pointer;
+    }
+
+    /* Thin, unobtrusive scrollbars inside panels */
+    .scroll-slim {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-line-strong) transparent;
+    }
+}
+
+@layer components {
+    /* Form control baseline shared by Input / Select / Textarea components */
+    .control {
+        @apply block w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink shadow-[inset_0_1px_0_rgb(20_23_28/0.02)] transition placeholder:text-faint;
+    }
+
+    .control:hover {
+        @apply border-faint;
+    }
+
+    .control:focus {
+        @apply border-brand-500 outline-none ring-4 ring-brand-500/15;
+    }
+
+    .control:disabled {
+        @apply cursor-not-allowed bg-sunken text-muted;
+    }
+
+    .control[aria-invalid='true'] {
+        @apply border-danger ring-danger/10;
+    }
+
+    .card {
+        @apply rounded-lg border border-line bg-surface shadow-card;
+    }
+
+    .label {
+        @apply mb-1.5 block text-[13px] font-medium text-ink;
+    }
+
+    .hint {
+        @apply mt-1.5 text-xs text-muted;
+    }
+
+    .eyebrow {
+        @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+    }
+
+    .kbd {
+        @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-line-strong bg-surface px-1 font-mono text-[10px] font-medium text-muted;
+    }
+
+    .prose-admin p + p {
+        margin-top: 0.75em;
+    }
+
+    /* TipTap editor content */
+    .tiptap {
+        @apply min-h-32 px-3 py-2.5 text-sm text-ink outline-none;
+    }
+
+    .tiptap > * + * {
+        margin-top: 0.65em;
+    }
+
+    .tiptap h2 { @apply text-xl font-semibold; }
+    .tiptap h3 { @apply text-lg font-semibold; }
+    .tiptap h4 { @apply text-base font-semibold; }
+    .tiptap ul { @apply list-disc pl-5; }
+    .tiptap ol { @apply list-decimal pl-5; }
+    .tiptap a { @apply text-brand-600 underline underline-offset-2; }
+    .tiptap blockquote { @apply border-l-2 border-brand-400 pl-3 text-body italic; }
+    .tiptap p.is-editor-empty:first-child::before {
+        content: attr(data-placeholder);
+        @apply pointer-events-none float-left h-0 text-faint;
+    }
+
+    /* Drag & drop affordances (vue-draggable-plus) */
+    .drag-ghost {
+        @apply rounded-md bg-brand-50 opacity-70 ring-2 ring-brand-400;
+    }
+
+    .drag-chosen {
+        @apply shadow-pop;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

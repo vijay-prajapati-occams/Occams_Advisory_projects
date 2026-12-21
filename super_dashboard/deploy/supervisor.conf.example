@@ -1,0 +1,20 @@
+; Supervisor programs for a bare-metal deployment (Docker users get these from docker-compose.yml).
+
+[program:travel-factory-horizon]
+process_name=%(program_name)s
+command=php /var/www/travel-factory/current/artisan horizon
+autostart=true
+autorestart=true
+user=www-data
+redirect_stderr=true
+stdout_logfile=/var/log/travel-factory/horizon.log
+stopwaitsecs=3600
+
+; Scheduler: alternatively add to cron →  * * * * * cd /var/www/travel-factory/current && php artisan schedule:run >> /dev/null 2>&1
+[program:travel-factory-scheduler]
+command=php /var/www/travel-factory/current/artisan schedule:work
+autostart=true
+autorestart=true
+user=www-data
+redirect_stderr=true
+stdout_logfile=/var/log/travel-factory/scheduler.log
