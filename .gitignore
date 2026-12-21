@@ -2,4 +2,6 @@
 !/.gitignore
 !/OCP/
 !/super_dashboard/
+!/mindclaire/
+!/occams21m/
 .DS_Store
