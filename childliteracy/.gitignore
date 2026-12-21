@@ -1,0 +1,17 @@
+# Database dump (donor and user data)
+/childliteracy-db.sql
+*.sql
+!/public_html/wp-content/plugins/**/*.sql
+
+# Credentials and one-time hosting scripts
+/public_html/wp-config.php
+/public_html/create_autologin_*.php
+/public_html/.htaccess.bk
+
+# Backups and caches
+/public_html/*.zip
+/public_html/wp-content/ai1wm-backups/
+/public_html/wp-content/upgrade/
+/public_html/wp-content/upgrade-temp-backup/
+/public_html/wp-content/litespeed/
+.DS_Store

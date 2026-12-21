@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Layer_2" data-name="Layer 2" viewBox="0 0 80.5 80.5">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fa0;
+      }
+
+      .cls-1, .cls-2 {
+        fill-rule: evenodd;
+        opacity: .9;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke-width: 0px;
+      }
+
+      .cls-4 {
+        fill: #fff;
+        stroke: #9e9e9e;
+        stroke-miterlimit: 10;
+        stroke-width: .5px;
+      }
+
+      .cls-2 {
+        fill: #e29c00;
+      }
+
+      .cls-3 {
+        fill: #703500;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <rect class="cls-4" x=".25" y=".25" width="80" height="80" rx="40" ry="40"></rect>
+      <g>
+        <path class="cls-1" d="m39.36,55.9c3.82-.95,7.22-3.18,9.83-6.16-25.28-35.86-45.34,14.95-9.83,6.16"></path>
+        <path class="cls-2" d="m28.91,24.25c-.26,6.58,3.94,18.39,20.28,25.48,8.06-9.93,4.51-24.22-1.94-31.51-7.81-8.84-17.98-3.08-18.35,6.02"></path>
+        <path class="cls-3" d="m35.64,60.19c-2.71.39-2.94-1.35.1-1.94,4.04-.79,19.92-4.58,20.79-23.71.04-.91.81-1.62,1.73-1.58.91.04,1.62.81,1.58,1.73-1.6,25.33-24.13,25.5-24.2,25.51"></path>
+      </g>
+    </g>
+  </g>
+</svg>
