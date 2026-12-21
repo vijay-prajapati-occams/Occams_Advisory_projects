@@ -1,0 +1,8323 @@
+/*Start fonts*/
+
+/* Montserrat */
+/* @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100&display=swap'); */
+
+
+/* latin-ext */
+
+
+@font-face {
+    font-family: "Lato", arial, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    src: url(assets/fonts/S6uyw4BMUTPHjxAwXjeu.woff2) format('woff2');
+    unicode-range: U+0100-02AF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+    font-family: "Lato", arial, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    src: url(assets/fonts/S6uyw4BMUTPHjx4wXg.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* devanagari */
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJbecmNE.woff2) format('woff2');
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+/* latin-ext */
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJnecmNE.woff2) format('woff2');
+    unicode-range: U+0100-02AF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Lato", arial, sans-serif;
+}
+
+p {
+    color: #666666;
+    line-height: 23.8px;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+a {
+    text-decoration: none !important;
+}
+
+/*end fonts*/
+/*Start css for home page*/
+.sbam_right_box ul li {
+    list-style: none;
+}
+
+/*    .sbam_right_box ul li:before {
+        content: '✓';
+
+    }*/
+
+.sbam_right_box {
+    padding: 40px 0px;
+    border-radius: 20px 20px 20px 20px;
+    overflow: hidden;
+    border-width: 2px !important;
+    border: 0 solid #333;
+    text-decoration: none;
+    list-style-type: none !important;
+}
+
+.sbam_video_txt h2 {
+    font-size: 24px;
+    color: #666;
+    font-weight: 600;
+    text-align: center;
+    padding-top: 25px;
+}
+
+.sbam_right_box h2 {
+    font-size: 30px;
+    color: #333;
+    font-weight: 600;
+    text-align: center;
+}
+
+.sbam_right_box ul {
+    font-size: 16px;
+    color: #666;
+}
+
+
+
+.book_txt {
+    font-size: 24px;
+    color: #ee783b;
+    font-weight: 550;
+}
+
+.blog_txt {
+    font-size: 24px;
+    color: #ee783b;
+    font-weight: 550;
+}
+
+.deep_insight {
+    font-size: 36px;
+    color: #0087bd;
+    line-height: 0.9;
+}
+
+.globally {
+    font-size: 24px;
+    color: #ee783b;
+    font-weight: 550;
+}
+
+.int_srvc {
+    font-size: 36px;
+    color: #0087bd;
+    line-height: 0.9 !important;
+}
+
+.the {
+    font-size: 24px;
+    color: #ee783b;
+}
+
+.occams_way {
+    font-size: 36px;
+    color: #0087bd;
+    line-height: 0.9;
+}
+
+.client_txt {
+    font-size: 24px;
+    color: #ee783b;
+    font-weight: 550;
+}
+
+.video_txt {
+    font-size: 36px !important;
+    color: #0087bd;
+    line-height: 0.9 !important;
+    font-weight: 600;
+}
+
+.client_text {
+    font-size: 24px;
+    color: #ee783b;
+    font-weight: 550;
+}
+
+.testimonials_txt {
+    font-size: 36px;
+    color: #0087bd;
+    line-height: 0.9;
+}
+
+.world_culture_bg {
+    background-image: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/Group-58063@2x-scaled.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 200px 0px 238px 0px;
+}
+
+.wld_clt_fest {
+    text-align: center;
+}
+
+.cltr_txt h3 {
+    padding-top: 50px;
+    font-family: "Lato", arial, sans-serif;
+    font-size: 16px;
+    color: #707070;
+    font-weight: 600;
+}
+
+
+.cltr_txt h4 {
+    padding: 0px 20px;
+    font-family: "Lato", arial, sans-serif;
+    font-size: 16px;
+    color: #707070;
+    font-weight: 600;
+    line-height: 30px;
+}
+
+.home_srvc_list {
+    margin-left: -14px;
+}
+
+.home_bnr_three-colm {
+    margin-left: -46px;
+}
+
+/* .sl::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    cursor: ew-resize;
+    background: white;
+} */
+
+.slider_text h4 a {
+    font-size: 18px;
+    line-height: 20px;
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 700;
+    color: #ffffff !important;
+}
+
+.slider_text a:hover {
+    color: #ef793c !important;
+}
+
+.slider_text h4:hover {
+    color: #ef793c;
+}
+
+.slider_text hr {
+    width: 30%;
+    color: #fff;
+    height: 1px;
+    background: #fff;
+    opacity: 1;
+}
+
+.slider_text h4 {
+    font-size: 18px;
+    line-height: 20px;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700;
+    color: #ffffff !important;
+    text-shadow: 0em 0em 0.3em rgba(0, 0, 0, 0.4);
+    transition: color 300ms ease 0ms;
+}
+
+.transperent_sec {
+    position: absolute;
+    top: 35%;
+    left: 0%;
+}
+
+/*End css for home page*/
+
+/*Start css for content*/
+.spacing {
+    padding: 50px 0px;
+}
+
+.horizontal-line-white-home:after {
+    background-color: #FFF;
+    content: "";
+    display: inline-block;
+    height: 2.8px;
+    position: relative;
+    vertical-align: middle;
+    width: 13% !important;
+    margin: 11px;
+}
+
+.horizontal-line-blue-home:after {
+    background-color: #0087BD;
+    content: "";
+    display: inline-block;
+    height: 2.8px;
+    position: relative;
+    vertical-align: middle;
+    width: 13% !important;
+    margin: 11px;
+}
+
+.horizontal-line-white:after {
+    background-color: #FFF;
+    content: "";
+    display: inline-block;
+    height: 2.8px;
+    position: relative;
+    vertical-align: middle;
+    width: 8%;
+    margin: 11px;
+}
+
+.horizontal-line:after {
+    background-color: #FFF;
+    content: "";
+    display: inline-block;
+    height: 2.8px;
+    position: relative;
+    top: -2px;
+    vertical-align: middle;
+    width: 15%;
+    margin: 7px;
+}
+
+.horizontal-line-before:before {
+    background-color: #FFF;
+    content: "";
+    display: inline-block;
+    height: 1.8px;
+    position: relative;
+    vertical-align: middle;
+    width: 64% !important;
+    margin: 11px;
+}
+
+.horizontal-line-orange:after {
+    background-color: #FF6A00;
+    content: "";
+    display: inline-block;
+    height: 3px;
+    position: relative;
+    vertical-align: middle;
+    width: 16%;
+    margin: 11px;
+}
+
+.text_line:before,
+.text_line:after {
+    background-color: #FF6A00;
+    content: "";
+    display: inline-block;
+    height: 2.6px;
+    position: relative;
+    vertical-align: middle;
+    width: 4%;
+    margin: 11px;
+}
+
+.horizontal-line-blue:after {
+    background-color: #1758a8;
+    content: "";
+    display: inline-block;
+    height: 3.8px;
+    position: relative;
+    vertical-align: middle;
+    width: 16%;
+    margin: 11px;
+}
+
+.book_txt {
+    font-size: 24px;
+    color: #ee783b;
+    font-weight: 550;
+}
+
+.free_const_txt {
+    font-size: 36px;
+    color: #0087bd;
+    line-height: 0.9 !important;
+}
+
+/*End css for content*/
+/* About Us- CSS */
+.about_us {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/night-beautiful-panoramic-view-city-chongqing-china-copy-scaled.webp");
+    background-position: center;
+    color: #fff;
+    background-size: cover;
+}
+
+.about_us-mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5672.webp");
+    background-position: center;
+    color: #fff;
+    background-size: cover;
+}
+
+.get_started {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/businessman-hand-holding-e-mail-icon-contact-us-by-newsletter-email-protect-your-personal-information-from-spam-mail-customer-service-call-cente-copy-scaled.webp");
+    background-position: center;
+    padding-top: 144px;
+    padding-bottom: 144px;
+}
+
+.get_started-mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5694.webp");
+    background-position: center;
+    background-size: cover;
+
+}
+
+/* Start Contact page background */
+
+/* End Contact page Background */
+/* End About Us-Css */
+
+/*Start css for main services*/
+
+.sub_service p {
+    color: #666 !important;
+    margin: 0px;
+    border-left: none;
+    padding-right: 74px;
+}
+
+.orange_title {
+    font-family: 'Poppins';
+    font-size: 75px;
+    color: #ff6a00;
+}
+
+.blue_sub_title {
+    font-family: 'Poppins';
+    font-size: 29px;
+    color: #0087bd;
+    padding-bottom: 20px;
+}
+
+.blue_title {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: #0087bd;
+}
+
+.service_sub_title_2 {
+    font-size: 24px;
+    color: #FF6A00;
+}
+
+.spacing_column {
+    padding: 20px 0px;
+}
+
+.spacing_column {
+    padding: 10px 0px;
+}
+
+.srv_txt {
+    padding: 0px 70px;
+}
+
+.service_box h2 {
+    line-height: 18px;
+    margin: 17px -19px 17px;
+}
+
+.service_1 {
+    background-image: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Business-Services-Growth-Incubation-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_1_mobile {
+    background-image: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5678.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2 {
+    background-image: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Capital-Markets-Investment-Banking1-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_mobile {
+    background-image: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5690.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_3 {
+    background-image: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Financial-Technology-Payment-Solutions1-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_3_mobile {
+    background-image: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5685.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+
+/*End css for main services*/
+
+.sticker_slick {
+    display: none !important;
+}
+
+/*show desktop section in desktop*/
+.mobile_display_none {
+    display: block !important;
+}
+
+/*hide mobile section in desktop*/
+.mobile_display_block {
+    display: none !important;
+}
+
+.multi-level {
+    border: unset !important;
+    padding-left: 12px;
+}
+
+.mobile_menu a {
+    color: #0d0d0d;
+}
+
+.mobile_menu .navbar-nav .dropdown-menu {
+    position: static;
+    border: unset !important;
+    padding-left: 12px;
+}
+
+.mb-150 {
+    margin-bottom: 150px;
+}
+
+.p_b_m {
+    padding-bottom: 3rem !important;
+}
+
+/*Start css for mobile-view-services*/
+@media only screen and (max-width:500px) {
+    .mobile_footer_col {
+        width: 100% !important;
+        flex: none !important;
+    }
+
+    .footer h4 {
+        color: #ee783b;
+        font-weight: 700;
+        font-size: 18px;
+        font-family: "Lato", arial, sans-serif;
+        padding-top: 21px;
+    }
+
+    .p_b_m {
+        padding-bottom: 0px !important;
+    }
+
+    .title_click:after {
+        content: '' !important;
+        display: inline-block !important;
+        height: 10px !important;
+        width: 10px !important;
+        margin-top: -11px !important;
+        margin-left: 5% !important;
+        margin-right: 3rem !important;
+        vertical-align: middle !important;
+        border-right: 2px solid !important;
+        border-bottom: 2px solid !important;
+        transform: rotate(43deg) !important;
+        color: #747272 !important;
+        transition: transform .2s ease-out !important;
+    }
+
+    .mb-150 {
+        margin-bottom: unset;
+    }
+
+    .main_bnr {
+        background: unset !important;
+        padding: 0px 0px 32px 0px !important;
+    }
+
+    .display_none_mobile {
+        display: none !important;
+    }
+
+    .sub_service p {
+        color: #666 !important;
+        margin: 0px;
+        border-left: none;
+        padding-right: 0px !important;
+    }
+
+    .service_bg_1 {
+        background: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/Group-12076.png);
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .service_bg_2 {
+        background: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/Group-12076.png);
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .service_bg_3 {
+        background: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/Group-12076.png);
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .service_link_box_mobile .horizontal-line {
+        padding: 116px 6px 0px 6px;
+    }
+
+    .service_bg_1 .new-services {
+        padding-bottom: 10px;
+    }
+
+    .service_bg_2 .new-services {
+        padding-bottom: 60px;
+    }
+
+    .service_bg_3 .new-services {
+        padding-bottom: 85px;
+    }
+
+    .service_link_box_mobile {
+        padding: 0px 10px;
+        color: #fff;
+    }
+
+    .sticker {
+        display: none;
+    }
+
+    .sticker_slick {
+        display: block !important;
+    }
+
+    /*show mobile section in mobile    */
+    .mobile_display_block {
+        display: block !important;
+    }
+
+    /*hide mobile section in mobile*/
+    .mobile_display_none {
+        display: none !important;
+    }
+
+    .quizz_contant h4 {
+        font-size: 15px !important;
+        padding: 20px 25px 0px !important;
+        text-align: center;
+    }
+
+    .quizz_contant {
+        padding: unset !important;
+        text-align: left;
+    }
+
+    .quizz_box_mobile {
+        background-size: cover;
+        background-image: url(https://occamsadvisory.com/wp-content/uploads/2023/03/happy-successful-businessman.jpg) !important;
+        border-color: #FFFFFF;
+        background-repeat: no-repeat;
+    }
+
+    .quizz_box {
+        background-size: contain !important;
+        background-image: unset !important;
+        border-color: #FFFFFF;
+        background-repeat: no-repeat;
+        padding: 51px 0px !important;
+
+    }
+
+    .quizz_contant p {
+        padding: 10px 30px !important;
+        font-size: 12px !important;
+        /* color: #646464 !important; */
+        text-align: center;
+    }
+
+    .team_img_rapper {
+        display: none !important;
+    }
+
+    .service_content {
+        padding: 17px 0px;
+        color: #fff;
+    }
+
+    .service_content_bluclr {
+        padding: 17px 0px;
+        color: #fff;
+    }
+
+    .services {
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+
+    .spacing_column {
+        padding: 0px !important;
+    }
+
+    .display_xs {
+        display: none;
+    }
+
+    .orange_title {
+        font-size: 48px;
+    }
+
+    .blue_sub_title {
+        font-size: 24px;
+    }
+
+
+    .service_link_box {
+        padding: 42px 300px 105px 24px !important;
+        color: #fff;
+        line-height: 2.1;
+    }
+
+    .service_link_box_2 {
+        padding: 54px 28px 82px 35px !important;
+        color: #fff;
+        line-height: 2.1;
+    }
+
+    .service_link_box_3 {
+        padding: 65px 300px 105px 24px !important;
+        color: #fff;
+        line-height: 2.1;
+    }
+
+
+    .home_transp_box {
+        height: 185px;
+        background: #00000080;
+        padding: 0px 0px 0px 0px !important;
+        margin: 10px 13px 0px -20px;
+        color: white;
+    }
+
+    .testimonial_box {
+        padding: 20px 30px 0px 0px !important;
+        margin: 0px 0px 0px 26px !important;
+
+    }
+
+    .testimonial_box_teams {
+        padding-top: 150px !important;
+    }
+
+    .testimonial_box p {
+        font-size: 12px !important;
+    }
+
+    .resp_bnr_txt h5 {
+        font-size: 14px;
+    }
+
+
+    .resp_bnr_txt h1 {
+        font-size: 20px !important;
+    }
+
+}
+
+/*End css for mobile-view-services*/
+/*Start css for services*/
+.service_1_1 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Structuring-Incorporation-Accounting-Advisory-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_1_1_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5679.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_1_2 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Process-Efficiency-Compliance-Tax-Planning-Filing-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_1_2_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5680.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_1_3 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Brand-Building-Mobile-Marketing-Data-Analytics-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_1_3_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5682.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_1_4 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Digital-Presence-Social-Media-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_1_4_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5683.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_1_5 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Information-Technology-Services-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_1_5_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5684.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_1 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Capital-Raising-to-Promote-Growth-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_1_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5691.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_2 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Financial-Advisory-and-Transaction-Integration-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_2_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5692.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_3 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Sell-side-MA-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_3_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5693.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_4 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Sell-side-MA-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_4_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5693.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_5 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/night-beautiful-panoramic-view-city-chongqing-china-copy-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_2_5_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5672.jpg");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_3_1 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Merchant-Accounts-Across-the-Globe-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_3_1_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5686.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_3_2 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Tailored-Payment-Solutions-Verification-Services-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_3_2_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5687.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_3_3 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/risk-strategy-business-hand-stopping-wooden-block-domino-business-crisis-effect-risk-protection-concept-business-solution-intervention-copy-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_3_3_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5688.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_3_4 {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Proprietary-Fintech-Platform-scaled.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_3_4_mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5689.webp");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.services {
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.service_content {
+    padding: 52px 0px 152px 0px;
+    color: #fff;
+}
+
+.service_content h4 {
+    font-weight: 600;
+    font-size: 32px;
+    color: #FFFFFF;
+    font-family: "Lato", arial, sans-serif !important;
+}
+
+.service_content h2 {
+    color: #fff !important;
+    font-size: 60px;
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 600;
+}
+
+.service_content h1 {
+    font-weight: bold !important;
+    font-family: "Lato", arial, sans-serif !important;
+    font-size: 86px;
+    padding-top: 118px;
+}
+
+.service_content_bluclr {
+    padding: 120px 0px;
+    color: #1758a8;
+}
+
+.service_content_bluclr h4 {
+    font-weight: 600;
+    font-size: 32px;
+    color: #1758a8;
+}
+
+.service_content_bluclr h2 {
+    color: #1758a8 !important;
+    font-size: 35px;
+}
+
+.service_content_bluclr h1 {
+    font-weight: bold !important;
+    font-family: "Lato", arial, sans-serif !important;
+    font-size: 86px;
+    padding-top: 118px;
+}
+
+.service_text {
+    padding-left: 70px !important;
+}
+
+.service_text h2 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-size: 50px;
+    color: #0087bd;
+    padding-top: 44px;
+}
+
+.service_text p {
+    color: #535353 !important;
+    font-size: 16px !important;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif !important;
+    font-weight: 500;
+}
+
+.service_sub_title {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-size: 34px;
+    color: #ff6a00 !important;
+    line-height: 1.3em;
+}
+
+.srv-bnr-h1 {
+    font-size: 100px;
+}
+
+.arw-btn-spc-rit {
+    margin-left: 119px !important;
+}
+
+.arw-btn-spc-rit_buy_sell {
+    margin-left: 248px;
+}
+
+/*.service_content_bluclr {
+    padding: 120px 0px;
+    color: #1758a8;
+}
+
+.service_content_bluclr h4 {
+    font-weight: 600;
+    font-size: 28px;
+    color: #1758a8;
+}
+
+.service_content_bluclr h1 {
+    font-family: 'Poppins';
+    font-size: 88px;
+    padding-top: 4px;
+}*/
+
+.service_sub_text p {
+    font-size: 16px;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 500;
+}
+
+.service_box {
+    border-radius: 16px 16px 16px 16px;
+    overflow: hidden;
+    box-shadow: 0px 2px 10px 0px rgba(0, 0, 0, 0.23);
+}
+
+.service_box:hover {
+    box-shadow: 3px 4px 6px 1px rgba(185, 185, 185, 0.28);
+    cursor: pointer;
+}
+
+.service_box .et_pb_text_inner h2 {
+    font-size: 16px;
+    color: #212529;
+    padding-left: 21px;
+}
+
+.service_box .et_pb_text_inner {
+    padding-top: 19px !important;
+    padding-right: 10px;
+    padding-bottom: 9px !important;
+    padding-left: 57px;
+}
+
+/*.container {
+    padding-right: var(--bs-gutter-x, 2rem) !important;
+    padding-left: var(--bs-gutter-x, 2rem) !important;
+}
+
+.row>* {
+    padding-top: 15px;
+}*/
+#msform fieldset:not(:first-of-type) {
+    display: none;
+}
+
+.arw-btn-spc-lft {
+    padding-left: 0px !important;
+    padding-right: 40px !important;
+}
+
+.lft-service_box h2 {
+    margin: 17px 0px 17px !important;
+}
+
+/*End css for services*/
+
+/*Start css for our-team*/
+
+.our_team {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/05/Rectangle-418-copy-1-scaled.jpg");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.our_team-mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5673.jpg");
+    background-position: center;
+    background-size: cover !important;
+}
+
+.service_content_team {
+    padding: 120px 0px;
+    color: #fff;
+}
+
+.service_content_team h4 {
+    font-weight: 600;
+    font-size: 28px;
+    color: #FFFFFF;
+}
+
+.service_content_team h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 74px;
+    padding-top: 4px;
+    font-weight: 600;
+}
+
+.service_content_team h2 {
+    font-family: "Lato", arial, sans-serif;
+
+    font-size: 70px;
+    color: #fff;
+}
+
+.team_blue_sub_title {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 75px;
+    font-weight: 700;
+    color: #0087bd;
+}
+
+.team_orange_title {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 45px;
+    color: #ff6a00;
+    font-weight: 500 !important;
+}
+
+/* Defines the width of the carousel and centers it on the page */
+/*.slick-carousel {
+  margin: 0 auto;
+  width: 1000px;
+}*/
+
+/* The width of each slide */
+.slick-slide {
+    /*width: 350px;*/
+}
+
+/* Color of the arrows */
+.slick-next::before,
+.slick-prev::before {
+    color: blue;
+}
+
+/* .testimonial_box {
+    padding: 150px 153px 0px 0px;
+
+} */
+
+blockquote {
+    border-color: #2ea3f2;
+}
+
+
+.testimonial_box2 blockquote p {
+    margin: 14px !important;
+    border-left: 4px solid #2ea3f2 !important;
+    padding-left: 30px;
+    background-color: #f5f9ff;
+}
+
+.teams_box .team_img {
+    text-align: center;
+    margin: 0 auto;
+}
+
+.teams_box {
+    text-align: center;
+    margin: 0 auto;
+}
+
+.team_img {
+    display: inline-block;
+    position: relative;
+    max-width: 100%;
+}
+
+.teams_box .team_img::after {
+    content: "\279C";
+    font-family: 'FontAwesome';
+    font-weight: normal;
+    padding: 12px 16px;
+    border-radius: 54px;
+    color: #0d6db1;
+    background: #fff !important;
+    border: 4px solid #0d6db1;
+    position: absolute;
+    left: 122px;
+    bottom: 14px;
+    box-shadow: 5px 5px 10px 0px rgb(178 178 178 / 40%);
+}
+
+.teams_box .team_img:hover::after {
+    content: "\279C";
+    font-family: 'FontAwesome';
+    font-weight: normal;
+    padding: 12px 16px;
+    border-radius: 54px;
+    color: #fff;
+    border: 4px solid #0d6db1;
+    background-image: linear-gradient(118deg, #1758a8 0%, #0087bd 100%) !important;
+    box-shadow: 5px 5px 10px 0px rgb(178 178 178 / 40%);
+    position: absolute;
+    left: 122px;
+    bottom: 14px;
+}
+
+.team_img img {
+    height: 168px;
+}
+
+.popup_left img {
+    padding: 0px;
+    height: 224px;
+    border: 4px solid #fff;
+    border-radius: 150px;
+    margin-bottom: 28px;
+}
+
+.popup_left {
+    background-color: #0f66ae;
+    border-radius: 26px 0px 0px 26px;
+    text-align: center;
+    padding: 10%;
+}
+
+.popup_container {
+    border-radius: 26px 26px 26px 26px !important;
+}
+
+.team_contain {
+    height: 350px !important;
+    overflow-x: overlay;
+}
+
+.follow_linkdin {
+    border: 2px solid #ffff;
+    padding: 10px 22px;
+    color: #fff;
+    border-radius: 24px;
+}
+
+.follow_linkdin:hover {
+    color: rgb(255, 255, 255);
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgb(255, 255, 255);
+    border-image: initial;
+    padding: 10px 22px;
+    border-radius: 24px;
+    background: rgb(23, 88, 168);
+}
+
+.dashicons-linkedin:before {
+    content: "\f18d";
+}
+
+.et_pb_text_inner {
+    padding: 40px 40px;
+
+}
+
+/*.font-size: 20px;
+
+}*/
+
+.team_content h3 {
+    color: #fff;
+}
+
+.team_content h4 {
+    color: #fff;
+    font-size: 20px;
+
+}
+
+.team_content h3 {
+    font-size: 28px;
+    color: #fff;
+}
+
+.team_content p {
+    color: #fff !important;
+    font-size: 16px;
+}
+
+.team_content a {
+    color: #2ea3f2;
+}
+
+
+
+.team_black_txt h4 {
+    padding-top: 20px;
+    font-size: 22px;
+    color: #666;
+    font-weight: 500;
+}
+
+.team_black_txt p {
+    font-size: 14px;
+    color: #8e8e8e;
+    padding-bottom: 36px;
+}
+
+
+.team_img_rapper img {
+    border-radius: 223px;
+    border: 9px solid #fff;
+    height: 314px;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.team_slider_text {
+    padding-top: 80px;
+}
+
+
+/*=== FADE IN LEFT ===*/
+/*=== Trigger  ===*/
+.animate {
+    -webkit-animation-duration: 1s;
+    animation-duration: 1s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+}
+
+.three {
+    -webkit-animation-delay: 2.5s;
+    -moz-animation-delay: 2.5s;
+    animation-delay: 2.5s;
+}
+
+@-webkit-keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        -webkit-transform: translate3d(-100%, 0, 0);
+        transform: translate3d(-100%, 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        -webkit-transform: none;
+        transform: none;
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        -webkit-transform: translate3d(-100%, 0, 0);
+        transform: translate3d(-100%, 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        -webkit-transform: none;
+        transform: none;
+    }
+}
+
+.fadeInLeft {
+    -webkit-animation-name: fadeInLeft;
+    animation-name: fadeInLeft;
+}
+
+
+
+
+/*End css for our-team*/
+
+/*Start css for footer*/
+.footer h4 {
+    color: #ee783b;
+    font-weight: 700;
+    font-size: 18px;
+    font-family: "Lato", arial, sans-serif;
+
+}
+
+.footer li {
+    padding-left: 0px;
+    position: relative;
+    margin-bottom: 0.5em;
+}
+
+.footer li a {
+    text-decoration: none;
+    color: #777777;
+    font-size: 14px;
+    line-height: 24px;
+}
+
+.footer li a:hover {
+    text-decoration: none;
+    color: #ee783b;
+}
+
+.footer li::marker {
+    color: #87c7f2;
+}
+
+.footer ul {
+    padding-left: 1rem;
+}
+
+.footer_copyright {
+    background-color: #dbdbdb;
+}
+
+.footer_copyright {
+    padding: 15px 0 5px;
+}
+
+.footer_copyright #footer-info {
+    font-size: 13px;
+    color: #333333;
+}
+
+/*End css for footer*/
+
+/*Button Css*/
+.logout-btn {
+
+    color: #ffffff !important;
+    border-width: 2px !important;
+    border: 2px solid;
+    border-color: #ffffff;
+    border-radius: 23px;
+    background-color: #ef793c;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    font-size: 20px;
+    padding: 0.3em 1em;
+    line-height: 1.7em !important;
+}
+
+.logout-btn:hover {
+    border-color: #FFFFFF !important;
+    background-image: initial;
+    background-color: #ff6a00;
+    /* color: #ffffff!important;
+    border-width: 2px!important;
+    border-radius: 23px;
+    font-size: 17px;*/
+}
+
+
+.logout-btn {
+    padding: 10px 20px;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.5s;
+    border-radius: 25px;
+    border-color: #FFFFFF !important;
+    background-color: #ef793c;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.6);
+}
+
+.logout-btn::after {
+    content: "\35";
+    font-family: "Font Awesome 5 Pro";
+    font-weight: 400;
+    position: absolute;
+    left: 80%;
+    top: 54%;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+}
+
+.logout-btn:hover {
+    background: #ff6a00;
+    transition: all 0.5s;
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.6);
+    padding: 12px 20px;
+    color: #ffffff;
+}
+
+.logout-btn:hover::after {
+    opacity: 1;
+    transition: all 0.5s;
+    color: #ffffff;
+}
+
+/*End Button css*/
+
+
+
+/* Ashfaq-Css */
+.one_stop h1 {
+    padding-top: 30px;
+    font-size: 75px !important;
+    color: #0087bd !important;
+    font-weight: 300 !important;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.about_tree h1 {
+    font-size: 75px !important;
+    color: #0087bd !important;
+    font-weight: 100 !important;
+    margin-top: -18px;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.one_stop h2 {
+    font-size: 45px;
+    color: #FF6A00;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.about_tree h2 {
+    font-size: 45px;
+    color: #FF6A00;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.one_stop p {
+    font-size: 16px;
+    color: #666;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.about_tree p {
+    font-size: 16px;
+    color: #666;
+    padding-top: 42px;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.about_tree a {
+    cursor: pointer;
+}
+
+.about_center_image {
+    font-size: 20px;
+}
+
+/*Orange button css start*/
+
+.org-btn {
+    padding: 8px 28px 8px 28px;
+    position: relative;
+    background-color: #ef793c;
+    border-radius: 50px;
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #FFFFFF !important;
+    border-width: 2px !important;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.org-btn:hover {
+    padding: 8px 48px 8px 28px;
+    background-color: #ff6a00;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #FFFFFF;
+    letter-spacing: 0cap;
+}
+
+.org-btn .fas {
+    position: absolute;
+    font-size: 13px;
+    top: 33%;
+    color: white;
+    transform: translateX(0%);
+    opacity: 0;
+}
+
+.org-btn:hover .fas {
+    opacity: 1;
+    transform: translateX(90%) !important;
+    font-size: 13px;
+    transition: 0.5s all ease-in-out;
+}
+
+.slider_btn_org:hover {
+    background-color: #ff6a00;
+    padding: 8px 48px 8px 28px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #FFFFFF;
+    letter-spacing: 0cap;
+}
+
+.slider_btn_org .fas {
+    position: absolute;
+    font-size: 13px;
+    top: 33%;
+    color: white;
+    transform: translateX(0%);
+    opacity: 0;
+}
+
+.slider_btn_org:hover .fas {
+    opacity: 1;
+    transform: translateX(90%) !important;
+    font-size: 13px;
+    transition: 0.5s all ease-in-out;
+}
+
+/*Orange button css end*/
+
+.blue_btn:hover {
+    background-color: #fff;
+    padding: 8px 38px 8px 28px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #FFFFFF;
+    letter-spacing: 0cap;
+    color: #1758a8 !important;
+    border-color: #1758a8;
+}
+
+.blue_btn .fas {
+    position: absolute;
+    font-size: 13px;
+    top: 33%;
+    color: white;
+    transform: translateX(0%);
+    opacity: 0;
+}
+
+.blue_btn:hover .fas {
+    opacity: 1;
+    transform: translateX(90%) !important;
+    font-size: 13px;
+    transition: 0.5s all ease-in-out;
+    color: #1758a8;
+}
+
+.blue_btn {
+    padding: 8px 28px 8px 28px;
+    position: relative;
+    background-color: #0087bd;
+    border-radius: 50px;
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #FFFFFF !important;
+    border-width: 2px !important;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.grey_btn:hover {
+    background-color: transparent;
+    padding: 8px 38px 8px 28px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #FFFFFF;
+    letter-spacing: 0cap;
+    color: #1758a8 !important;
+    border-color: #1758a8;
+}
+
+.grey_btn .fas {
+    position: absolute;
+    font-size: 13px;
+    top: 33%;
+    color: white;
+    transform: translateX(0%);
+    opacity: 0;
+}
+
+.grey_btn:hover .fas {
+    opacity: 1;
+    transform: translateX(90%) !important;
+    font-size: 13px;
+    transition: 0.5s all ease-in-out;
+    color: #1758a8;
+}
+
+.grey_btn {
+    padding: 8px 28px 8px 28px;
+    position: relative;
+    background-color: transparent;
+    border-radius: 50px;
+    border: 2px solid #155dab;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #155dab !important;
+    border-width: 2px !important;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+
+.one-stop-btn {
+    padding: 8px 28px 8px 28px;
+    position: relative;
+    background-color: #0087bd;
+    border-radius: 50px;
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #FFFFFF !important;
+    border-width: 2px !important;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.one-stop-btn:hover {
+    padding: 8px 48px 8px 28px;
+    background-color: #155dab;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #FFFFFF;
+    letter-spacing: 0cap;
+}
+
+.one-stop-btn .fas {
+    position: absolute;
+    font-size: 13px;
+    top: 33%;
+    color: white;
+    transform: translateX(0%);
+    opacity: 0;
+}
+
+.one-stop-btn:hover .fas {
+    opacity: 1;
+    transform: translateX(90%) !important;
+    font-size: 13px;
+    transition: 0.5s all ease-in-out;
+}
+
+.one-stop-btn-talk {
+    padding: 8px 66px 8px 66px;
+    position: relative;
+    background-color: #0087bd;
+    border-radius: 50px;
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #FFFFFF !important;
+    border-width: 2px !important;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.one-stop-btn-talk:hover {
+    padding: 8px 66px 8px 66px;
+    background-color: #155dab;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #FFFFFF;
+    letter-spacing: 0cap;
+}
+
+.one-stop-btn-talk .fas {
+    position: absolute;
+    font-size: 13px;
+    top: 33%;
+    color: white;
+    transform: translateX(0%);
+    opacity: 0;
+}
+
+.one-stop-btn-talk:hover .fas {
+    opacity: 1;
+    transform: translateX(90%) !important;
+    font-size: 13px;
+    transition: 0.5s all ease-in-out;
+}
+
+.join-our-mission-btn {
+    width: 200px;
+    padding: 8px 20px 8px 23px;
+    position: relative;
+    background-color: #155dab;
+    border-radius: 50px;
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #FFFFFF !important;
+    border-width: 2px !important;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.join-our-mission-btn:hover {
+    background-color: #155dab;
+    width: 250px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #FFFFFF;
+    letter-spacing: 0cap;
+}
+
+.join-our-mission-btn .fas {
+    position: absolute;
+    font-size: 13px;
+    top: 33%;
+    color: white;
+    transform: translateX(0%);
+    opacity: 0;
+}
+
+.join-our-mission-btn:hover .fas {
+    opacity: 1;
+    transform: translateX(90%) !important;
+    font-size: 13px;
+    transition: 0.5s all ease-in-out;
+}
+
+
+.mission img {
+    display: inline-block;
+    position: relative;
+    max-width: 100%;
+}
+
+.about_tree_img img {
+    display: inline-block;
+    position: relative;
+    max-width: 100%;
+}
+
+.globe_img {
+    max-width: 80%;
+    height: auto;
+}
+
+
+.about_our h1 {
+    color: #FF6A00;
+    text-align: center;
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 700 !important;
+    font-size: 24px !important;
+}
+
+.about_our h2 {
+    text-align: center;
+    color: #0087bd;
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 0.3em;
+    padding-bottom: 35px;
+}
+
+.about_center_text p {
+    font-family: "Lato", arial, sans-serif;
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7em;
+    font-weight: 500;
+    padding-top: 60px;
+}
+
+.about_tree {
+    display: inline-block;
+    position: relative;
+    max-width: 100%;
+}
+
+/* Start Contact Page Css */
+
+.contact_us {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/youtube-a-great-marketing-tool_1-copy.webp");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.contact_us-mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Mask-Group-5676.webp");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.card_2 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1.2rem !important;
+    color: white;
+    background-image: radial-gradient(circle at bottom right, #0087bd 30%, #1758a8 70%);
+    background-color: #0087bd;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-size: 11px;
+    box-sizing: border-box;
+    width: 320px !important;
+    padding-top: 18px;
+    margin-top: 20px !important;
+    margin-bottom: 10px;
+    margin-left: 20px;
+}
+
+
+.card_2 img {
+    position: relative;
+    top: 20px;
+    margin-bottom: 30px;
+    line-height: 0;
+    max-width: 100%;
+}
+
+.card-title_2 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    color: #fff !important;
+    font-size: 16px;
+    font-weight: 300 !important;
+    text-align: center;
+    word-wrap: break-word;
+    line-height: 29px;
+}
+
+.card-text_2 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 12px;
+    vertical-align: baseline;
+    box-sizing: border-box;
+    font-weight: 300;
+    line-height: 15px;
+    color: #fff !important;
+    text-align: center;
+    padding-bottom: 10px;
+}
+
+.card-body_2 hr {
+    width: 166%;
+    height: 0.2px !important;
+    opacity: 0.9;
+    color: white;
+    position: relative;
+    left: -51px;
+}
+
+
+#contact_num {
+    text-align: center;
+    color: ffff;
+    font-weight: 600;
+}
+
+.contact_location h2 {
+    color: #FF6A00;
+    text-align: center;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 600 !important;
+    font-size: 24px !important;
+    line-height: 1.3em;
+}
+
+.contact_global p {
+    text-align: center;
+    color: #0087bd !important;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif !important;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 0em;
+    padding-bottom: 20px;
+    padding-top: 15px;
+}
+
+.contact_usa h1 {
+    font-size: 25px !important;
+    text-align: center;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    color: #5b5b5b;
+    font-weight: 700;
+    font-size: 1.5rem;
+    position: absolute;
+    margin-left: 164px;
+    margin-top: -24px;
+}
+
+.contact_form {
+    box-shadow: 6px 6px 18px 0px rgba(46, 129, 193, 0.49);
+    border-radius: 30px;
+    padding: 40px 100px 50px 100px;
+    margin: 140px 140px 0px 140px !important;
+    left: 14px;
+    position: relative;
+    top: -7%;
+}
+
+
+.contact_form input {
+    border-radius: 5px;
+    margin: 8px;
+}
+
+.contact_form .form-control {
+    border-radius: 5px;
+    margin: 8px 0px;
+}
+
+.form-control:focus {
+    border-color: unset !important;
+    box-shadow: unset !important;
+}
+
+.form-control {
+    padding: 14px 15px !important;
+    color: #868686 !important;
+    border-bottom: 1px solid #ced4da !important;
+    border: none;
+    font-size: 13px !important;
+}
+
+#wpforms-6798-field_14 {
+    list-style: none !important;
+}
+
+#field_1 {
+    border-bottom: 1px solid #ced4da !important;
+}
+
+.contact_form textarea {
+    border-radius: 15px;
+}
+
+.floating select {
+    border: none !important;
+    border-bottom: 1px solid #ced4da !important;
+    font-size: 13px !important;
+    color: black !important;
+    font-size: 16px !important;
+
+}
+
+.contact_form select {
+    border-radius: 15px;
+    border-bottom: 1px solid #ced4da !important;
+    /* border: none !important; */
+}
+
+.contact_form h6 {
+    color: #868686 !important;
+    font-size: 13px;
+}
+
+.contact_form lable {
+    color: #868686 !important;
+    font-size: 13px;
+}
+
+.contact_form button {
+    color: white;
+    border-radius: 23px !important;
+    padding: 8px 39px !important;
+    border: 2px solid #fff !important;
+    box-shadow: 0px 0px 10px 3px rgb(0 0 0 / 14%) !important;
+    background: #F1783C !important;
+    float: left !important;
+}
+
+#contact_form_btn {
+    color: white;
+    border-radius: 23px !important;
+    padding: 8px 39px !important;
+    border: 2px solid #fff !important;
+    box-shadow: 0px 0px 10px 3px rgb(0 0 0 / 14%) !important;
+    background: #F1783C !important;
+    float: left !important;
+}
+
+.form-check-label {
+    color: #868686 !important;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+#hear_about_us {
+    /*    width: 60%;*/
+    color: #868686 !important;
+    font-size: 13px;
+}
+
+.form_intro h1 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 600 !important;
+    font-size: 24px !important;
+    line-height: 1.3em;
+    color: #ee783b;
+}
+
+.form_intro h2 {
+    font-size: 26px;
+    color: #0087bd;
+    font-weight: bold;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+}
+
+.form_intro p {
+    font-size: 12px;
+    color: #afafaf;
+    font-family: "Lato", arial, sans-serif;
+
+}
+
+.contactus_bg {
+    background: url(https://www.occamsadvisory.com/wp-content/uploads/2022/06/svg/USA_BG.svg);
+    background-size: cover;
+    background-position: center;
+}
+
+.card_addd {
+    display: flex;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.contact_add h3 {
+    /* text-align: center; */
+    color: #0087bd;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    /* line-height: 1.3em; */
+}
+
+.contact_add h6 {
+    color: #FF6A00;
+    /* text-align: center; */
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    /* line-height: 1.3em; */
+}
+
+.contact_add p {
+    color: #686868;
+    font-size: 14px;
+}
+
+.contact_help {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/06/Group-11079-copy.webp");
+    background-size: cover;
+    padding: 90px 0px 30px 0px !important;
+    padding-top: 110px !important;
+}
+
+.box {
+    /* width:350px; */
+    /* height: 400px; */
+    height: auto;
+    /* margin: 1px auto; */
+    box-shadow: 0px 0px 10px 2px black;
+    background-color: #ffffff;
+    position: relative;
+    border-radius: 20px 20px 20px 20px;
+    overflow: hidden;
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/07/Group-11345.png");
+
+}
+
+.box h6 {
+    color: #FF6A00;
+    text-align: center;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.left_help_card h1 {
+    color: #fff;
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 100;
+    font-size: 35px;
+    line-height: 1.2em;
+}
+
+.left_help_card strong {
+    font-weight: 700;
+    color: #fff;
+}
+
+.appoinment_link a {
+    color: #ef793c !important;
+    border: 2px solid #f1783c;
+    border-radius: 30px;
+    font-size: 18px;
+    font-family: 'Mukta', Helvetica, Arial, Lucida, sans-serif !important;
+    font-weight: 600 !important;
+    background-color: #ffffff;
+    padding: 8px 35px 8px 35px;
+
+}
+
+.left_help_card p {
+    font-family: "Lato", arial, sans-serif;
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    color: #ffffff !important;
+    text-align: left;
+    word-wrap: break-word;
+    font-size: 16px;
+    padding-right: 60px;
+}
+
+.right_help_card {
+    width: 100px;
+
+
+}
+
+.help_card {
+    border-radius: 20px;
+    background: #ffff;
+    padding: 26px 61px;
+    font-size: 11px;
+    line-height: 1.5em;
+    background-image: url(https://www.occamsadvisory.com/wp-content/uploads/2022/07/Group-11345.png);
+    background-size: cover;
+    background-color: #ffffff;
+    /* height: 400px; */
+    /* width: 300px; */
+}
+
+.icon_box {
+    border: 1px solid #8584843d;
+    text-align: center;
+    padding: 20px 10px 20px 10px;
+    border-radius: 12px;
+    margin: 0px 0px 10px 0px;
+    color: #1758A8;
+    background: #fff;
+    cursor: pointer;
+
+
+}
+
+.icon_box:hover {
+    box-shadow: 3px 4px 6px 1px rgba(185, 185, 185, 0.28);
+    cursor: pointer;
+}
+
+.help_card_text {
+    text-align: center;
+}
+
+.help_card_text h2 {
+    font-family: "Lato", arial, sans-serif;
+    color: #ee783b;
+    text-align: center;
+    font-size: 26px;
+}
+
+.help_card_text p {
+    font-family: "Lato", arial, sans-serif;
+    color: #0087bd !important;
+    font-weight: 600;
+    line-height: 1.5em;
+    font-size: 12px !important;
+}
+
+.icon_box_book {
+    padding: 20px 10px 20px 10px !important;
+}
+
+
+/* End Contact Page Css */
+
+/* End Ashfaq-Css */
+.service_link_box h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.service_link_box_2 h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.service_link_box_3 h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.service_link_box h4 {
+    font-size: 26px;
+}
+
+.service_link_box_2 h4 {
+    font-size: 26px;
+}
+
+.service_link_box_3 h4 {
+    font-size: 26px;
+}
+
+.service_link_box a {
+    color: #fff;
+}
+
+.service_link_box_2 a {
+    color: #fff;
+}
+
+.service_link_box_3 a {
+    color: #fff;
+}
+
+.service_link_box a:hover {
+    color: #f1783c;
+}
+
+.service_link_box_2 a:hover {
+    color: #f1783c;
+}
+
+.service_link_box_3 a:hover {
+    color: #f1783c;
+}
+
+.new-services::marker {
+    padding-left: 18px;
+}
+
+.new-services li::marker {
+    color: #f2783c;
+    line-height: 1.9;
+}
+
+.left_content_home {
+    padding-top: 156px;
+}
+
+.left_content_home .play_cust:hover {
+    color: white !important;
+}
+
+
+.home_cal h2 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: #0087bd !important;
+    line-height: 1.3em;
+    text-align: center;
+}
+
+.para_cal {
+    text-align: center;
+    color: #afafaf;
+    /*padding: 0px 393px;*/
+}
+
+.bg_22 {
+    background: url('https://www.occamsadvisory.com/wp-content/uploads/2023/07/Group-34@2x1.webp');
+    padding: 150px 0px;
+    color: #fff;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+
+.bg_22 h3 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    /* font-weight: 300 !important; */
+    font-size: 34px;
+    color: #FFFFFF !important;
+    padding-top: 48px !important;
+}
+
+.bg_22 h6 {
+    color: #fff !important;
+    font-family: "Lato", arial, sans-serif !important;
+    font-size: 22px;
+    font-weight: 300 !important;
+    line-height: 1.4em;
+}
+
+
+.tip {
+    border-radius: 16px 16px 16px 16px;
+    overflow: hidden;
+    box-shadow: 6px 6px 18px 0px rgba(120, 165, 232, 0.63);
+    padding: 21px;
+}
+
+.tip_block {
+    padding-right: 32px !important;
+    display: flex;
+}
+
+.tip h3 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    color: #0087bd !important;
+    line-height: 1.4em;
+    padding-left: 28px;
+}
+
+.tip p {
+    padding: 0 30px 0 30px;
+    padding: 30px;
+    font-size: 16px;
+    color: #979797;
+}
+
+.deep_blog {
+    border-radius: 16px 16px 16px 16px;
+    overflow: hidden;
+    box-shadow: 6px 6px 18px 0px rgba(120, 165, 232, 0.63);
+    padding: 21px;
+}
+
+.deep_blog_block {
+    padding-right: 32px !important;
+    display: flex;
+}
+
+.deep_blog h3 {
+    font-family: "Lato", arial, sans-serif !important;
+    font-weight: 600;
+    font-size: 16px;
+    color: #0087bd !important;
+    line-height: 1.4em;
+    padding-left: 28px;
+    padding-top: 30px !important;
+}
+
+.deep_blog p {
+    padding: 0 30px 0 30px;
+    ;
+    padding: 30px;
+    font-size: 16px;
+    color: #979797;
+}
+
+.deep_blog_img {
+    max-width: 100%;
+    height: auto;
+}
+
+.et_pb_divider_internal:before {
+    border-top-color: #2a2a2a;
+    border-top-width: 2px;
+}
+
+.et_pb_divider_internal:before {
+    content: "";
+    width: 18%;
+    height: 12px;
+    display: block;
+    border-top-color: #000 !important;
+    border-top: 3px solid rgb(0 0 0);
+    position: relative;
+    left: 29px;
+}
+
+.et_pb_divider_internal_deepblog:before {
+    border-top-color: #2a2a2a;
+    border-top-width: 2px;
+}
+
+.et_pb_divider_internal_deepblog:before {
+    content: "";
+    width: 18%;
+    height: 12px;
+    display: block;
+    border-top-color: #000 !important;
+    border-top: 3px solid rgb(0 0 0);
+    position: relative;
+    left: 29px;
+}
+
+.one_service {
+    background: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/bg_1.webp);
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-bottom: 30px;
+}
+
+.two_service {
+    background: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/bg_2.webp);
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-bottom: 30px;
+}
+
+.three_service {
+    background: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/bg_3.webp);
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-bottom: 30px;
+    width: auto;
+}
+
+.service_link_box {
+    padding: 59px 471px 105px 24px;
+    color: #fff;
+}
+
+.service_link_box_2 {
+    padding: 84px 28px 82px 20px;
+    color: #fff;
+}
+
+.service_link_box_3 {
+    padding: 90px 471px 105px 24px;
+    color: #fff;
+}
+
+/*home_page*/
+.cal_box {
+    background-color: #FFFFFF;
+    border-radius: 40px 40px 40px 40px;
+    overflow: hidden;
+    padding-top: 98px;
+    padding-right: 40px;
+    padding-bottom: 90px;
+    padding-left: 40px;
+    box-shadow: 5px 5px 20px 0px rgba(0, 135, 188, 0.41);
+    font-family: "Open Sans", Arial, sans-serif;
+    margin: 0px 30px;
+}
+
+
+.cal_box h1 {
+    color: #0087bd !important;
+    font-size: 38px !important;
+    font-weight: 400 !important;
+
+}
+
+.cal_box p {
+    color: #0C71C3 !important;
+}
+
+.cal_box_btn {
+    color: #ffffff !important;
+    border-width: 2px !important;
+    border-color: #FFFFFF;
+    border: 2px solid;
+    border-radius: 31px;
+    font-size: 16px;
+    background-color: #0087bd;
+    font-weight: 500;
+    padding: 10px 56px 10px 56px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    text-align: center;
+}
+
+.cal_box_btn_book {
+    color: #0087bd !important;
+    border-width: 2px !important;
+    border-color: #FFFFFF;
+    border: 2px solid;
+    border-radius: 31px;
+    font-size: 16px;
+    background-color: #ffffff;
+    font-weight: 500;
+    padding: 10px 56px 10px 56px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    text-align: center;
+}
+
+.calu_box_btn_book {
+    color: #0087bd !important;
+    border-width: 2px !important;
+    border-color: #FFFFFF;
+    border: 2px solid;
+    border-radius: 31px;
+    font-size: 16px;
+    background-color: #ffffff;
+    font-weight: 500;
+    padding: 6px 10px 6px 10px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    text-align: center;
+    width: 40%;
+    margin-left: 152px !important;
+}
+
+.lets_talk {
+    margin-left: 152px;
+    width: 200%;
+}
+
+
+#slider1 {
+    background: #FF6A00;
+    height: 6px;
+    width: 100%;
+    border-radius: 16px;
+}
+
+input[type=range] {
+    height: 39px;
+    -webkit-appearance: none;
+    margin: 10px 0;
+    width: 100%;
+}
+
+input[type=range]:focus {
+    outline: none;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 10px;
+    cursor: pointer;
+    animate: 0.2s;
+    box-shadow: 1px 1px 1px #FF8324;
+    background: #FF8324;
+    border-radius: 5px;
+    border: 1px solid #FF8324;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    box-shadow: 1px 1px 1px #1222FF;
+    border: 1px solid #1222FF;
+    height: 31px;
+    width: 32px;
+    border-radius: 17px;
+    background: #1222FF;
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -11.5px;
+}
+
+input[type=range]:focus::-webkit-slider-runnable-track {
+    background: #FF8324;
+}
+
+input[type=range]::-moz-range-track {
+    width: 100%;
+    height: 10px;
+    cursor: pointer;
+    animate: 0.2s;
+    box-shadow: 1px 1px 1px #FF8324;
+    background: #FF8324;
+    border-radius: 5px;
+    border: 1px solid #FF8324;
+}
+
+input[type=range]::-moz-range-thumb {
+    box-shadow: 1px 1px 1px #1222FF;
+    border: 1px solid #1222FF;
+    height: 31px;
+    width: 32px;
+    border-radius: 17px;
+    background: #1222FF;
+    cursor: pointer;
+}
+
+input[type=range]::-ms-track {
+    width: 100%;
+    height: 10px;
+    cursor: pointer;
+    animate: 0.2s;
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+}
+
+input[type=range]::-ms-fill-lower {
+    background: #FF8324;
+    border: 1px solid #FF8324;
+    border-radius: 10px;
+    box-shadow: 1px 1px 1px #FF8324;
+}
+
+input[type=range]::-ms-fill-upper {
+    background: #FF8324;
+    border: 1px solid #FF8324;
+    border-radius: 10px;
+    box-shadow: 1px 1px 1px #FF8324;
+}
+
+input[type=range]::-ms-thumb {
+    margin-top: 1px;
+    box-shadow: 1px 1px 1px #1222FF;
+    border: 1px solid #1222FF;
+    height: 31px;
+    width: 32px;
+    border-radius: 17px;
+    background: #1222FF;
+    cursor: pointer;
+}
+
+input[type=range]:focus::-ms-fill-lower {
+    background: #FF8324;
+}
+
+input[type=range]:focus::-ms-fill-upper {
+    background: #FF8324;
+}
+
+/*home_page End*/
+
+/* Faq page CSS started  */
+
+.faq_home {
+    background-image: linear-gradient(120deg, #0087bd 0%, #1758a8 100%) !important;
+
+}
+
+.faq_home-mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Rectangle-1845.jpg");
+    /* background-position: center; */
+    background-size: cover !important;
+}
+
+.faq_service_text_inner {
+    display: flex;
+    align-items: center;
+    /* width: 80%; */
+}
+
+.faq_home h1 {
+    font-family: "Lato", arial, sans-serif;
+}
+
+.faq_home_text p {
+    padding: 36px;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 14px !important;
+    color: #666;
+    background-color: #fff;
+    line-height: 1.7em !important;
+    font-weight: 500 !important;
+}
+
+.faq_service_box {
+    border-radius: 16px 16px 16px 16px;
+    overflow: hidden;
+    box-shadow: 0px 2px 10px 0px rgba(0, 0, 0, 0.23);
+    cursor: pointer;
+}
+
+.faq_service_box:hover {
+    box-shadow: 3px 4px 6px 1px rgba(185, 185, 185, 0.28);
+    cursor: pointer;
+}
+
+.faq_service_box h2 {
+    /* color: #212529 !important; */
+
+    border-radius: 20px !important;
+    height: 114px !important;
+    width: 100% !important;
+    padding: 15px 26px;
+    font-size: 16px !important;
+    color: #343434 !important;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.main div {
+    transform: scale(0.93);
+
+}
+
+/* Faq Page CSS End */
+
+/* Terms & Condition CSS started */
+
+.terms_intro h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 30px;
+    color: #333;
+    padding-bottom: 10px;
+    line-height: 1em;
+    font-weight: 500;
+    margin-bottom: 20px;
+
+}
+
+.intro h6 {
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 14px !important;
+    color: #666;
+    background-color: #fff;
+    line-height: 1.7em;
+    font-weight: 500;
+}
+
+.intro p {
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 14px !important;
+    color: #666;
+    background-color: #fff;
+    line-height: 1.7em;
+    font-weight: 500;
+}
+
+.intro_list {
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 14px !important;
+    color: #666;
+    background-color: #fff;
+    line-height: 1.7em;
+    font-weight: 500;
+}
+
+.privacy_title h2,
+p {
+    color: #000000;
+    font-size: 30px;
+    font-weight: 700;
+    font-family: "Lato", arial, sans-serif;
+    padding-bottom: 10px;
+    line-height: 1em;
+}
+
+.privacy_title p {
+    color: #000000;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "Lato", arial, sans-serif;
+    padding-bottom: 10px;
+    /* line-height: 1em; */
+}
+
+.privacy_text h6,
+p {
+    color: #000000;
+    font-family: "Lato", arial, sans-serif !important;
+    font-size: 14px;
+    line-height: 1.7em;
+    font-weight: 500;
+
+}
+
+.privacy_text li {
+    color: #000000;
+    font-family: "Lato", arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.get_started_text h1 {
+    font-size: 60px !important;
+    color: #FFFFFF !important;
+    font-family: "Lato", arial, sans-serif !important;
+    font-weight: 700 !important;
+}
+
+.accordian .card_1 {
+    /* box-shadow: 0px 0px 20px #d4d4d4; */
+    /* background: #f4f4f4 !important; */
+    font-family: "Lato", arial, sans-serif !important;
+    background: #fff;
+    margin-bottom: 20px;
+    border: 1px solid #d9d9d9;
+    border-radius: 16px !important;
+    /* float: left; */
+    width: 100% !important;
+}
+
+.accordian .card_1 .card-header h3 {
+    font-family: "Lato", arial, sans-serif !important;
+    cursor: pointer;
+    font-size: 14px;
+    color: #666;
+    position: relative;
+    /* background-color: #3343a2; */
+    margin: 0;
+    padding: 15px 20px;
+
+}
+
+.accordian .card_1 .card-header {
+    position: relative;
+    border-bottom: unset;
+}
+
+.accordian .card_1 .card-header span {
+    font-family: "Lato", arial, FontAwesome, sans-serif !important;
+    position: absolute;
+    right: 20px;
+    top: 37%;
+    /* float: right; */
+    height: 23px;
+    width: 23px;
+    color: white;
+    background-color: #ff6a00;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 16px;
+    font-size: 8px;
+    font-weight: 400;
+}
+
+.fa-add:before,
+.fa-plus:before {
+    content: "\2b";
+    font-size: 22px;
+    position: absolute;
+    top: 4px;
+    left: 5px;
+}
+
+.fa-add:before,
+.fa-minus:before {
+    content: "\2b";
+    font-size: 16px;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+}
+
+.accordion-thumb::after {
+    content: '';
+    display: inline-block;
+    height: 7px;
+    width: 7px;
+    margin-right: 1rem;
+    margin-left: .5rem;
+    vertical-align: middle;
+    border-right: 1px solid;
+    border-bottom: 1px solid;
+    transform: rotate(-45deg);
+    transition: transform .2s ease-out;
+}
+
+.accordian .card_1 .card-body {
+    padding: 20px;
+}
+
+.accordian .card_1 .card-body {
+    display: none;
+}
+
+/*open one card by default*/
+.accordian .card_1:nth-child(1) .card-body {
+    display: block;
+}
+
+.accordian .card_1 .card-body p {
+    font-family: "Lato", arial, sans-serif !important;
+    color: #666;
+    font-size: 16px !important;
+    /* line-height: 14px; */
+    margin: 0px;
+}
+
+.accordian .card_1 .card-body li {
+    font-family: "Lato", arial, sans-serif;
+    color: #666;
+    font-size: 15px;
+    padding-top: 6px;
+}
+
+.head_12 h1 {
+    font-size: 30px;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.button_12 a {
+    color: #155dab !important;
+    background-color: white;
+    border: 2px solid #155dab;
+    font-weight: 500;
+    border-radius: 20px;
+    font-size: 14px;
+    padding: 8px;
+    margin-bottom: 10px;
+    /* transition: all 300ms ease 0ms; */
+}
+
+.slider_btn_org {
+    padding: 8px 28px 8px 28px;
+    position: relative;
+    background-color: #ef793c;
+    border-radius: 50px;
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #FFFFFF !important;
+    border-width: 2px !important;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.slider_btn a {
+    color: white !important;
+    padding: 30px;
+    border-width: 2px !important;
+    border: 1px solid #FFFFFF !important;
+    /* border-color: #FFFFFF; */
+    border-radius: 25px;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif !important;
+    background-color: #ef793c;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+blockquote h1 {
+    color: #fff;
+    font-weight: 700 !important;
+    font-family: "Lato", arial, sans-serif !important;
+    font-family: Mutka;
+    font-size: 40px;
+}
+
+blockquote p {
+    color: #fff;
+    font-weight: 500 !important;
+    font-family: "Lato", arial, sans-serif;
+
+}
+
+blockquote i {
+    color: #fff;
+    font-weight: 700;
+    text-transform: capitalize !important;
+}
+
+.blockquote footer {
+    color: white;
+}
+
+.home_page_slider {
+    /* background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/03/shutterstock_1038008645.mp4"); */
+    /*    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/03/businessman-using-fingerprint-indentification-access-personal-financial-data-ekyc-biometrics-1-1.png");*/
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/04/shutterstock_1038008645_2.mp4");
+
+    background-size: cover;
+    background-repeat: no-repeat;
+
+}
+
+.testimonial_box {
+    /*padding: 148px 0px !important; 
+     background-color: rgba(0, 0, 0, 0.373); */
+}
+
+.testimonial_box p {
+    font-size: 17px;
+    font-weight: 500;
+    color: #fff !important;
+}
+
+.testimonial_box2 {
+    position: relative;
+    top: 116px;
+    padding: 50px;
+}
+
+.testimonial_box2 blockquote,
+p {
+    color: #666 !important;
+    margin: 0px;
+    border-left: none;
+    padding-left: 0px;
+}
+
+.slider_btn_blw {
+    display: flex;
+    justify-content: space-between;
+}
+
+.slider_btn_blw a {
+    color: #ffffff !important;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.slider_btn_blw :hover {
+    color: #f1783c !important;
+}
+
+/* .slider_btn_blw .horizontal-line-before:hover{
+    color: #f1783c !important;
+} */
+.fall p {
+    font-family: "Lato", arial, sans-serif;
+    color: #707070 !important;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 18px !important;
+    position: relative;
+    top: 22px;
+    bottom: 30px;
+
+}
+
+.fall a {
+    color: #ffffff !important;
+    border-width: 2px !important;
+    border-color: #FFFFFF;
+    border: 2px solid;
+    border-radius: 31px;
+    font-size: 16px;
+    background-color: #0087bd;
+    font-weight: 500;
+    padding: 10px 56px 10px 56px;
+    position: relative;
+    top: 22px;
+    bottom: auto;
+    left: 150px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    /* transition: all 300ms ease 0ms; */
+}
+
+.home_philo {
+    text-align: center;
+}
+
+.home_philo a {
+    color: #ffffff !important;
+    border-width: 2px !important;
+    border-color: #FFFFFF;
+    border: 2px solid;
+    border-radius: 31px;
+    font-size: 16px;
+    background-color: #0087bd;
+    font-weight: 500;
+    padding: 10px 56px 10px 56px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+}
+
+.home-globally h2 {
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 700 !important;
+    font-size: 42px !important;
+
+}
+
+.home-globally h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 700 !important;
+    font-size: 42px !important;
+
+}
+
+.left_content_home p {
+    font-size: 31px;
+    color: #fff !important;
+    font-weight: 100;
+    padding: 0px !important;
+    /* margin-bottom: 24px; */
+    font-family: "Lato", arial, sans-serif;
+}
+
+.left_content_home h2 {
+    color: #fff;
+    font-weight: 550 !important;
+    font-size: 55px;
+    margin-bottom: 24px;
+    /* line-height: 35px; */
+}
+
+.aply_now {
+    color: #1758a8 !important;
+    border-color: #1758a8;
+    border-radius: 43px;
+    font-size: 15px;
+    background-color: #ffffff;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    padding: 8px 32px 8px 32px;
+    line-height: 1.7em !important;
+    border: 2px solid;
+    margin: 2px 28px 2px 2px !important;
+}
+
+.join_our {
+    background-image: url(https://occamsadvisory.com/wp-content/uploads/2021/07/Path-27.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    /* text-align: start; */
+
+}
+
+.join_our_head {
+    padding: 24% 12%;
+}
+
+.join_our_head h3 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 300;
+    font-size: 32xpx;
+    color: #FFFFFF !important;
+}
+
+.join_our_head p {
+    font-size: 26px;
+    color: #FFFFFF !important;
+    line-height: 1.4em;
+}
+
+.join_our_head a {
+    color: #ffffff !important;
+    border-width: 2px !important;
+    border: 2px solid;
+    border-color: #ffffff;
+    border-radius: 25px;
+    background-color: #ef793c;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    font-size: 20px;
+    padding: 0.3em 1em;
+    line-height: 1.7em !important;
+}
+
+.home-org-btn a {
+    color: #ffffff !important;
+    border-width: 2px !important;
+    border: 2px solid;
+    border-color: #ffffff;
+    border-radius: 25px;
+    background-color: #ef793c;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    font-size: 20px;
+    padding: 0.3em 1em;
+    line-height: 1.7em !important;
+    margin: 90px;
+}
+
+.join_our_head h6 {
+    line-height: 10px !important;
+}
+
+.cal {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/03/Mask-Group-5601-1.png");
+    background-size: cover;
+    width: 100vw;
+    background-position: center !important;
+}
+
+.mob {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/03/Group-12063.jpg");
+    background-size: cover;
+}
+
+.micro_main {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/05/Mask-Group-5646.png");
+    background-position: cover;
+    padding-top: 144px;
+    padding-bottom: 144px;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.micro_main_text {
+    color: white;
+    /* font-size: 38px; */
+    letter-spacing: 6px;
+}
+
+.micro_main_text h1 {
+    font-size: 60px;
+}
+
+.micro_main_text h4 {
+    font-size: 40px;
+}
+
+.about_card-body p {
+    color: #808080;
+    font-family: "Lato", arial, sans-serif !important;
+    text-align: left;
+    padding: 13px;
+    font-size: 14px;
+}
+
+.erc-fact-btn {
+    width: 260px;
+    padding: 6px 6px;
+    position: relative;
+    color: #155dab;
+    background-color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 50px;
+    border: 2px solid #155dab;
+    cursor: pointer;
+    outline: none;
+    box-shadow: rgb(132, 189, 255);
+    overflow: hidden;
+    transition: 500ms;
+}
+
+.erc-fact-btn:hover {
+    width: 290px;
+    background-color: white;
+    box-shadow: rgb(132, 189, 255);
+    border: 2px solid #155dab;
+    transition: .5s all ease-in-out;
+}
+
+.erc-fact-btn .fas {
+    position: absolute;
+    font-size: 14px;
+    top: 33%;
+    color: #155dab;
+    transform: translateX(30%);
+    opacity: 0;
+}
+
+.erc-fact-btn:hover .fas {
+    opacity: 1;
+    transform: translateX(40%);
+    transition: .5s all ease-in-out;
+}
+
+.apponmt-btn {
+    width: 120px;
+    padding: 6px 6px;
+    position: relative;
+    color: #155dab;
+    background-color: white;
+    font-size: 14px;
+    border-radius: 50px;
+    border: 3px solid #f1783c;
+    cursor: pointer;
+    outline: none;
+    box-shadow: rgb(132, 189, 255);
+    overflow: hidden;
+    /* transition: 500ms; */
+}
+
+.apponmt-btn:hover {
+    background-color: whitesmoke;
+    /* width: 160px; */
+    /* padding: 2px 2px; */
+    box-shadow: rgb(246, 239, 239);
+    border: 2px solid #f1783c;
+    /* border: none; */
+}
+
+.apponmt-btn .fas {
+    position: absolute;
+    top: 34%;
+    margin-right: 30px;
+    color: #f1783c;
+    transform: translateX(-80%);
+    opacity: 0;
+}
+
+.apponmt-btn:hover .fas {
+    opacity: 1;
+    color: #f1783c;
+    font-size: 13px;
+    transform: translateX(100%);
+    transition: all 0.5s;
+}
+
+.step {
+    background-position: right 0px center;
+    background-image: url(https://www.occamsadvisory.com/wp-content/uploads/2022/10/Rectangle-2703.png), radial-gradient(circle at top right, #155daa 0%, #0087bd 100%) !important;
+    background-size: cover;
+}
+
+.step_form {
+    padding: 30px !important;
+    width: 350px;
+    /* height: 400px; */
+    background: #fff;
+    border-radius: 26px;
+    /* position: relative; */
+}
+
+select {
+    width: 100%;
+}
+
+.sf_title h2 {
+    font-size: 22px;
+    color: white;
+    position: relative;
+}
+
+.step_form h3 {
+    color: #868686 !important;
+    font-size: 13px;
+    font-weight: 700;
+    float: none;
+    line-height: 1.6;
+    margin: 0 0 4px 0;
+}
+
+.step_btn_box button {
+    background-color: #FF6A00;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 28px;
+    border: none;
+    cursor: pointer;
+}
+
+.policy_submit button {
+    background-color: #1758A8;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 28px;
+    border: none;
+    cursor: pointer;
+    float: right;
+}
+
+#previous-page {
+    background-color: #1758A8;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 28px;
+    border: none;
+    cursor: pointer;
+    float: left;
+}
+
+#nextpage {
+    background-color: #FF6A00;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 28px;
+    border: none;
+    cursor: pointer;
+}
+
+#btn_next {
+    background-color: #FF6A00;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 28px;
+    border: none;
+    cursor: pointer;
+}
+
+#contact-submit {
+    background-color: #FF6A00;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 28px;
+    border: none;
+    cursor: pointer;
+    float: right;
+}
+
+#backpage {
+    background-color: #FF6A00;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 28px;
+    border: none;
+    cursor: pointer;
+    /* float: right; */
+}
+
+.step_form_main form input,
+select {
+    /*    width: 100%;*/
+    padding: 6px 0;
+    margin: 5px 0;
+    border: 0;
+    border-bottom: 1px solid #999;
+    outline: none;
+    background: transparent;
+}
+
+.step_policy input {
+    width: 3% !important;
+}
+
+.step_policy label {
+    font-size: 10px !important;
+}
+
+.step_policy h6 {
+    color: #868686 !important;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#form1 {
+    left: 100px !important;
+}
+
+#form2 {
+    left: 100px !important;
+}
+
+.step-row {
+    width: 360px;
+    height: 40px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 -1px 5px -1px #000;
+    position: relative;
+}
+
+.blue_button_teams {
+    position: relative;
+    color: #ffffff !important;
+    border-width: 2px !important;
+    border-color: #FFFFFF;
+    border-radius: 25px;
+    letter-spacing: 0px;
+    font-size: 18px;
+    font-family: 'Mukta', Helvetica, Arial, Lucida, sans-serif !important;
+    font-weight: 600 !important;
+    background-color: #0087bd;
+    padding: 6px 26px 6px 26px;
+    /* transition: 400ms ease-in-out; */
+    transition: all 1s ease-in-out;
+}
+
+.blue_button_teams button:hover {
+    background-color: #1758a8;
+    width: 250px;
+    border: 2px solid white;
+    box-shadow: white;
+}
+
+.blue_button_teams button.fas {
+    position: absolute;
+    top: 35%;
+    color: white;
+    transform: translateX(0%);
+    opacity: 0;
+}
+
+.blue_button_teams:hover .fas {
+    font-size: 14px;
+    opacity: 1;
+    transform: translateX(200%);
+    transition: all 1s ease-in-out;
+}
+
+/* Anchor-landing-page CSS starts */
+
+.step {
+    background-position: right 0px center;
+    background-image: url(https://www.occamsadvisory.com/wp-content/uploads/2022/10/Rectangle-2703.png), radial-gradient(circle at top right, #155daa 0%, #0087bd 100%) !important;
+    background-size: cover;
+    position: relative;
+}
+
+.step_main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: flex-start;
+}
+
+.step_main h1 {
+    font-family: "Lato", arial, sans-serif !important;
+    color: white !important;
+    font-size: 56px !important;
+    text-align: initial;
+    font-weight: bold !important;
+}
+
+.step_main p {
+    color: white !important;
+    font-size: 24px !important;
+    font-weight: 100 !important;
+    letter-spacing: 1px !important;
+    margin: 0px !important;
+    padding: 0px !important;
+}
+
+.step_main h3 {
+    color: white !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+}
+
+.step_form_rnd {
+    margin-top: 60px;
+    padding: 20px 30px !important;
+    width: 430px;
+    height: 528px !important;
+    color: #868686 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    background: #fff;
+    border-radius: 26px;
+    box-shadow: 6px 6px 25px 0px rgba(0, 0, 0, 0.3);
+    /* position: absolute; */
+}
+
+.step_form {
+    margin-top: 60px;
+    padding: 20px 30px !important;
+    width: 430px;
+    height: 485px !important;
+    color: #868686 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    background: #fff;
+    border-radius: 26px;
+    box-shadow: 6px 6px 25px 0px rgba(0, 0, 0, 0.3);
+    /* position: absolute; */
+}
+
+.floating input {
+    padding: 6px !important;
+}
+
+.floating_rnd input {
+    margin: 10px 0px;
+    border: none !important;
+    border-bottom: 1px solid #ced4da !important;
+}
+
+.terms-step-form p {
+    margin-bottom: 0px !important;
+    margin-top: 0px !important;
+}
+
+.step_form h4 {
+    color: #155DAB;
+    text-align: center;
+    font-size: 18px;
+}
+
+select {
+    width: 100%;
+}
+
+.sf_title h2 {
+    font-size: 22px;
+    color: white;
+    position: relative;
+    text-align: center;
+}
+
+.step_form h3 {
+    color: #155DAB !important;
+    font-size: 13px;
+    font-weight: 700;
+    float: none;
+    line-height: 1.6;
+    margin: 0 0 4px 0;
+}
+
+.step_btn_box button {
+    background-color: #FF6A00;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 28px;
+    border: none;
+    cursor: pointer;
+}
+
+.policy_submit button {
+    background-color: #1758A8;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 28px;
+    border: none;
+    cursor: pointer;
+}
+
+.step_form_main form input,
+select {
+    /*    width: 100%;*/
+    padding: 6px 0;
+    margin: 5px 0;
+    border: 0;
+    border-bottom: 1px solid #999;
+    outline: none;
+    background: transparent;
+}
+
+.step_policy input {
+    width: 3% !important;
+}
+
+.step_policy label {
+    font-size: 10px !important;
+}
+
+#wpforms-6798-field_14 {
+    font-size: 11px !important;
+}
+
+.step_policy h6 {
+    color: #868686 !important;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.erc-orange-color {
+    color: #ff6a00;
+    font-size: 28px !important;
+    font-weight: bold;
+    font-family: Lato, arial, sans-serif;
+}
+
+.erc-blue-color {
+    color: #1758A8;
+    font-size: 28px !important;
+    font-weight: bold;
+    font-family: Lato, arial, sans-serif;
+}
+
+.erc-orange-clr {
+    color: #ff6a00;
+    font-size: 28px !important;
+    font-weight: 100;
+    font-family: Lato, arial, sans-serif;
+}
+
+.erc-blue-clr {
+    color: #1758A8;
+    font-size: 62px !important;
+    font-weight: bold;
+    font-family: Lato, arial, sans-serif;
+}
+
+.erc-grey-color {
+    color: #6b6b6b;
+    font-size: 18px;
+    font-weight: 100;
+    font-family: Lato, arial, sans-serif;
+}
+
+#form2 {
+    right: 660px !important;
+}
+
+
+.progress-section {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 15px;
+    background: #333;
+    padding: 1rem 2rem;
+    margin: 0 auto;
+}
+
+.task-progress {
+    margin: 1.5rem 0;
+}
+
+.task-progress p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #eee;
+}
+
+
+.progress {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    height: 10px !important;
+}
+
+.progress::-webkit-progress-bar {
+    background-color: #f0f0f0;
+}
+
+.progress::-webkit-progress-bar,
+.progress::-webkit-progress-value {
+    border-radius: 10px;
+}
+
+.progress::-moz-progress-bar {
+    border-radius: 10px;
+}
+
+.progress1::-webkit-progress-value {
+    background: #56b6ff;
+}
+
+.progress2::-webkit-progress-value {
+    background: #ffb453;
+}
+
+.progress3::-webkit-progress-value {
+    background: #3fff76;
+}
+
+.small_business {
+    padding: 28px;
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    align-items: center;
+}
+
+.small_business {
+    background-color: #f6f6f6;
+    border-radius: 21px 21px 21px 21px;
+    overflow: hidden;
+}
+
+.small_business_text a {
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: underline !important;
+    font-weight: bold;
+    font-size: 14px;
+    color: #2ea3f2;
+}
+
+
+.small_business_text p {
+    font-size: 17px;
+    color: #000000;
+    font-family: "Lato", arial, sans-serif;
+    padding: 10px;
+}
+
+.tax_video video {
+    border-radius: 15px !important;
+    max-width: 84%;
+}
+
+/* ERC Fact button CSS */
+.index-btn {
+    float: left !important;
+    width: 136px;
+    padding: 6px 18px 5px 20px !important;
+    position: relative;
+    background-color: #FFFFFF;
+    border-radius: 50px;
+    border: 2px solid #155dab;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #0087bd !important;
+    border-width: 2px !important;
+    border-color: #0087bd;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.index-btn:hover {
+    background-color: #FFFFFF;
+    width: 160px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #155dab;
+    letter-spacing: 0cap;
+}
+
+.index-btn .fas {
+    position: absolute;
+    font-size: 13px;
+    top: 33%;
+    color: #155dab;
+    transform: translateX(-120%);
+    opacity: 0;
+}
+
+.index-btn:hover .fas {
+    opacity: 1;
+    transform: translateX(-120%);
+    font-size: 13px;
+    transition: 0.5s all ease-in-out;
+}
+
+/* ERC FAQ button */
+
+.index-btn-erc {
+    float: left !important;
+    /* text-align: center !important; */
+    padding: 6px 18px 5px 20px !important;
+    position: relative;
+    background-color: #FFFFFF;
+    border-radius: 50px;
+    border: 2px solid #155dab;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #0087bd !important;
+    border-width: 2px !important;
+    border-color: #0087bd;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.index-btn-erc:hover {
+    background-color: #FFFFFF;
+    width: 160px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #155dab;
+    letter-spacing: 0cap;
+}
+
+.index-btn-erc .fas {
+    position: absolute;
+    font-size: 13px;
+    top: 33%;
+    color: #155dab;
+    transform: translateX(-120%);
+    opacity: 0;
+}
+
+.index-btn-erc:hover .fas {
+    opacity: 1;
+    transform: translateX(-120%);
+    font-size: 13px;
+    transition: 0.5s all ease-in-out;
+}
+
+/* Book Free Consultation button  CSS */
+.book_free_btn {
+    /* width: 290px; */
+    padding: 6px 35px;
+    position: relative;
+    background-color: #e8f4f9;
+    border-radius: 50px;
+    border: 2px solid #155dab;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #0087bd !important;
+    border-width: 2px !important;
+    border-color: #0087bd;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.book_free_btn:hover {
+    background-color: #FFFFFF;
+    /* width: 300px; */
+    padding: 6px 45px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #155dab;
+    letter-spacing: 0cap;
+}
+
+.book_free_btn .fas {
+    position: absolute;
+    top: 33%;
+    color: #155dab;
+    transform: translateX(80%);
+    opacity: 0;
+}
+
+.book_free_btn:hover .fas {
+    opacity: 1;
+    transform: translateX(1440%);
+    font-size: 13px;
+}
+
+
+
+.blue_book_free_btn:hover .fas {
+    opacity: 1;
+    transform: translateX(1440%);
+    font-size: 13px;
+}
+
+/*Schedule a free call CSS RnD Start*/
+.schedule_free_btn {
+    /* width: 220px; */
+    padding: 6px 30px;
+    position: relative;
+    background-color: #fff;
+    border-radius: 50px;
+    border: 2px solid #155dab;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #0087bd !important;
+    border-width: 2px !important;
+    border-color: #0087bd;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.schedule_free_btn:hover {
+    background-color: #FFFFFF;
+    padding: 6px 40px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #155dab;
+    letter-spacing: 0cap;
+    color: #155dab !important;
+}
+
+.schedule_free_btn .fas {
+    position: absolute;
+    font-size: 13px;
+    top: 33%;
+    color: #155dab;
+    transform: translateX(70px);
+    opacity: 0;
+}
+
+.schedule_free_btn:hover .fas {
+    opacity: 1;
+    transform: translateX(1600%);
+    font-size: 12px;
+}
+
+/*Schedule a free call CSS RnD End*/
+
+/* Browser All FAQ's Button css */
+.browse_btn {
+    /* width: 190px; */
+    padding: 6px 6px;
+    position: relative;
+    background-color: #FFFFFF;
+    border-radius: 50px;
+    border: 2px solid #155dab !important;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #0087bd !important;
+    border-width: 2px !important;
+    border-color: #0087bd;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+.browse_btn:hover {
+    background-color: #FFFFFF;
+    width: 200px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #155dab;
+    letter-spacing: 0cap;
+}
+
+.browse_btn .fas {
+    position: absolute;
+    top: 30%;
+    color: #155dab;
+    transform: translateX(80%);
+    opacity: 0;
+}
+
+.browse_btn:hover .fas {
+    opacity: 1;
+    transform: translateX(1050%);
+    font-size: 13px;
+}
+
+#browse_btn {
+    /* width: 190px; */
+    padding: 7px 20px;
+    position: relative;
+    background-color: #FFFFFF;
+    border-radius: 50px;
+    border: 2px solid #155dab !important;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    overflow: hidden;
+    transition: 500ms;
+    color: #0087bd !important;
+    border-width: 2px !important;
+    border-color: #0087bd;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600 !important;
+}
+
+#browse_btn:hover {
+    background-color: #FFFFFF;
+    padding: 7px 30px;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    border: none;
+    border: 2px solid #155dab;
+    letter-spacing: 0cap;
+    transition: all 0.5s ease 0ms !important;
+}
+
+#browse_btn .fas {
+    position: absolute;
+    top: 30%;
+    color: #155dab;
+    transform: translateX(80%);
+    opacity: 0;
+}
+
+#browse_btn:hover .fas {
+    opacity: 1;
+    transform: translateX(1050%);
+    font-size: 13px;
+}
+
+.book_a_free_center h1 {
+    font-size: 26px;
+    color: #4f4f4f;
+    font-weight: bold;
+    padding-bottom: 20px;
+}
+
+.book_a_free_center p {
+    font-family: "Lato", arial, sans-serif;
+    color: #4f4f4f;
+}
+
+.talk_expert {
+    background-color: #e8f4f9;
+    border-radius: 25px 25px 25px 25px;
+    overflow: hidden;
+}
+
+.talk_expert_text {
+    padding: 51px 100px;
+}
+
+.talk_expert_text p {
+    font-size: 14px;
+    color: #343434;
+    font-family: lato;
+}
+
+.blue {
+    width: 530px;
+    height: 400px;
+    background-image: linear-gradient(129deg, #0087bd 0%, #1758a8 100%);
+    border-radius: 26px;
+    box-shadow: 0px 2px 18px 0px rgba(21, 92, 170, 0.67);
+    position: relative;
+}
+
+.white {
+    width: 530px;
+    height: 400px;
+    background: #fff;
+    border-radius: 26px;
+    box-shadow: 0px 2px 18px 0px rgba(21, 92, 170, 0.67);
+    position: relative;
+
+}
+
+.fortune {
+    width: 508px !important;
+    height: 110px;
+    background: #fff;
+    border-radius: 26px;
+    box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fortune p {
+    font-weight: 700;
+    font-size: 20px;
+    color: #707070 !important;
+    text-align: center;
+    padding-top: 14px;
+    margin-bottom: 0px;
+}
+
+.erc_fact ul li {
+    color: #343434;
+    font-size: 16px;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.talk_expert_img {
+    padding: 60px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.talk_expert_img p {
+    text-align: center;
+}
+
+.erc_book {
+    background-image: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/erc-book.webp");
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 106px 0px;
+    background-position: 3px -21px;
+}
+
+.erc_book-mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/07/Group-7613.webp");
+    background-position: center;
+    background-size: cover;
+}
+
+.erc_contant_book {
+    padding: 102px 52px 46px 92px;
+}
+
+.erc_book h1 {
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 32px;
+    word-wrap: break-word;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.erc_book p {
+    color: #ffffff !important;
+    font-size: 16px;
+    word-wrap: break-word;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.erc_book a {
+    text-decoration: none;
+    padding: 12px;
+    color: #FFFFFF !important;
+    border-radius: 24px;
+    font-size: 15px;
+    background-color: #f1783c;
+    padding: 8px 22px 8px 22px;
+    border: 2px solid #FFFFFF;
+}
+
+.small_business_story p,
+h2 {
+    font-family: 'Montserrat', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: #666;
+    line-height: 2.7em;
+}
+
+.the-occams-way h1 {
+    line-height: 0.9 !important;
+    padding-bottom: 66.6px;
+}
+
+.book-a-free h1 {
+    line-height: 0.9 !important;
+}
+
+.quizz_contant p {
+    padding-right: 136px;
+    margin-bottom: 0;
+    font-size: 16px;
+    /* color:#646464 !important; */
+}
+
+.quizz_contant h4 {
+    font-size: 24px;
+    padding-right: 30px;
+}
+
+.step_main_btn a {
+    text-decoration: none;
+}
+
+#step_form_apply_btn {
+    color: #1758a8 !important;
+    border-color: #1758a8;
+    border-radius: 43px;
+    font-size: 15px;
+    background-color: #ffffff;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    padding: 8px 32px 8px 32px;
+    line-height: 1.7em !important;
+    border: 2px solid;
+    margin: 16px !important;
+}
+
+#step_form_book_btn {
+    color: #ffffff !important;
+    border-color: #ffffff;
+    border-radius: 43px;
+    font-size: 15px;
+    background-color: #0c82b3;
+    box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+    padding: 8px 32px 8px 32px;
+    line-height: 1.7em !important;
+    border: 2px solid;
+    margin: 16px !important;
+}
+
+.tex-credit-link-color {
+    color: #0087bd;
+}
+
+
+.accordian {
+    max-width: 100%;
+    display: block;
+    /* margin: 100px auto; */
+}
+
+/* Anchors-landing-page CSS Ends */
+
+/* Active */
+.accordion-item.is-active .accordion-thumb::after {
+    transform: rotate(45deg);
+}
+
+/* End Ashfaq-Css */
+
+/* start css for spacing*/
+.m-b-20 {
+    margin-bottom: 20px;
+}
+
+.m-b-180 {
+    margin-bottom: 180px;
+}
+
+.p-l-r-50 {
+    padding: 0px 52px;
+}
+
+.faq_service_text_inner p {
+    margin-top: 1.6rem;
+}
+
+.team_content a {
+    text-decoration: underline !IMPORTANT;
+    color: #fff;
+    font-size: 15px;
+}
+
+.team_content a:hover {
+    color: #2ea3f2;
+    font-size: 15px;
+}
+
+.read_more {
+    margin-top: -10px;
+}
+
+/* End Css for spcing */
+
+/* Media Query Stared*/
+
+@media only screen and (min-width: 1920px) and (max-width:2700px) {
+
+    .tax_credit_nav {
+        width: 12% !important;
+    }
+
+    .resource_nav {
+        width: 9% !important;
+    }
+
+    .login_nav {
+        width: 10% !important;
+        position: absolute !important;
+        right: 28%;
+    }
+
+    .testimonial_box2 {
+        position: relative;
+        top: 350px;
+        padding: 50px;
+    }
+
+    .lp_10_txt_space {
+        margin-top: -550px !important;
+        margin-bottom: 450px !important;
+    }
+
+    .wld_clt_fest {
+        padding: 410px 0px 0px 0px;
+        text-align: center;
+    }
+
+    .world_culture_bg {
+        padding: 200px 0px 400px 0px;
+    }
+
+    .main_faq {
+        width: 426px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .dropdown_login {
+        right: 17% !important;
+    }
+
+    .slider,
+    .slide {
+        height: 45vh !important;
+    }
+
+    #btn-connect-360 {
+        position: relative;
+        right: 8px;
+    }
+
+    #btn-smart-login {
+        position: relative;
+        right: 8px;
+    }
+
+}
+
+/*For Mobile Devices */
+@media screen and (min-width:0px) and (max-width:426px) {
+    .service_content {
+        padding: 346px 0px 22px 23px !important;
+        color: #fff;
+    }
+
+    .service_content h1 {
+        font-weight: bold !important;
+        font-family: "Lato", arial, sans-serif !important;
+        font-size: 64px !important;
+        padding: 0px;
+    }
+
+    .service_content h4 {
+        font-weight: 600;
+        font-size: 23px;
+        color: #FFFFFF;
+    }
+
+    .service_content h2 {
+        font-size: 45px;
+    }
+
+
+
+    .service_content_bluclr {
+        color: #fff;
+    }
+
+    .service_content_bluclr h1 {
+        font-weight: bold !important;
+        font-family: "Lato", arial, sans-serif !important;
+        font-size: 64px !important;
+        padding: 0px;
+    }
+
+    .service_content_bluclr h4 {
+        font-weight: 600;
+        font-size: 18px;
+        color: #FFFFFF;
+    }
+
+    .contact_form {
+        padding: 0px 4px 43px 4px;
+
+    }
+
+    .form_intro p {
+        display: none;
+    }
+
+    .help_card_text h2 {
+        font-size: 24px;
+    }
+
+    .help_card_text p {
+        padding: 0px;
+    }
+
+    .contact_form {
+        padding: 33px;
+    }
+
+    .step {
+        background-position: center;
+    }
+
+    .step_form {
+        width: 364px;
+        height: 540px !important;
+    }
+
+    #btn_next {
+        padding: 8px 22px !important;
+    }
+
+    .tax_video video {
+        max-width: 100%;
+        padding-top: unset !important;
+    }
+
+    .erc-blue-color {
+        font-size: 21px !important;
+    }
+
+    .erc-orange-color {
+        font-size: 21px !important;
+    }
+
+    .erc-grey-color {
+        font-size: 14px !important;
+    }
+
+    .erc_fact ul li {
+        font-size: 12px !important;
+    }
+
+    .talk_expert_text {
+        padding: 0px !important;
+    }
+
+    .talk_expert_img p {
+        text-align: left;
+    }
+
+    .fortune {
+        width: 90% !important;
+    }
+
+    .erc-page-seven-title-black {
+        font-size: 34px !important;
+    }
+
+    .erc-page-seven-title-orange {
+        font-size: 33px !important;
+    }
+
+    .erc-page-seven h4 {
+        font-size: 22px !important;
+    }
+
+    .erc-page-seven h3 {
+        font-size: 30px !important;
+    }
+
+    .erc-page-seven p {
+        font-size: 12px !important;
+    }
+
+    .last-board-mobile {
+        padding: 26px !important;
+    }
+
+    .get_started_text h1 {
+        font-size: 32px !important;
+    }
+
+    .mobile-align-address {
+        text-align: center !important;
+    }
+
+    .fortune p {
+        font-size: 12px !important;
+    }
+
+    .service_content_team {
+        padding: 324px 0px 16px 0px !important;
+    }
+
+    .service_content_team h2 {
+        font-size: 45px !important;
+    }
+
+    .service_content_team h1 {
+        font-size: 64px !important;
+    }
+
+    .spacing {
+        padding: 0px !important;
+    }
+
+    .team_blue_sub_title {
+        font-size: 38px !important;
+    }
+
+    .team_orange_title {
+        font-size: 25px !important;
+    }
+
+    .mobile-view-padding {
+        padding: 5px 30px !important;
+    }
+
+    .sf-title {
+        /* margin-bottom: -43px !important;
+        padding: 20px 0px 0px 0px; */
+    }
+
+    .step_main_btn-mobile a {
+        text-align: center;
+    }
+
+    .blue-card-erc {
+        margin-top: 10px;
+    }
+
+    .one_stop {
+        padding: 0px 37px 0px 36px !important;
+    }
+
+    .about_center_text p {
+        padding: 0px 37px 0px 36px !important;
+    }
+
+    .about_tree h2 {
+        font-size: 25px !important;
+        padding: 0px !important;
+        font-weight: bold;
+    }
+
+    .about_tree h1 {
+        font-size: 55px !important;
+    }
+
+    .mobile-padding-about {
+        padding: 0px 37px 0px 37px !important;
+    }
+
+    .about_tree p {
+        padding: 0px;
+    }
+
+    .get_started_text {
+        padding: 336px 0px 20px 10px;
+    }
+
+    .erc_contant_book {
+        padding: 297px 57px 67px 48px !important;
+    }
+
+    .erc_contant_book h1 {
+        line-height: 1.5 !important;
+        font-size: 22px !important;
+        color: white !important;
+        font-weight: 500 !important;
+        font-family: "Lato", arial, sans-serif !important;
+        padding: 0px 15px !important;
+    }
+
+    .erc_contant_book p {
+        font-size: 16px !important;
+        color: white !important;
+        font-weight: 300 !important;
+        font-family: "Lato", arial, sans-serif !important;
+        padding: 0px 15px;
+    }
+
+    .erc_book-mobile a {
+        text-decoration: none;
+        padding: 12px;
+        color: #FFFFFF !important;
+        border-radius: 24px;
+        font-size: 12px;
+        background-color: #f1783c;
+        padding: 8px 13px 10px 22px;
+        border: 2px solid #FFFFFF;
+        margin-left: 26% !important;
+    }
+
+    .step_main {
+        padding-right: 30px !important;
+        padding-left: 34px !important;
+    }
+
+    .small_business_text {
+        padding-top: 20px !important;
+    }
+
+    .about_our h1 {
+        font-size: 14px !important;
+    }
+
+    .about_our h2 {
+        font-size: 24px !important;
+    }
+
+    .arw-btn-spc-rit {
+        margin-left: 75px !important;
+        margin-top: 13px !important;
+    }
+
+    .arw-btn-spc-left {
+        margin-top: 26px;
+    }
+
+    .slide {
+        margin: 0px !important;
+        text-align: center !important;
+    }
+
+    .tip_block {
+        padding-right: 15px !important;
+        margin-bottom: 26px !important;
+    }
+
+    .contact_form {
+        margin: 17px 4px 25px 4px !important;
+        position: initial;
+    }
+
+    /* .left_help_card{
+        text-align: center !important;
+        padding-right: 0px !important;
+    } */
+    .about-cta-mobile {
+        text-align: center !important;
+    }
+
+    /* .appoinment_link {
+        text-align: center !important;
+    } */
+
+    /* .icon {
+        text-align: center !important;
+    } */
+
+    .left_help_card p {
+        /* text-align: center !important; */
+        padding-right: 0px !important;
+    }
+
+    .custom-container {
+        width: 100%;
+        padding: 0px !important;
+        /* padding-right: var(--bs-gutter-x, 0rem) !important;
+        padding-left: var(--bs-gutter-x, 0rem) !important; */
+    }
+
+    .small_business_text p {
+        font-size: 17px !important;
+        color: #000000 !important;
+        font-family: "Lato", arial, sans-serif !important;
+    }
+
+    .erc-lp-support {
+        padding: 2px 10px !important;
+    }
+
+    .service_text {
+        padding: 0px 23px !important;
+    }
+
+    .btn-close {
+        position: relative;
+        top: -335px !important;
+        right: 4px;
+    }
+
+    .contact_usa h1 {
+        margin-left: 145px;
+    }
+
+    .service-btn-space {
+        padding: 0px 0px !important;
+    }
+
+    .pop-up-form-content {
+        margin-left: 0px !important;
+    }
+
+    .pop-up-btn {
+        background-color: white;
+        padding: 8px 70px 8px 70px !important;
+        border-radius: 25px;
+        margin-top: 20px;
+        border: none;
+        text-align: left;
+        margin-bottom: 50px;
+    }
+
+    .box_space_c {
+        padding: 0px !important;
+    }
+
+    .step_form_rnd {
+        width: 365px !important;
+        height: 538px !important;
+    }
+
+    .step_form_rnd {
+        margin-top: 30px !important;
+    }
+
+    .form_padd_mob {
+        padding-bottom: 50px !important;
+    }
+
+    .et_pb_column_8 {
+        margin: 0px !important;
+    }
+
+    .et_pb_column_9 {
+        margin: 0px !important;
+    }
+
+    .et_pb_column_10 {
+        margin: 0px !important;
+    }
+
+    .videos-slider-2 {
+        padding: 0px !important;
+    }
+
+    .slider-nav-thumbnails {
+        padding: 0px !important;
+    }
+
+    .hide_popup_mobile {
+        display: none;
+        visibility: hidden !important;
+    }
+
+    .join_our_community_accordian {
+        margin-left: 31px !important;
+    }
+
+    .small-business-lp {
+        width: 93% !important;
+        margin: 0px 20px !important;
+    }
+
+    .Sponser_img {
+        padding: unset !important;
+        text-align: center !important;
+    }
+
+    .Sponser_img img {
+        padding-top: 16px !important;
+    }
+
+    .sb-owner-body {
+        padding: 235px 29px 30px 28px !important;
+    }
+
+    .sb-owner {
+        margin: 0px 39px !important;
+        width: 80% !important;
+    }
+
+    .art-blue-clr {
+        font-size: 18px !important;
+    }
+
+    .art-orange-clr {
+        font-size: 18px !important;
+    }
+
+    .range_slider_blue {
+        width: 88% !important;
+        margin: 0px 30px !important;
+    }
+
+    .range_result_white {
+        width: 86% !important;
+        margin: 0px 32px !important;
+        padding: 36px 0px 36px 0px !important;
+    }
+
+    /* .range_result_white_text p{
+        margin: unset !important;
+        padding: unset !important;
+    } */
+
+    .white_board_content a {
+        /* margin: unset !important; */
+        margin-left: 72px;
+    }
+
+    .white_board_content {
+        display: flex;
+    }
+
+    #white_btn_art {
+        width: 60%;
+        margin-left: 72px !important;
+    }
+
+    .range_slider_blue {
+        margin-bottom: 40px !important;
+    }
+
+    .expert_box {
+        text-align: center;
+        padding-top: 16px;
+    }
+
+}
+
+/*For Tablet Devices */
+
+@media only screen and (min-width:425px) and (max-width: 768px) {
+    .contact_form {
+        margin: 140px 40px 0px 40px !important;
+    }
+
+    .step_form {
+        width: 296px;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .logo {
+        height: 34px !important;
+    }
+
+    .mobile_popup {
+        background-color: #0f66ae;
+        padding-bottom: 30px;
+        border-top-right-radius: 20px;
+        border-top-left-radius: 20px;
+        padding-top: 50px;
+        padding-right: 50px;
+        padding-left: 50px;
+    }
+
+    .mobile_popup p {
+        margin-top: 10px !important;
+    }
+
+    .popup_left {
+        background-color: unset;
+        border-radius: 26px 0px 0px 26px;
+        text-align: center;
+        padding: 0px 20px 0px 20px;
+    }
+
+    .popup_container {
+        width: 85% !important;
+        margin: 0 auto !important;
+    }
+
+    .one_stop h1 {
+        font-size: 38px !important;
+        line-height: 24px !important;
+    }
+
+    .one_stop h2 {
+        font-size: 25px;
+
+    }
+
+    .faq_service_text_inner h2 {
+        padding: 20px 10px;
+        /* background-color: chartreuse; */
+    }
+
+    .service_sub_title {
+        font-size: 22px;
+    }
+
+    .team_content p {
+        font-size: 13px;
+    }
+
+    .team_content h3 {
+        font-size: 26px;
+    }
+
+    .faq_service_text_inner h2 {
+        padding: 0px;
+        font-size: 12px !important;
+    }
+
+    .tax_expert {
+        font-size: 60px !important;
+        color: #fff;
+    }
+
+    .step_form {
+        padding: 30px !important;
+        width: 100%;
+        height: 540px !important;
+        color: #155DAB;
+        background: #fff;
+        border-radius: 26px;
+        /* position: absolute; */
+    }
+
+    .rnd_top_txt_left {
+        padding: 50px 0px 0px 0px !important;
+    }
+
+    .tax_exp_txt h1 {
+        font-size: 40px !important;
+        color: #fff;
+    }
+
+    .service_content {
+        padding: 336px 12px 24px !important;
+    }
+
+    .service_content h1 {
+        font-size: 64px !important;
+    }
+
+    .service_content h4 {
+        font-size: 24px !important;
+    }
+
+
+    .service_content_bluclr {
+        padding: 336px 12px 24px !important;
+    }
+
+    .service_content_bluclr h1 {
+        font-size: 64px !important;
+    }
+
+    .service_content_bluclr h4 {
+        font-size: 24px !important;
+    }
+
+    .service_sub_title {
+        padding: 90px 0px 0px 0px !important;
+    }
+
+    .srv_btn_mobile {
+        padding: 0px 20px 30px 20px !important;
+    }
+
+    .srv_img_res {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .service_sub_title_2 {
+        padding-bottom: 36px;
+    }
+
+    .arw-btn-spc-rit_buy_sell {
+        margin-left: 122px !important;
+    }
+
+    .snd_sec {
+        padding: 50px 30px 50px 30px !important;
+    }
+
+
+
+    .snd_sec h2 {
+        font-size: 24px !important;
+    }
+
+    .snd_sec h4 {
+        font-size: 20px !important;
+    }
+
+    .snd_rnd_list {
+        padding: 0px 10px 0px 10px !important;
+        margin: unset !important;
+
+    }
+
+    .fst_rnd_list {
+        padding: 0px 50px 0px 22px !important;
+        line-height: 1.6 !important;
+    }
+
+    .blue_bg {
+        padding: 19px !important;
+    }
+
+    .tax_expert {
+        padding: 40px 0px 0px 0px !important;
+    }
+
+    .blue_btn_size {
+        padding-bottom: 60px !important;
+        padding-left: 40px !important;
+    }
+
+    .tax_img_cntr {
+        padding-top: 12px !important;
+    }
+
+    .eligible_sec_main {
+        padding-top: 50px;
+    }
+
+    /*.trd_sec_align{
+    padding-left: 30px !important;
+    padding-right: 10px !important;
+}
+*/
+
+
+    .txt_sec h1 {
+        padding-top: 38px !important;
+    }
+
+    .point_sec h1 {
+        padding-bottom: 30px !important;
+        padding-top: 70px !important;
+        padding-left: 40px !important;
+        padding-right: 40px !important;
+    }
+
+    .criteria_box {
+        padding: 0px 30px !important;
+    }
+
+    .rnd_box_1 {
+        margin-left: 0px !important;
+    }
+
+    .rnd_box_2 {
+        margin-left: 0px !important;
+    }
+
+    .rnd_box_3 {
+        margin-left: 0px !important;
+    }
+
+    .rnd_box_4 {
+        margin-left: 0px !important;
+    }
+
+
+    .blue_bg_mobile {
+        background-image: linear-gradient(108deg, #0087bd 0%, #1758a8 100%);
+        border-radius: 30px 30px 30px 30px;
+        padding: 0px 0px 40px 0px;
+    }
+
+    .blu_sec_mobile h2 {
+        font-family: "Lato", arial, sans-serif;
+        font-size: 20px;
+        color: #fff;
+        font-weight: 600;
+        padding: 0px 20px 0px 20px;
+    }
+
+    .blu_sec_mobile h4 {
+        font-family: "Lato", arial, sans-serif;
+        font-size: 18px;
+        color: #fff;
+        font-weight: 100;
+        padding: 16px 0px 0px 20px;
+    }
+
+    .rnd_cta {
+        padding-left: 20px;
+        padding-top: 16px;
+    }
+
+    .rnd_book_sec {
+        padding-top: 50px !important;
+    }
+
+    .rnd_faq {
+        padding-top: 50px !important;
+    }
+
+    .org_mob {
+        padding: 0px 35px !important;
+    }
+
+    .srv_txt {
+        padding: unset !important;
+    }
+
+    .home_bnr_three_colm_mob {
+        width: 444px;
+        padding: 60px 80px 0px 60px;
+    }
+
+    .slick-slider {
+        margin-bottom: 0px !important;
+        padding-top: 30px;
+        padding-left: 31px;
+    }
+
+    .slick-slider {
+        margin-bottom: 0px !important;
+    }
+
+    .mob_txt_slide {
+        width: 100% !important;
+    }
+
+    .world_culture_bg {
+        padding: 54px 0px !important;
+    }
+
+    .wld_clt_fest img {
+        max-width: 70% !important;
+    }
+
+    .slick-dots {
+        position: static !important;
+        bottom: -16px !important;
+    }
+
+    .cal_box_img {
+        padding-bottom: 50px !important;
+
+    }
+
+    .book_txt {
+
+        font-size: 24px !important;
+    }
+
+    .free_const_txt {
+        font-size: 36px !important;
+    }
+
+    .book-a-free h1 {
+        line-height: 0.5 !important;
+    }
+
+    .client_txt_mob {
+        font-size: 24px !important;
+        color: #ee783b !important;
+        font-weight: 550 !important;
+    }
+
+    .video_txt_mob {
+        font-size: 36px !important;
+        color: #0087bd !important;
+        line-height: 0.9 !important;
+        font-weight: 600 !important;
+    }
+
+    .client_text_mob {
+        font-size: 24px !important;
+        color: #ee783b !important;
+        font-weight: 550 !important;
+    }
+
+    .testimonials_txt_mob {
+        font-size: 36px !important;
+        color: #0087bd !important;
+        line-height: 0.9 !important;
+    }
+
+    .the {
+        font-size: 24px !important;
+        color: #ee783b !important;
+    }
+
+    .occams_way {
+        font-size: 36px !important;
+        color: #0087bd !important;
+        line-height: 0.9 !important;
+    }
+
+    .the-occams-way h1 {
+        line-height: 0.9 !important;
+        padding-bottom: 30.6px;
+    }
+
+    .testimonial_box2 {
+        position: relative !important;
+        top: 0px !important;
+        padding: 0px !important;
+    }
+
+    .team_three_mob {
+        width: 312px;
+        padding: 30px 0px;
+    }
+
+    .deep_blog_mob {
+        width: 312px;
+        padding: 30px 0px;
+    }
+
+    .tip p {
+        padding: 0px 20px !important;
+    }
+
+    .tip {
+        padding: 30px 0px !important;
+    }
+
+    .lp_10_txt_space {
+        margin-top: -50px !important;
+        margin-bottom: 40px !important;
+    }
+
+    .about_btn_cntr {
+        padding-left: 56px !important;
+    }
+
+    .modal-content {
+        top: 0px !important;
+    }
+
+    .deep_card_block {
+        padding: 20px !important;
+    }
+
+    .slick-dots {
+        position: relative !important;
+        text-align: -webkit-center !important;
+        top: -30px !important;
+        left: -20px;
+    }
+
+    .testimonial_box_mob_pd {
+        padding-left: 7px !important;
+    }
+
+    .et_pb_text_inner h4 {
+        font-size: 14px !important;
+        text-align: center !important;
+    }
+
+    .et_pb_text_inner h3 {
+        font-size: 22px !important;
+        text-align: center !important;
+        padding-top: 20px !important;
+    }
+
+    .et_pb_text_inner {
+        padding: 0px 30px !important;
+    }
+
+    .team_contain p {
+        line-height: 20px !important;
+    }
+
+    .btn-close {
+        position: relative;
+        top: -380px !important;
+        right: 6px;
+    }
+
+    .transperent_sec {
+        position: absolute;
+        top: 16% !important;
+        left: 0%;
+    }
+
+    .ourspeak_content h1 {
+        font-size: 60px !important;
+    }
+
+    .ourspeak_content h2 {
+        font-family: "Lato", arial, sans-serif !important;
+        font-size: 22px !important;
+        color: #fff;
+    }
+
+    .webinar_org_txt h1 {
+        font-size: 20px !important;
+    }
+
+    .our_speak h1 {
+        font-size: 50px !important;
+    }
+
+    .step_main h1 {
+        font-family: "Lato", arial, sans-serif !important;
+        color: white !important;
+        font-size: 46px !important;
+        text-align: initial;
+        font-weight: bold !important;
+    }
+
+    .ertc_form {
+        padding: 0px 20px !important;
+    }
+
+    .erc_fact_mob {
+        padding: 20px 20px !important;
+    }
+
+    .talk_expert {
+        padding: 50px 20px !important;
+        margin: 0px 20px !important;
+        width: 93% !important;
+    }
+
+    .erc-blue-clr {
+        font-size: 46px !important;
+    }
+
+    .faq_align {
+        padding-top: 30px !important;
+    }
+
+    .accordian .card_1 .card-header h3 {
+        padding: 15px !important;
+        padding-right: 40px !important;
+    }
+
+    .eligi_padd_mob {
+        padding: 0px 20px !important;
+    }
+
+    .org_bg h2 {
+        font-size: 18px !important;
+    }
+
+    .doc_list {
+        font-size: 18px;
+        padding: 80px 20px 0px 20px !important;
+    }
+
+    .ourspeak_content h2 {
+        font-family: "Lato", arial, sans-serif !important;
+        font-size: 22px !important;
+        color: #fff;
+    }
+
+    .our_speak h1 {
+        font-size: 50px !important;
+    }
+
+    .ourspeak_content_mob {
+        padding: 220px 12px 24px !important;
+        background-position: center;
+        color: #fff;
+        background-size: cover;
+    }
+
+    .ourspeak_content_mob h1 {
+        font-size: 58px;
+        font-weight: 600;
+        font-family: "Lato", arial, sans-serif;
+    }
+
+    .ourspeak_content_mob h2 {
+        font-size: 16px;
+        color: #fff;
+        font-family: "Lato", arial, sans-serif;
+    }
+
+    .webinar_org_txt h1 {
+        font-size: 20px !important;
+    }
+
+    .webi_summ {
+        padding: 0px 20px !important;
+    }
+
+    .webi_summ h1 {
+        font-size: 34px !important;
+    }
+
+    .webi_summ_p {
+        padding: 0px 20px !important;
+    }
+
+    .webi_summ_p p {
+        font-size: 16px !important;
+    }
+
+    .webi_img {
+        padding-left: 116px !important;
+        padding-top: 0px !important;
+    }
+
+    .img_content {
+        padding: 30px 58px !important;
+    }
+
+    .facts_mob_align {
+        padding: 20px 20px !important;
+    }
+
+}
+
+/*sairaj_responsive*/
+/*For Laptop 1024px Devices */
+
+@media only screen and (min-width:769px) and (max-width: 1024px) {
+
+    .faq_service_text_inner h2 {
+        padding: 0px 4px !important;
+        font-size: 12px !important;
+        /* background-color: red; */
+    }
+
+    .faq_service_text_inner h2 {
+        padding: 0px 4px !important;
+        font-size: 14px !important;
+        /* background-color: yellow;    */
+    }
+
+    .faq_service_text_inner h2 {
+        padding: 0px 4px !important;
+        font-size: 14px !important;
+        /* background-color: yellow;    */
+    }
+
+    .arw-btn-spc-rit {
+        margin-left: 42px !important;
+    }
+
+    .contact_us {
+        background-position: center;
+    }
+
+    .card {
+        margin: 10px !important;
+    }
+
+    .help_card_text h2 {
+        font-size: 21px;
+    }
+
+    .help_card_text p {
+        padding: 0px;
+        font-size: 10px;
+    }
+
+    .help_card_text a {
+        font-size: 7px !important;
+    }
+
+    .login_nav {
+        position: absolute;
+        right: 18% !important;
+    }
+
+    #btn-connect-360 {
+        position: relative;
+        left: -6px;
+    }
+
+
+}
+
+/*For Laptop 1440px Devices */
+
+@media screen and (min-width:1025px) and (max-width:1440px) {
+    .help_card_text h2 {
+        font-size: 19px !important;
+    }
+
+    .help_card_text p {
+        font-size: 10px !important;
+    }
+
+    .icon_box_book {
+        padding: 20px 0px 20px 0px !important;
+        font-size: 10px !important;
+        font-weight: 500 !important;
+    }
+
+    .p-l-r-50 {
+        padding: 0px !important;
+    }
+
+    .help_card {
+        padding: 26px 24px !important;
+    }
+}
+
+/* Media Query Ended */
+
+
+.video-section .pattern-overlay {
+    background-color: rgba(71, 71, 71, 0.59);
+    /*padding: 110px 0 32px;*/
+    min-height: 496px;
+    /* Incase of overlay problems just increase the min-height*/
+}
+
+.slider--vdo .slider__main .item__video {
+    width: 100%;
+    height: auto;
+    padding-bottom: 56.25%;
+    position: relative;
+}
+
+.slider--vdo .slider__main .item__video iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+}
+
+.slider--vdo .slider__main .item__video:after {
+    display: none;
+}
+
+@media screen and (min-width: 1200px) {
+    .slider--vdo .slider__main .item__video:after {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 3;
+        cursor: move;
+    }
+}
+
+.slider--vdo .slider__main .item.slick-current .item-video__video:after {
+    display: none;
+}
+
+.slider--vdo .slider__thumbs {
+    padding-bottom: 20px;
+}
+
+.slider--vdo .slider__thumbs .item {
+    padding: 20px 10px;
+    width: 275px;
+}
+
+.slider--vdo .slider__thumbs .item__thumb {
+    cursor: pointer;
+    padding-bottom: 56.25%;
+    position: relative;
+    width: 100%;
+    border: 1px solid transparent;
+}
+
+.slider--vdo .slider__thumbs .item__thumb img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffffff;
+    border-radius: 15px;
+}
+
+.slider--vdo .slider__thumbs .item__caption {
+    display: block;
+    width: 100%;
+    height: 22px;
+    line-height: 22px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.slider--vdo .slider__thumbs .item.active .item__thumb {
+    border-color: #000000;
+}
+
+.slider--vdo .slider .slick-dots li button {
+    background: #ddddd8;
+}
+
+.video-section .buttonBar {
+    display: none;
+}
+
+.player {
+    font-size: 1px;
+}
+
+.navi_main {
+    /* position: fixed; */
+    /*            background-color: white;*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-content: center;
+    z-index: 999999;
+}
+
+
+.navi {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 0px;
+
+}
+
+/* End Ashfaq-Css 
+
+/* Start Client & Employee TESTIMONIAL */
+
+.ce_testimonial {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/05/studio-microphone-pop-shield-mic-empty-recording-studio.png");
+}
+
+/* .service_content_team {
+    padding: 120px 0px;
+    color: #fff;
+} */
+
+.service_content_team h4 {
+    font-weight: 600;
+    font-size: 28px;
+    color: #FFFFFF;
+}
+
+/* .service_content_team h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 78 px;
+    padding-top: 4px;
+    font-weight: 600;
+} */
+
+.service_content_team h2 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 64px;
+    color: #fff;
+}
+
+.cet_title h1 {
+    font-size: 22px;
+    color: #1758A8;
+}
+
+.dropdown {
+    border-radius: 10px;
+    background: #fff;
+    padding-right: 16px;
+    padding-bottom: 16px;
+    padding-top: 14px;
+}
+
+.dropdown_mega_menu {
+    border-radius: 10px;
+    background: #fff;
+    padding-right: 16px;
+    padding-bottom: 16px;
+    padding-top: 14px;
+    border: unset;
+}
+
+.mega_menu {
+    margin: 0 auto;
+    margin-left: 0px;
+    position: absolute !important;
+    left: 8%;
+    height: 80px;
+    padding: 5px 0px;
+}
+
+.mega_menu_sub {
+    position: relative;
+    top: -11px;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* End Client & Employee TESTIMONIAL */
+
+
+/*Quizz section*/
+
+.opt_1 {
+    padding: 6px 30px 6px 30px;
+    border: 2px solid #2ea3f2;
+    border-radius: 24px;
+    margin-right: 17px;
+    margin-top: 12px !important;
+    display: inline-block;
+    background: #FFFFFF;
+}
+
+.opt_2 {
+    padding: 6px 30px 6px 30px;
+    border: 2px solid #2ea3f2;
+    border-radius: 24px;
+    margin-right: 17px;
+    margin-top: 12px !important;
+    display: inline-block;
+    background: #FFFFFF;
+}
+
+.opt_3 {
+    padding: 6px 30px 6px 30px;
+    border: 2px solid #2ea3f2;
+    border-radius: 24px;
+    margin-right: 17px;
+    margin-top: 12px !important;
+    display: inline-block;
+    background: #FFFFFF;
+}
+
+.opt_1:hover {
+    background: #ef793c !important;
+    border: 2px solid #ef793c !important;
+    color: #fff !important;
+}
+
+.opt_2:hover {
+    background: #ef793c !important;
+    border: 2px solid #ef793c !important;
+    color: #fff !important;
+}
+
+.opt_3:hover {
+    background: #ef793c !important;
+    border: 2px solid #ef793c !important;
+    color: #fff !important;
+}
+
+.quizz_box {
+    background-size: cover;
+    background-image: url(https://www.occamsadvisory.com/wp-content/uploads/2023/03/happy-successful-businessman.png);
+    border-color: #FFFFFF;
+    background-repeat: no-repeat;
+}
+
+.quizz_contant {
+    padding: 118px 92px;
+    text-align: left;
+}
+
+.card_box p {
+    margin-bottom: 0px;
+    padding: 0px 0px 12px 0px;
+}
+
+.card_box h3 {
+    color: #fff;
+    font-size: 20px;
+}
+
+.card_box a {
+    color: #fff !important;
+    text-decoration: underline !important;
+}
+
+.card_box {
+    padding: 20px 23px 82px 23px;
+    background: #f36b21 !important;
+    margin: 0px 30px 0px 70px;
+    color: #fff !important;
+    border-radius: 20px;
+    text-align: left;
+}
+
+#set_1,
+#set_2,
+#set_3,
+#set_4 {
+    display: none;
+}
+
+/* End Client & Employee TESTIMONIAL */
+
+.team_img_rapper {
+    padding-top: 100px;
+    display: block;
+}
+
+.no-padding {
+    padding-right: 0px !important;
+    padding-left: 0px !important;
+}
+
+.btn-close {
+    float: right;
+    padding: 2px 23px;
+}
+
+.play_cust {
+    border: 2px solid #fff;
+    border-radius: 20px;
+    padding: 5px 14px 8px 3px;
+    color: #fff;
+}
+
+.play_cust a:hover {
+    color: white !important;
+}
+
+
+.cust_play {
+    background: #fff;
+    color: #ff6a00;
+    padding: 9px 10px;
+    border-radius: 22px !important;
+    margin-top: -4px !important;
+    border: 2px solid #fff !important;
+    margin-left: -4px !important;
+}
+
+.dropdown-menu_1 {
+    display: none;
+    z-index: 999;
+}
+
+.dropdown-submenu {
+    z-index: 10;
+    /*    position: relative;*/
+}
+
+.navi li ul li:hover ul {
+    display: block;
+}
+
+.navi_main {
+    box-shadow: 0 0 7px rgba(0, 0, 0, 0.1) !important;
+}
+
+.new_dropdown {
+    display: none;
+}
+
+.new_dropdown {
+    background-color: #fff;
+}
+
+.dropdown .col-md-4:hover {
+    background: #E0F0F7;
+    border-radius: 0px 0px 28px 28px;
+
+}
+
+/* .new_dropdown li::before {
+    content: "•";
+    color: orange;
+    font-size: 15px;
+    display: inline-block;
+    width: 2px;
+    height: 2px;
+    position: absolute;
+    left: 32px;
+} */
+
+.navi li .new_dropdown {
+    margin: unset !important;
+    background: #E0F0F7;
+    border-radius: 0px 0px 28px 28px !important;
+}
+
+.dropdown-submenu:hover>.ul {
+    display: block;
+}
+
+.custom_menu_icon_1::before {
+    content: '' !important;
+    background: url(https://www.occamsadvisory.com/wp-content/uploads/menu/1_1.svg) no-repeat !important;
+    height: 39px !important;
+    width: 52px !important;
+    background-repeat: no-repeat;
+    display: inline-block;
+    position: relative;
+    top: 13px;
+}
+
+.custom_menu_icon_2:before {
+    content: '' !important;
+    background: url(https://www.occamsadvisory.com/wp-content/uploads/menu/1_2.svg) no-repeat !important;
+    height: 39px !important;
+    width: 52px !important;
+    background-repeat: no-repeat;
+    display: inline-block;
+    position: relative;
+    top: 13px;
+}
+
+.custom_menu_icon_3:before {
+    content: '' !important;
+    background: url(https://www.occamsadvisory.com/wp-content/uploads/menu/1_3.svg) no-repeat !important;
+    height: 39px !important;
+    width: 52px !important;
+    background-repeat: no-repeat;
+    display: inline-block;
+    position: relative;
+    top: 13px;
+}
+
+.login_cta {
+    border: 1px solid red;
+    padding: 0;
+    border-radius: 20px;
+}
+
+/*.navi li ul.dropdown .dropdown-submenu:hover+ ul{
+    display: block;
+}*/
+.dropdown-menu_1 {
+    background: #E0F0F7 !important;
+    border-radius: 0px 0px 28px 28px !important;
+}
+
+.dropdown-menu_1 {
+    background: #fff;
+    padding: 20px;
+
+}
+
+/* Remove before adding to Dynamic Yield */
+@keyframes dy-fadein {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+#dy-popup-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    z-index: 1;
+}
+
+.dy-popup-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    max-width: 819px;
+    border: 0px solid #ccc;
+    border-radius: 16px;
+    background-color: #fff;
+    margin: auto;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.2s;
+    opacity: 0;
+    animation-name: dy-fadein;
+    animation-duration: 1s;
+    animation-delay: 0.5s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: 1;
+}
+
+.dy-popup-container h2 {
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: 300;
+    /*text-transform: uppercase;*/
+    color: #333;
+    margin: 0 0 10px 0;
+    padding-top: 35px;
+}
+
+.dy-popup-container h1 {
+    font-size: 4rem;
+    line-height: 1;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #000;
+    margin: 0 0 5px 0;
+}
+
+.dy-popup-container hr {
+    height: 1px;
+    width: 33%;
+    background-color: #ccc;
+    border: 0;
+    margin: 0 auto 10px auto;
+}
+
+.dy-popup-container p {
+    font-size: 1rem;
+    line-height: 1.2;
+    color: #333;
+    margin: 0 0 15px 0;
+}
+
+.dy-popup-container #dy-popup-btn {
+    display: inline-flex;
+    background-color: #68C143;
+    border: 1px solid #68C143;
+    padding: 10px 20px;
+    border-radius: 0 2px 2px 0;
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    text-decoration: none;
+    cursor: pointer;
+    outline: 0;
+    overflow: hidden;
+    transition: background-color 0.2s, border-color 0.2s;
+    color: #fff;
+    vertical-align: middle;
+}
+
+.dy-popup-container #dy-popup-btn:focus,
+.dy-popup-container #dy-popup-btn:hover {
+    background-color: #358E10;
+    border-color: #358E10;
+    text-decoration: none;
+}
+
+.dy-popup-container .dy-popup-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    width: 20px;
+    height: 20px;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    cursor: pointer;
+}
+
+.dy-popup-container .dy-popup-close:hover {
+    opacity: 1;
+}
+
+.dy-popup-container .dy-popup-close:before,
+.dy-popup-container .dy-popup-close:after {
+    position: absolute;
+    left: 10px;
+    content: "";
+    height: 20px;
+    width: 2px;
+    background-color: #fff;
+}
+
+.dy-popup-container .dy-popup-close:before {
+    transform: rotate(45deg);
+}
+
+.dy-popup-container .dy-popup-close:after {
+    transform: rotate(-45deg);
+}
+
+.dy-popup-container .dy-popup-col {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    /*  padding: 15px;*/
+    justify-content: center;
+    align-items: center;
+}
+
+.dy-popup-container .dy-popup-label {
+    font-size: 1.4rem;
+    line-height: 1.2;
+    font-weight: 300;
+    text-align: center;
+    text-transform: uppercase;
+    color: #333;
+    margin: 0 10% 15px 10%;
+}
+
+.dy-popup-container .dy-voucher-group {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.dy-popup-container #dy-voucher-code {
+    padding: 10px 20px;
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    border-radius: 2px 0 0 2px;
+    cursor: pointer;
+    border: 1px solid #D8D8D8;
+    border-right: 0;
+}
+
+.dy-popup-container #dy-voucher-code:focus {
+    outline: 0;
+}
+
+.dy-popup-container .dy-popup-optout {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.2s;
+    magin-bottom: 30px;
+}
+
+.dy-popup-container .dy-popup-optout:focus,
+.dy-popup-container .dy-popup-optout:hover {
+    color: #000;
+}
+
+.book_free_bg {
+    background-image: linear-gradient(316deg, #1758a8 0%, #0087bd 100%);
+    background-color: #1758a8;
+    padding: 32px 40px;
+    text-align: center;
+}
+
+.pop_form {
+    padding: 32px 40px;
+}
+
+.dropdown-submenu:hover {
+    background: #E0F0F7 !important;
+
+}
+
+.border_bottom_right {
+    border-bottom: 2px solid #d6d6d6;
+    border-right: 2px solid #d6d6d6;
+}
+
+.border_right {
+    border-right: 2px solid #d6d6d6;
+}
+
+.border_bottom {
+    border-bottom: 2px solid #d6d6d6;
+}
+
+.sticker img {
+    margin-bottom: 50px !important;
+    margin-top: 50px !important;
+}
+
+.sticker img:hover {
+    transform: scale(1.2) !important;
+    /* box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.3) !important; */
+    transition: all .25s ease-in-out;
+}
+
+.sticker-erc img {
+    margin-bottom: 50px !important;
+    margin-top: 50px !important;
+}
+
+.contact-form-main {
+    /* display: flex;
+    justify-content: center !important; */
+}
+
+.slider_slick {
+    text-align: center;
+    color: none !important;
+}
+
+.parent-slide {
+    padding: 15px;
+}
+
+.contact-form-main {
+    color: unset !important;
+    /* padding:20px; */
+    color: none !important;
+}
+
+.parent-slide {
+    padding: 15px;
+}
+
+.contact-form-main {
+    color: unset !important;
+}
+
+
+.erc-heading h1 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700 !important;
+    font-size: 32px !important;
+    color: #4e4e4e !important;
+}
+
+.erc-heading h5 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700 !important;
+    font-size: 20px !important;
+    color: #4e4e4e !important;
+}
+
+.big-circle {
+    border: 3px solid #1758a8;
+    border-radius: 64px 64px 64px 64px;
+    margin: 50px 0px !important;
+    /* width: 80% !important; */
+}
+
+.big-circle h1 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-size: 26px !important;
+    color: #ff6a00 !important;
+    text-align: center;
+    padding-top: 10px;
+    font-weight: 500 !important;
+}
+
+.big-circle h5 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700;
+    text-align: center;
+    font-size: 16px !important;
+    padding-bottom: 10px;
+}
+
+.first-erc-page-btn {
+    color: #ffffff !important;
+    font-size: 25px !important;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif !important;
+    background-color: #ff6a00 !important;
+    border: 1px solid #ff6a00 !important;
+    border-radius: 27px !important;
+    padding: 15px 48px !important;
+}
+
+.first-erc-page-btn:hover {
+    border: 2px solid #ff6a00 !important;
+    transition: all 0.1s ease 0ms !important;
+}
+
+.first-erc-page-btn-download {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif !important;
+    background-color: #ff6a00 !important;
+    border: 1px solid #ff6a00 !important;
+    border-radius: 27px !important;
+    padding: 8px 48px !important;
+}
+
+.first-erc-page-btn-download:hover {
+    border: 2px solid #ff6a00 !important;
+    transition: all 0.1s ease 0ms !important;
+}
+
+.erc-right-btn {
+    display: flex;
+    justify-content: center;
+}
+
+/*R&D css start */
+
+.main_bnr {
+    background-image: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/rdbg.svg.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 0px 0px 65px 0px;
+}
+
+.main_bnr_mobile {
+    /*background-image: url(https://www.occamsadvisory.com/wp-content/uploads/2022/06/svg/rdbg.svg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 0px -206px;
+    background-repeat: no-repeat;
+    padding: 0px 0px 258px 0px;*/
+}
+
+.res_dev h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 600 !important;
+    font-size: 52px !important;
+    color: #1758a8 !important;
+    line-height: 1.1em;
+}
+
+.res_dev h3 {
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 300;
+    font-size: 36px !important;
+    color: #707070 !important;
+}
+
+.res_dev p {
+    font-family: "Lato", arial, sans-serif;
+    color: #ff6a00 !important;
+    font-weight: 100;
+    font-size: 18px !important;
+    font-style: italic !important;
+}
+
+.two_sec_spacing {
+    padding: 20px;
+}
+
+.snd_sec h2 {
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    color: #1758a8 !important;
+    line-height: 1.4em;
+}
+
+.snd_sec h4 {
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 100;
+    font-size: 28px;
+    color: #0087bd;
+    font-style: unset;
+}
+
+.snd_sec {
+    padding: 50px 20px 50px 70px;
+    background-color: #e8f4f9;
+    border-radius: 20px 20px 20px 20px;
+    overflow: hidden;
+    border: 0 solid #333;
+}
+
+.trd_sec {
+    padding-top: 80px;
+}
+
+.snd_rnd_list {
+    font-family: "Lato", arial, sans-serif;
+    padding: 0px 0px 0px 137px;
+    line-height: 1.8;
+    margin: 0px -67px 0px 0px;
+    color: #666;
+
+}
+
+.fst_rnd_list {
+    color: #666;
+    font-family: "Lato", arial, sans-serif;
+    padding: 0px 165px 0px 24px;
+    line-height: 1.8;
+}
+
+.trd_sec h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 600;
+    font-size: 40px !important;
+    color: #1758a8 !important;
+    line-height: 40px;
+}
+
+.trd_sec h3 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 20px;
+    font-weight: 100;
+    color: #1758a8;
+    line-height: 2.7em;
+    font-style: unset;
+}
+
+
+.fth_sec {
+    background-color: #f0f0f0 !important;
+}
+
+.fth_sec h1 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700;
+    font-size: 38px;
+    color: #1758a8 !important;
+    text-align: center;
+    padding-top: 60px;
+}
+
+
+.white_bg {
+    background-color: #fff;
+}
+
+
+.org_bg {
+    background-color: #ff6a00;
+    padding-bottom: 70px;
+}
+
+.org_bg h1 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 42px;
+    color: #FFFFFF !important;
+    padding-top: 60px;
+}
+
+.org_bg h2 {
+    text-align: center;
+    font-size: 20px;
+    color: #FFFFFF !important;
+    line-height: 1.6em;
+    text-align: center;
+}
+
+.org_lft {
+    padding: 0px 50px 0px 0px;
+    text-align: left !important;
+    color: #fff;
+
+}
+
+.blu_sec {
+    padding-top: 120px !important;
+    padding-right: 24px !important;
+    padding-bottom: 25px !important;
+    padding-left: 100px !important;
+    background-image: linear-gradient(269deg, #1758a8 0%, #0087bd 100%);
+    border-radius: 30px 30px 30px 30px;
+
+}
+
+.blu_sec h2 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 30px;
+    color: #fff !important;
+    font-weight: 400;
+}
+
+.blu_sec h4 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 15px;
+    color: #fff !important;
+    font-weight: 100;
+}
+
+.txt_sec h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 700;
+    font-size: 34px;
+    color: #1758a8 !important;
+}
+
+.txt_sec h3 {
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 100;
+    color: #1758a8 !important;
+    line-height: 1.6em;
+    font-size: 18px;
+}
+
+.txt_sec p {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 15px;
+    font-weight: lighter;
+}
+
+.list_main_spacing {
+    padding-bottom: 50px;
+}
+
+/*R&D css end*/
+
+
+
+.erc-first-page-middle-text h1 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700;
+    font-size: 26px !important;
+    color: #4e4e4e !important;
+    line-height: 38.3px;
+    padding-bottom: 10px !important;
+}
+
+.erc-first-step {
+    margin: 70px 0px 40px 0px !important;
+}
+
+.erc-first-step h1 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700 !important;
+    font-size: 26px !important;
+    line-height: 38.3px !important;
+
+}
+
+.step_container {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-around;
+
+}
+
+.step_title p {
+    text-align: center !important;
+}
+
+.step_contect h2 {
+    text-align: center !important;
+    font-size: 20px !important;
+    line-height: 29px !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+    padding-bottom: 10px !important;
+}
+
+.step_img {
+    margin: 20px 0px;
+    display: flex;
+    justify-content: center;
+}
+
+.first-erc-inner-text h3 {
+    font-size: 16px !important;
+    line-height: 28px !important;
+    font-family: "Lato", arial, sans-serif !important;
+    color: #4e4e4e !important;
+    padding: 74px 150px 38px 0px !important;
+    font-weight: 500 !important;
+}
+
+.calender-circle {
+    border: 3px solid #1758a8;
+    border-radius: 64px 64px 64px 64px;
+    margin: 50px 0px !important;
+    width: 60%;
+
+}
+
+.calender-circle h1 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif !important;
+    font-size: 26px !important;
+    color: #ff6a00 !important;
+    text-align: center !important;
+    padding: 10px 0px !important;
+}
+
+.first-erc-calender {
+    display: flex;
+    justify-content: center;
+}
+
+.calender-circle p {
+    font-family: "Lato", arial, sans-serif;
+    color: #666;
+    line-height: 1.7em;
+    font-weight: 500;
+
+}
+
+.calender-para p {
+    padding: 0px 120px 0px 135px !important;
+}
+
+.first-erc-inner-para {
+    margin-top: 100px;
+}
+
+.first-erc-inner-para h3 {
+    font-size: 16px;
+    line-height: 28px;
+    font-family: "Lato", arial, sans-serif !important;
+    color: #333;
+    padding-bottom: 10px;
+    font-weight: 500;
+}
+
+.first-erc-page-covid h1 {
+    font-weight: 700;
+    font-size: 36px !important;
+    color: #ff6a00 !important;
+    font-family: "Lato", arial, sans-serif;
+    padding-bottom: 10px;
+}
+
+.erc-first-page-client-story h3 {
+    text-align: center;
+    font-size: 26px;
+    color: #4f4f4f;
+    font-weight: bold;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.erc-first-page-client-story p {
+    font-family: "Lato", arial, sans-serif;
+    text-align: center;
+}
+
+.erc-first-page-form-title h1 {
+    font-family: "Lato", arial, sans-serif;
+    color: white !important;
+}
+
+.erc-first-page-form {
+    background-color: #ff6a00 !important;
+}
+
+.erc-first-page-form form {
+    width: 70% !important;
+    float: right !important;
+    padding-bottom: 60px !important;
+}
+
+.covid-box {
+    border-radius: 35px 35px 35px 35px;
+    overflow: hidden;
+    /* padding-bottom: 20px; */
+    box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.3);
+    padding: 0px 0px 20px 0px !important;
+}
+
+.covid-icon {
+    padding: 10px 40px 0px 40px !important;
+}
+
+.covid-box h2 {
+    font-weight: 600;
+    color: #1758a8 !important;
+    font-size: 23px;
+    font-family: "Lato", arial, sans-serif;
+    padding: 0px 40px;
+}
+
+.covid-hr {
+    font-weight: 600;
+    color: #1758a8 !important;
+    font-size: 23px;
+    padding: 0px 20px;
+}
+
+
+.text {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.covid-box a {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.erc-form-contact {
+    display: flex;
+    text-align: right;
+    flex-direction: column;
+    justify-content: flex-end;
+    float: right !important;
+}
+
+.erc-form-contact p {
+    color: white !important;
+    padding: 0px 200px 0px 0px !important;
+    font-size: 22px;
+
+}
+
+.erc-right-text h5 {
+    text-align: center;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif !important;
+    font-weight: 600 !important;
+    color: #1758a8 !important;
+    line-height: 24px !important;
+    font-size: 15px !important;
+}
+
+.erc-right-text p {
+    text-align: center;
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif !important;
+    font-weight: 400 !important;
+    color: #1758a8 !important;
+    font-size: 14px !important;
+    padding: 14px !important;
+}
+
+.erc-right-text {
+    background-color: #e1e1e1 !important;
+}
+
+.erc_right {
+    background-color: #e1e1e1 !important;
+}
+
+.first-erc-page-right-btn {
+    display: flex;
+    justify-content: center;
+}
+
+.erc-page-first-recent-news {
+    background-color: #e1e1e1 !important;
+}
+
+.erc-page-first-recent-news h2 {
+    color: #333;
+    padding: 20px 5px 10px 13px !important;
+    line-height: 1em !important;
+    font-weight: 500 !important;
+    font-family: "Lato", arial, sans-serif !important;
+    font-size: 18px !important;
+}
+
+.et_pb_blog_0 .et_pb_post .entry-title a,
+.et_pb_blog_0 .not-found-title {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif !important;
+    color: black;
+    font-size: 14px;
+}
+
+/* first ERC page Slick Slider CSS  starts*/
+.erc-first-page-slider {
+    position: relative;
+}
+
+
+.slider {
+    width: 100%;
+    margin: 20px auto;
+    text-align: center;
+    padding: 20px;
+    color: white;
+}
+
+.parent-slide {
+    padding: 15px;
+}
+
+
+.slide h1 {
+    color: black;
+    font-size: 20px !important;
+    color: #0087bd;
+    font-weight: 100 !important;
+}
+
+#first-erc-btn {
+    float: right;
+    color: #000000 !important;
+    border-width: 0px !important;
+    border-radius: 26px;
+    font-size: 14px;
+    background-color: #ffffff !important;
+    padding: 12px 40px 12px 40px !important;
+}
+
+.first-landing-page-inner-text h2 {
+    font-weight: 600;
+    color: #1758a8 !important;
+    font-size: 18px !important;
+    line-height: 0.8 !important;
+    padding-left: 10px !important;
+}
+
+.entry-title p {
+    color: red !important;
+}
+
+.post-meta a {
+    color: #666;
+}
+
+.erc-page-seven h4 {
+    font-family: 'Poppins', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 500 !important;
+    font-size: 28px;
+    color: #616161 !important;
+}
+
+.erc-page-seven h3 {
+    font-family: 'Poppins', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 38px;
+    color: #1758a8 !important;
+}
+
+.erc-page-seven p {
+    color: rgba(52, 52, 52, 0.52) !important;
+    font-family: "Lato", arial, sans-serif !important;
+}
+
+.erc-page-seven h6 {
+    font-family: 'Poppins', Helvetica, Arial, Lucida, sans-serif !important;
+    font-size: 18px !important;
+    color: #707070 !important;
+}
+
+.erc-seven-blue-board {
+    padding-top: 15px;
+    padding-bottom: 25px;
+    background-color: #0087bd !important;
+    border-radius: 38px 38px 38px 38px !important;
+}
+
+.erc-seven-blue-board p {
+    font-family: "Lato", arial, sans-serif;
+    color: white !important;
+    line-height: 1.6em;
+    font-weight: 500;
+    font-size: 29px !important;
+}
+
+.blue-card-erc {
+    height: 300px !important;
+    background-color: #FFFFFF !important;
+    border-radius: 12px !important;
+    float: right !important;
+}
+
+.blue-card-erc p {
+    font-size: 14px !important;
+    color: #666 !important;
+    padding: 10px 58px 80px 67px !important;
+}
+
+.blue-card-erc img {
+    padding: 40px 0px 20px 0px;
+}
+
+.erc-seven-page-faq h1 {
+    font-family: "Lato", arial, sans-serif !important;
+    font-size: 30px !important;
+    color: #333 !important;
+    padding-bottom: 10px !important;
+    line-height: 1em !important;
+    font-weight: 500 !important;
+    text-align: center;
+}
+
+.erc-seven-last-board {
+    background-image: url(https://www.occamsadvisory.com/wp-content/uploads/2023/02/Group-7238.png);
+    background-size: cover !important;
+    background-position: center !important;
+    border-radius: 25px !important;
+    padding: 15px 0px !important;
+    width: 70% !important;
+}
+
+.erc-seven-last-board h3 {
+    font-size: 26px !important;
+    color: #FFFFFF !important;
+    line-height: 1.6em;
+    font-family: "Lato", arial, sans-serif;
+    padding-bottom: 10px;
+    font-weight: 500 !important;
+}
+
+.erc-seven-last-board h4 {
+    font-weight: 600 !important;
+    font-size: 22px !important;
+    color: #FFFFFF !important;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.erc-seven-last-board p {
+    font-family: "Lato", arial, sans-serif;
+    color: #FFFFFF !important;
+    line-height: 1.7em;
+    font-weight: 500;
+}
+
+.erc-form-head {
+    font-size: 20px !important;
+    color: #1758A8 !important;
+    font-weight: 700 !important;
+    margin-bottom: 24px !important;
+    line-height: 26px !important;
+}
+
+.btn-erc {
+    margin: 10px 10px 0 0;
+    background: #FF6A00 !important;
+    color: #fff !important;
+    border-radius: 25px !important;
+    padding: 13px 28px !important;
+    border: none !important;
+}
+
+#erc-form-1 {
+    position: relative;
+}
+
+#erc-form-2 {
+    position: absolute;
+    top: 58% !important;
+    display: none;
+}
+
+#erc-form-3 {
+    position: absolute;
+    top: 58%;
+    display: none;
+}
+
+#erc-form-4 {
+    position: absolute;
+    top: 58%;
+    display: none;
+}
+
+#erc-form-5 {
+    position: absolute;
+    top: 58%;
+    display: none;
+}
+
+.span-light {
+    color: white !important;
+    font-size: 40px !important;
+    font-weight: 100 !important;
+    font-family: "Lato", arial, sans-serif !important;
+}
+
+.span-bold {
+    color: white !important;
+    font-size: 40px !important;
+    font-weight: 700 !important;
+    font-family: "Lato", arial, sans-serif !important;
+}
+
+.blue_bg {
+    background-image: linear-gradient(108deg, #0087bd 0%, #1758a8 100%);
+    padding: 80px;
+}
+
+.talk_exp {
+    padding: 150px 50px 0px 50px;
+}
+
+.talk_exp p {
+    font-size: 14px;
+    color: #fff !important;
+    font-family: lato;
+}
+
+.talk_exp_p {
+    color: #fff !important;
+    margin: 0px;
+    border-left: none;
+    padding-left: 0px;
+}
+
+.point_sec h1 {
+    text-align: center;
+    color: #1758A8;
+    font-size: 18px !important;
+    padding-bottom: 30px;
+}
+
+.grey_bg {
+    background-color: #f0f0f0 !important;
+    padding-bottom: 50px;
+}
+
+.tax_expert {
+    /*background-color: #e8f4f9;*/
+    padding: 109px 244px 10px 80px;
+    overflow: hidden;
+}
+
+.tax_expert_text {
+    padding: 51px 100px;
+}
+
+.tax_expert_text p {
+    font-size: 14px;
+    color: #343434;
+    font-family: lato;
+}
+
+.tax_expert_img {
+    padding: 60px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.tax_expert_img p {
+    text-align: center;
+}
+
+.tax_expert p {
+    font-size: 13px;
+    color: #fff !important;
+    font-family: "Lato", arial, sans-serif !important;
+    line-height: 1.7em;
+    font-weight: 100 !important;
+}
+
+.tax_expert_p {
+    color: #fff !important;
+    margin: 0px;
+    border-left: none;
+    padding-left: 0px;
+}
+
+.scrool_menu .navi li {
+    line-height: 68px;
+}
+
+.scrool_menu .mega_menu {
+    padding: 6px;
+}
+
+.scrool_menu {
+    position: fixed;
+    height: 68px !important;
+    box-shadow: 0 0 7px rgba(0, 0, 0, 0.1) !important;
+}
+
+.scrool_menu .logo {
+    height: 36px;
+}
+
+/*R&D css end*/
+.image_responsive_custom {
+    max-width: 100%;
+    height: auto;
+}
+
+.res_dev {
+    padding: 10% 15%;
+}
+
+/*Start css for mobile-view-services*/
+@media only screen and (max-width:500px) {
+    .et_pb_column {
+        width: 100% !important;
+        margin: 0 auto !important;
+        margin-bottom: 40px !important;
+    }
+
+    .et_pb_text_inner {
+        padding: 18px 20px;
+    }
+
+    .res_dev {
+        padding: 10% 5%;
+    }
+
+    .res_dev h1 {
+        font-size: 38px !important;
+    }
+
+    .cal_box {
+        background-color: #FFFFFF;
+        border-radius: 40px 40px 40px 40px;
+        overflow: hidden;
+        padding-top: 54px;
+        padding-right: 40px;
+        padding-bottom: 30px;
+        padding-left: 40px;
+        box-shadow: 5px 5px 20px 0px rgba(0, 135, 188, 0.41);
+        font-family: "Open Sans", Arial, sans-serif;
+        margin: unset;
+    }
+
+    .left_content_home {
+        padding: 40px 18px 40px 18px;
+    }
+
+    .cal_box h1 {
+        color: #0087bd !important;
+        font-size: 38px !important;
+        font-weight: 400 !important;
+
+    }
+
+    .cal_box p {
+        color: #0C71C3 !important;
+    }
+
+    .cal_box_btn {
+        color: #ffffff !important;
+        border-width: 2px !important;
+        border-color: #FFFFFF;
+        border: 2px solid;
+        border-radius: 31px;
+        font-size: 16px;
+        background-color: #0087bd;
+        font-weight: 500;
+        padding: 10px 20px 10px 20px;
+        box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+        text-align: center;
+    }
+
+    .cal_box_btn_book {
+        color: #0087bd !important;
+        border-width: 2px !important;
+        border-color: #FFFFFF;
+        border: 2px solid;
+        border-radius: 31px;
+        font-size: 16px;
+        background-color: #ffffff;
+        font-weight: 500;
+        padding: 10px 20px 10px 20px;
+        box-shadow: 5px 5px 10px 0px rgba(178, 178, 178, 0.4);
+        text-align: center;
+    }
+
+    .cal_mobile {
+        background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/03/Mask-Group-5649.jpg");
+        background-size: cover;
+        width: 100vw;
+        background-position: center !important;
+    }
+
+    .left_content_home h2 {
+        font-size: 32px;
+    }
+
+    .left_content_home p {
+        font-size: 18px;
+    }
+
+    .service_bg_1 {
+        background: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/Group-12076.png);
+        background-size: cover;
+        background-repeat: round;
+        margin: 0px 15px !important;
+    }
+
+    .service_bg_2 {
+        background: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/Group-12076.png);
+        background-size: cover;
+        background-repeat: round;
+        margin: 0px 15px !important;
+        /* height: 565px !important; */
+    }
+
+    .service_bg_3 {
+        background: url(https://www.occamsadvisory.com/wp-content/uploads/2023/07/Group-12076.png);
+        background-size: cover;
+        background-repeat: round;
+        margin: 0px 15px !important;
+    }
+
+    .service_link_box_mobile .horizontal-line {
+        padding: 161px 6px 0px 6px;
+    }
+
+    .service_bg_1 .new-services {
+        padding-bottom: 10px;
+    }
+
+    .service_bg_2 .new-services {
+        padding-bottom: 60px;
+    }
+
+    .service_bg_3 .new-services {
+        padding-bottom: 85px;
+    }
+
+    .service_link_box_mobile {
+        padding: 81px 10px 2px 10px;
+        color: #fff;
+        margin-bottom: 16px !important;
+    }
+
+    .home_srvc_mob_txt h1 {
+        font-family: "Lato", arial, sans-serif;
+        font-size: 40px !important;
+        font-weight: 600;
+    }
+
+    .home_srvc_mob_txt h4 {
+        font-family: "Lato", arial, sans-serif;
+        font-size: 20px;
+        font-weight: bold;
+        padding-left: 8px;
+    }
+
+    .home_srvc_mob_txt ul {
+        font-family: "Lato", arial, sans-serif;
+        font-size: 14px;
+        padding-left: 24px;
+        line-height: 2.1;
+    }
+
+    .sticker {
+        display: none;
+    }
+
+    .sticker_slick {
+        display: block !important;
+    }
+
+    /*show mobile section in mobile    */
+    .mobile_display_block {
+        display: block !important;
+    }
+
+    /*hide mobile section in mobile*/
+    .mobile_display_none {
+        display: none !important;
+    }
+
+    .quizz_contant h4 {
+        font-size: 15px !important;
+        padding: 20px 25px 0px !important;
+        text-align: center;
+    }
+
+    .quizz_contant {
+        padding: unset !important;
+        text-align: left;
+    }
+
+    .quizz_box_mobile {
+        background-size: cover;
+        background-image: url(https://occamsadvisory.com/wp-content/uploads/2023/03/happy-successful-businessman.jpg) !important;
+        border-color: #FFFFFF;
+        background-repeat: no-repeat;
+    }
+
+    .quizz_box {
+        background-size: contain !important;
+        background-image: unset !important;
+        border-color: #FFFFFF;
+        background-repeat: no-repeat;
+        padding: 46px 0px 300px 0px !important;
+
+    }
+
+    .quizz_contant p {
+        padding: 10px 30px !important;
+        font-size: 12px !important;
+        /* color: #646464 !important; */
+        text-align: center;
+    }
+
+    .team_img_rapper {
+        display: none !important;
+    }
+
+    .service_content {
+        padding: 17px 0px;
+        color: #fff;
+    }
+
+    .services {
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+
+    .spacing_column {
+        padding: 0px !important;
+    }
+
+    .display_xs {
+        display: none;
+    }
+
+    .orange_title {
+        font-size: 48px;
+    }
+
+    .blue_sub_title {
+        font-size: 24px;
+    }
+
+
+    .service_link_box {
+        padding: 88px 471px 88px 24px;
+        color: #fff;
+    }
+
+    .service_link_box_2 {
+        padding: 84px 30px 84px 30px;
+        color: #fff;
+    }
+
+    .service_link_box_3 {
+        padding: 98px 490px 98px 24px;
+        color: #fff;
+    }
+
+
+    .home_transp_box {
+        height: 270px;
+        background: #00000080;
+        padding: 0px 0px 0px 0px !important;
+        margin: 10px 13px 0px -20px;
+        color: white;
+    }
+
+    .testimonial_box {
+        padding: 20px 30px 0px 0px !important;
+        margin: 0px 0px 0px 36px !important;
+
+    }
+
+    .testimonial_box p {
+        font-size: 12px !important;
+    }
+
+    .resp_bnr_txt h5 {
+        font-size: 14px;
+    }
+
+
+    .resp_bnr_txt h1 {
+        font-size: 20px !important;
+    }
+
+    .service_content h1 {
+        padding: 0px !important;
+    }
+
+    .spacing {
+        padding: 0px 0px !important;
+    }
+
+    .new-services a {
+        color: #fff !important;
+    }
+}
+
+/*End css for mobile-view-services*/
+.rnd_top_txt_left {
+    padding: 0px 0px 0px 0px;
+}
+
+.rnd_box_1 {
+    background-color: #ffffff;
+    border-radius: 25px 25px 25px 25px;
+    overflow: hidden;
+    padding-top: 30px !important;
+    padding-right: 40px !important;
+    padding-bottom: 40px !important;
+    padding-left: 40px !important;
+    margin-bottom: 27px !important;
+    box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.3);
+    margin-left: 28px;
+    margin-top: 28px;
+}
+
+.rnd_box_2 {
+    background-color: #ffffff;
+    border-radius: 25px 25px 25px 25px;
+    overflow: hidden;
+    padding-top: 30px !important;
+    padding-right: 40px !important;
+    padding-bottom: 14px !important;
+    padding-left: 40px !important;
+    margin-bottom: 27px !important;
+    box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.3);
+    margin-left: 28px;
+    margin-top: 28px;
+}
+
+.rnd_box_3 {
+    background-color: #ffffff;
+    border-radius: 25px 25px 25px 25px;
+    overflow: hidden;
+    padding-top: 30px !important;
+    padding-right: 40px !important;
+    padding-bottom: 0px !important;
+    padding-left: 40px !important;
+    margin-bottom: 27px !important;
+    box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.3);
+    margin-left: 28px;
+    margin-top: 28px;
+}
+
+.rnd_box_4 {
+    background-color: #ffffff;
+    border-radius: 25px 25px 25px 25px;
+    overflow: hidden;
+    padding-top: 30px !important;
+    padding-right: 40px !important;
+    padding-bottom: 40px !important;
+    padding-left: 40px !important;
+    margin-bottom: 27px !important;
+    box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.3);
+    margin-left: 28px;
+    margin-top: 28px;
+}
+
+.featuredin {
+    width: 550px !important;
+    height: 110px;
+    background: #fff;
+    border-radius: 26px;
+    box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.doc_sec {
+    padding-top: 50px;
+
+}
+
+.doc_list {
+    color: #fff;
+    padding: 80px 70px 0px 70px;
+}
+
+.book_img img {
+    max-width: 86%;
+    height: auto;
+    margin-top: -118px;
+}
+
+
+.tax_credit_list {
+    padding: 0px 0px 50px 0px !important;
+}
+
+.text-left_tax {
+    padding: 100px;
+}
+
+.tax_exp_txt h1 {
+    font-family: "Lato", arial, sans-serif;
+    font-weight: bold;
+    font-size: 62px;
+    color: #fff;
+}
+
+.tax_exp_txt h2 {
+    font-family: "Lato", arial, sans-serif;
+    color: #fff;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.tax_exp_txt p {
+    font-family: "Lato", arial, sans-serif;
+}
+
+.criteria_txt h2 {
+    font-family: "Lato", arial, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #1758a8;
+    padding-top: 24px;
+}
+
+.criteria_txt p {
+    font-family: "Lato", arial, sans-serif;
+    color: #666;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.fa-brands {
+    font-size: 22px;
+}
+
+/*R&D css end*/
+
+
+#step-form1 {
+    position: relative;
+}
+
+#step-form2 {
+    position: absolute !important;
+    top: 20% !important;
+    display: none;
+}
+
+.progress-bar {
+    transition: none !important;
+    background-image: none !important;
+    background-color: #72b239 !important;
+}
+
+.erc-page-seven-title-black {
+    font-size: 40px;
+    color: #000000 !important;
+    line-height: 1.2em;
+}
+
+.erc-page-seven-title-orange {
+    color: #ff6a00;
+    font-size: 40px;
+}
+
+.footer-space {
+    padding-bottom: 3% !important;
+}
+
+.disc_box {
+    color: #fff !important;
+}
+
+.custom-container {
+    width: 100%;
+    padding-right: var(--bs-gutter-x, 4rem) !important;
+    padding-left: var(--bs-gutter-x, 4rem) !important;
+}
+
+select+i.fa {
+    float: right;
+    margin-top: -40px;
+    margin-right: 9px;
+    pointer-events: none;
+    background-color: #FFF;
+    padding-right: 5px;
+}
+
+.sf-title {
+    padding-bottom: 15px;
+}
+
+/*Landing Page 10 Start*/
+.lp_10_txt {
+    font-family: 'Saira Condensed', Helvetica, Arial, Lucida, sans-serif;
+    font-weight: 700;
+    font-size: 42px;
+    color: #FFFFFF !important;
+    text-align: center;
+}
+
+.lp_10_txt_space {
+    margin-top: -320px;
+    margin-bottom: 220px;
+}
+
+/*Landing Page 10*/
+
+/*Landing Page 10 END*/
+
+/*SBAM CSS Start*/
+
+.slide_sbam h1 {
+    color: black;
+    font-size: 20px !important;
+    color: #0087bd;
+    font-weight: 100 !important;
+    padding-left: 24px;
+}
+
+.sbam-step-form {
+    margin: 20px !important;
+}
+
+.sbam-head h1 {
+    font-size: 32px;
+    font-weight: bold;
+    font-family: "Lato", arial, sans-serif;
+    padding-top: 14px;
+    color: #333;
+}
+
+.sbam-head p {
+    font-size: 18px !important;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.sbam-label {
+    color: #868686 !important;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sbam-sub-head p {
+    font-size: 18px !important;
+    font-family: "Lato", arial, sans-serif;
+    padding-bottom: 20px;
+}
+
+.sbam-sub-head h6 {
+    color: #868686 !important;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.sbam-sub-head h3 {
+    font-size: 18px !important;
+    font-family: "Lato", arial, sans-serif;
+    padding-bottom: 20px;
+    color: #868686 !important;
+}
+
+.sbam-checkbox {
+    line-height: 4 !important;
+    font-family: "Lato", arial, sans-serif;
+    font-weight: 500 !important;
+    font-size: 15px !important;
+}
+
+.sbam-btn {
+    margin: 20px 0px;
+}
+
+.sbam-next {
+    padding: 12px 84px;
+    border-radius: 10px;
+    background: #1758A8;
+    color: white !important;
+}
+
+#sbam-next:hover {
+    background-color: #f36b21 !important;
+}
+
+
+/*SBAM form CSS END*/
+
+.success_slider {
+    padding-top: 60px;
+    padding-right: 15px;
+    padding-bottom: 60px;
+    padding-left: 15px;
+    box-shadow: 0px 2px 18px 0px rgba(91, 147, 193, 0.3);
+    border-radius: 30px;
+}
+
+.slick-prev:before {
+    content: none !important;
+}
+
+.slick-next:before {
+    content: none !important;
+}
+
+.award_txt {
+    padding: 50px;
+}
+
+.award_txt h2 {
+    font-size: 34px;
+    color: #333;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.popup-content {
+    top: 90px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, .2);
+    border-radius: 0.3rem;
+    outline: 0;
+}
+
+.deepin_body {
+    flex: 1 1 auto;
+    padding: 30px 30px;
+}
+
+.deep_btn_1 {
+    padding-top: 23px;
+}
+
+
+.deep_btn_2 {
+    padding-top: 23px;
+}
+
+.card-title {
+    font-family: "Lato", arial, sans-serif !important;
+    font-weight: 600;
+    font-size: 16px;
+    color: #0087bd !important;
+    line-height: 1.4em;
+}
+
+.et_pb_divider_internal_deepblog {
+    margin-left: -28px;
+}
+
+.card-text {
+    font-size: 16px;
+    padding-top: 14px;
+}
+
+.deep_card {
+    border-radius: 16px 16px 16px 16px;
+    overflow: hidden;
+    box-shadow: 6px 6px 18px 0px rgba(120, 165, 232, 0.63);
+}
+
+.deep_card_block {
+    padding: 20px;
+}
+
+.modal-content {
+    top: 100px;
+}
+
+.btn-close {
+    padding: 20px 30px 0px 0px !important;
+    width: 14px;
+    height: 20px;
+    background-size: 12px;
+
+}
+
+.about_btn_cntr {
+    padding-bottom: 50px;
+}
+
+.contact-btn-space {
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+.service-btn-space {
+    padding: 0px 70px;
+}
+
+.service-btn-space-right {
+    padding-right: 70px !important;
+}
+
+.left-space-expert {
+    padding-right: 70px !important;
+}
+
+.login-btn-cta {
+    border: 2px solid #f36b21;
+    padding: 6px 20px 6px 30px !important;
+    border-radius: 25px !important;
+}
+
+.srv_btn_mobile p {
+    margin-bottom: 0px !important;
+}
+
+.service_sub_title {
+    padding-bottom: 20px !important;
+}
+
+.pop-up-form {
+    width: 400px !important;
+    height: auto;
+    background-color: #ff6a00;
+    text-align: center;
+    border-radius: 20px;
+    color: white;
+}
+
+.pop-up-form h1 {
+    font-size: 15px;
+    font-weight: 600;
+    padding-top: 50px;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.pop-up-form input {
+    border-radius: 25px;
+    padding: 10px 10px 10px 10px !important;
+    margin-top: 20px !important;
+}
+
+.pop-up-btn {
+    background-color: white;
+    padding: 8px 85px 8px 90px;
+    border-radius: 25px;
+    margin-top: 20px;
+    border: none;
+    text-align: left;
+    margin-bottom: 35px;
+}
+
+.pop-up-form-content {
+    margin-left: 10px;
+}
+
+.exit_popup_left {
+    padding-top: 60px;
+    padding-right: 60px !important;
+    padding-bottom: 90px;
+    padding-left: 60px !important;
+    background-size: cover;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-color: #fff;
+    border-radius: 15px 0px 0px 15px;
+}
+
+.exit_popup_left h2 {
+    text-align: center;
+    color: #f1783c;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.exit_popup_left p {
+    color: #666;
+    font-size: 12px;
+}
+
+.exit_popup_right {
+    padding-top: 60px;
+    padding-right: 50px !important;
+    padding-bottom: 90px;
+    padding-left: 50px !important;
+    background-image: linear-gradient(316deg, #1758a8 0%, #0087bd 100%);
+    background-color: #1758a8;
+    border-radius: 0 15px 15px 0;
+    overflow: hidden;
+}
+
+.exit_popup_right h2 {
+    font-size: 36px;
+    color: #FFFFFF;
+    line-height: 1.5em;
+}
+
+.exit_popup_right h3 {
+    font-size: 22px;
+    color: #FFFFFF !important;
+}
+
+.exit_popup_right p {
+    font-size: 15px;
+    color: #e0e0e0 !important;
+}
+
+.exit_email {
+    padding: 10px !important;
+    border-radius: 10px !important;
+    width: 100% !important;
+    border: 1px solid #bbb;
+}
+
+.exit_submit_btn {
+    margin-top: 16px;
+    background: #F1783C;
+    color: #fff;
+    padding: 6px;
+    border-radius: 28px;
+    border: unset;
+    width: 44%;
+    font-size: 14px;
+}
+
+.no_thanks_btn {
+    margin-top: 32px;
+}
+
+.no_thanks_btn a {
+    color: #707070;
+    text-decoration: underline !important;
+}
+
+#exit_cross {
+    position: relative;
+    top: -50px;
+    left: 46px;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.box {
+    position: absolute;
+    padding: 10px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #333;
+    color: #fff;
+}
+
+.box_space_c {
+    padding: 60px;
+}
+
+.layer_slider_position {
+    position: relative;
+    left: 16% !important;
+}
+
+.Sponser_img {
+    padding: 0px 100px;
+}
+
+.sb-owner {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2023/02/Mask-Group-5601.png");
+    background-position: center;
+    background-size: cover;
+    width: 75% !important;
+}
+
+.sb-owner h1 {
+    font-family: 'Lato', Helvetica, Arial, Lucida, sans-serif;
+    font-size: 32px;
+    color: #FFFFFF !important;
+    line-height: 1.1em;
+}
+
+.sb-owner h2 {
+    font-weight: 600;
+    font-size: 32px;
+    color: #ff6a00 !important;
+}
+
+.sb-owner p {
+    font-family: "Lato", arial, sans-serif;
+    color: #FFFFFF !important;
+    font-weight: 300;
+    font-size: 14px;
+}
+
+.sb-owner a {
+    color: #FFFFFF !important;
+    border-radius: 7px;
+    font-size: 12px;
+    font-family: 'FontAwesome';
+    background-color: transparent;
+    border: 1px solid white;
+    padding: 6px 6px;
+    letter-spacing: 1.5px;
+}
+
+.sb-owner a:hover {
+    color: #FFFFFF !important;
+    border-radius: 7px;
+    font-size: 12px;
+    font-family: 'FontAwesome';
+    background-color: transparent;
+    border: none;
+    padding: 6px 6px;
+}
+
+.sb-owner-body {
+    padding: 109px 167px 102px 0px;
+}
+
+.art-blue-clr {
+    color: #1758a8;
+    font-weight: 400;
+    font-family: "Lato", arial, sans-serif;
+    font-size: 46px;
+}
+
+.art-orange-clr {
+    color: #f1783c;
+    font-weight: 400;
+    font-family: "Lato", arial, sans-serif;
+    font-size: 46px;
+}
+
+. {
+    font-family: "Lato", arial, sans-serif
+}
+
+.expert_box {
+    text-align: center;
+}
+
+.expert_content p {
+    margin-bottom: 0px;
+    padding: 0px;
+}
+
+.expert_content h6 {
+    font-size: 20px;
+    padding-top: 30px;
+}
+
+.range_slider_blue {
+    box-shadow: 0px 2px 18px 0px rgba(21, 92, 170, 0.67);
+    background-image: linear-gradient(129deg, #0087bd 0%, #1758a8 100%);
+    border-radius: 35px 35px 35px 35px;
+    padding-top: 60px;
+    padding-right: 54px;
+    padding-bottom: 40px;
+    padding-left: 54px;
+    margin: 0 16px;
+
+}
+
+#slider2 {
+    background: transparent;
+}
+
+.range_result_white {
+    margin: 0 16px;
+    border-radius: 35px 35px 35px 35px;
+    overflow: hidden;
+    padding-top: 79px;
+    padding-right: 111px;
+    padding-bottom: 99px;
+    padding-left: 111px;
+    box-shadow: 0px 2px 18px 0px rgba(21, 92, 170, 0.67);
+}
+
+.range_slider_text h3 {
+    font-family: "Lato", arial, sans-serif;
+    color: #FFFFFF !important;
+    font-size: 42px;
+    padding-left: 40px;
+}
+
+.range_slider_text p {
+    font-family: "Lato", arial, sans-serif;
+    color: #FFFFFF !important;
+    font-size: 12px;
+    padding-left: 40px;
+
+}
+
+.range_slider_text {
+    color: white;
+    /* padding: 0px 0px 0px 50px; */
+}
+
+.range_result_white_text p {
+    font-weight: 400;
+    font-family: "Lato", arial, sans-serif;
+    font-size: 26px;
+    color: #666;
+}
+
+/*Start css for erc webinar*/
+
+.webinar {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/04/webinar-banner_V5.jpg");
+    background-position: center;
+    color: #fff;
+    background-size: cover;
+}
+
+.webinar-mobile {
+    background: url("https://www.occamsadvisory.com/wp-content/uploads/2022/04/Mobile_V2.jpg");
+    background-position: center;
+    color: #fff;
+    background-size: cover;
+}
+
+.ourspeak_content {
+    padding: 120px 0px;
+    padding-left: 42px !important;
+    color: #fff;
+}
+
+.ourspeak_content h1 {
+    font-size: 80px;
+    font-weight: 600;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.ourspeak_content h3 {
+    font-size: 26px;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.webinar_org_txt h1 {
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+    color: #ff6a00;
+    font-family: "Lato", arial, sans-serif;
+    padding: 30px 0px;
+}
+
+.webinar_award_img {
+    display: flex;
+}
+
+.img_webinar {
+    padding: 0px 60px;
+}
+
+.webi_summ {
+    padding: 0px 100px;
+}
+
+.webi_summ h1 {
+    font-family: "Lato", arial, sans-serif;
+    color: #666;
+    font-size: 84px;
+    font-weight: 600;
+}
+
+.webi_summ h3 {
+    font-family: "Lato", arial, sans-serif;
+    color: #666;
+    font-size: 18px;
+}
+
+.webi_summ_p {
+    padding: 0px 60px;
+}
+
+.webi_summ_p p {
+    font-family: "Lato", arial, sans-serif;
+    color: #666;
+    font-size: 18px;
+}
+
+.webi_grey {
+    padding-top: 32px;
+    padding-bottom: 22px;
+    background-color: #dfdfdf !important;
+}
+
+.webi_img {
+    padding-left: 160px;
+    padding-top: 36px;
+}
+
+.webi_img_cnt h2 {
+    padding: 0px 52px;
+    color: #666;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: "Lato", arial, sans-serif;
+}
+
+.webi_img_cnt h3 {
+    padding: 0px 52px;
+    color: #666;
+    font-size: 14px;
+    font-family: "Lato", arial, sans-serif;
+    line-height: 1.6;
+}
+
+.img_content {
+    padding: 54px;
+}
+
+
+.our_speak h1 {
+    color: #666;
+    font-size: 60px;
+    font-weight: 600;
+}
+
+.our_speak p {
+    color: #666;
+}
+
+.award_spacing {
+    padding-top: 60px;
+}
+
+.webi_bg_img {
+    background-image: url(https://www.occamsadvisory.com/wp-content/uploads/2022/04/Group-5417.png);
+    background-position: center;
+    background-size: cover;
+}
+
+.img_webinar img {
+    filter: grayscale(100%);
+    cursor: pointer;
+}
+
+.img_webinar img:hover {
+    filter: grayscale(0%);
+}
+
+/*End css for erc webinar*/
+.white_board_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+}
+.small_business_image img{
+    margin-left: 35px;
+}

@@ -1,0 +1,173 @@
+Layout migration to layouts.new-layout
+Updated active @extends from:
+- layouts.test_layout: 54 pages
+- layouts.web_layout: 77 pages
+- layouts.white_logo: 9 pages
+
+Server upload base:
+laravel_occams/resources/views/
+
+Folders/files to update:
+
+auth/
+- forgot-password.blade.php
+- login.blade.php
+- register.blade.php
+- reset-password.blade.php
+
+errors/
+- 404.blade.php
+
+web/
+- 2023-irs-updates.blade.php
+- about-test.blade.php
+- artofliving-sponsor.blade.php
+- artoflivingwcf.blade.php
+- audit-advisory.blade.php
+- awards.blade.php
+- blank.blade.php
+- bsgi.blade.php
+- career.blade.php
+- cmib.blade.php
+- contact.blade.php
+- demopage.blade.php
+- download.blade.php
+- employee-retention-credit.blade.php
+- employee-retention-tax-credit-2023.blade.php
+- employee-retention-tax-credits-corptive.blade.php
+- employer-of-record.blade.php
+- eor-backup.blade.php
+- erc-2.blade.php
+- erc-6.blade.php
+- erc-partner-referral-program-occams-advisory.blade.php
+- erc-webinar-video.blade.php
+- erc-webinar_backup.blade.php
+- erc.blade.php
+- erc_5-webinar.blade.php
+- erc_affiliate_portal_intro_video.blade.php
+- erc_client_reviews.blade.php
+- find-a-job.blade.php
+- index.blade.php
+- insight-details.blade.php
+- insight-list.blade.php
+- landing-page-10.blade.php
+- newly-extended-employee-retention-credit.blade.php
+- our-team-backup.blade.php
+- our-team-old.blade.php
+- our-team.blade.php
+- podcast-details.bak.blade.php
+- podcast-details.blade.php
+- podcast-list.blade.php
+- podcast-new-list.blade.php
+- privacy-policy.blade.php
+- qualify-for-employee-retention-credit-7b.blade.php
+- qualify-for-employee-retention-credit-7c.blade.php
+- qualify-for-employee-retention-credit.blade.php
+- research-and-development-tax-credit-backup.blade.php
+- research-and-development-tax-credit.blade.php
+- research-and-development.blade.php
+- schedule-a-free-consultation.blade.php
+- self-employed-tax-credit.blade.php
+- selfemployed-tax-credit.blade.php
+- service-lp.blade.php
+- sitemap.blade.php
+- small-business-association-michigan.blade.php
+- structuring-incorporation-accounting-advisory.blade.php
+- tariff-refunds-program.blade.php
+- tax-credit.blade.php
+- terms-&-conditions.blade.php
+- testimonials.blade.php
+- testimonials_video.blade.php
+- thank-you-2.blade.php
+
+web/blog/
+- blog-demo.blade.php
+- blog-details.blade.php
+- blog-list.blade.php
+
+web/events/
+- event-details.blade.php
+- event-list.blade.php
+- event.blade.php
+
+web/faq/
+- 12_questions.blade.php
+- 2023-irs-updates.blade.php
+- employee-retention-credit-determining-which-employer-are-eligible-to-claim-the-employee-retention-credit-faq.blade.php
+- faq-erc-eligibility.blade.php
+- faq-fully-or-partially-suspended-businesses.blade.php
+- faq-single-employer-under-the-aggregation-rule.blade.php
+- faq-types-of-governmental-orders.blade.php
+- faq.blade.php
+- other_issues.blade.php
+- related-employee-retention-credit-general-information-faq.blade.php
+- related-employee-retention-credit-how-to-claim-the-employee-retention-credit-faqs.blade.php
+- related-employee-retention-credits-amount-of-allocable-qualified-health-plan-expenses-faq.blade.php
+- related-employee-retention-credits-determining-qualified-wages-faq.blade.php
+- related-employee-retention-credits-interaction-with-other-credit-and-relief-provisions-faqs.blade.php
+- related-employee-retention-credits-special-issue-for-employee-income-and-deduction-faqs.blade.php
+- special-issues-for-employers-faqs.blade.php
+- voluntary-disclosure-program.blade.php
+
+web/industries/
+- Gyms.blade.php
+- car_dealerships.blade.php
+- construction.blade.php
+- food_services.blade.php
+- home_healthcare.blade.php
+- hvac_suppliers.blade.php
+- manufacturing.blade.php
+- nonprofit.blade.php
+- senior_healthcare.blade.php
+- solar_providers.blade.php
+
+web/services/
+- beneficial-ownership-information-report-filing.blade.php
+- bitcoin-collateralized-lending.blade.php
+- bitcoin-corporate-treasury-advisory.blade.php
+- bitcoin-fund-access-&-onboarding.blade.php
+- bitcoin-insurance-products.blade.php
+- bitcoin-retirement-solutions.blade.php
+- bitcoin.blade.php
+- brand-building-mobile-marketing-data-analytics.blade.php
+- business-services-growth-incubation.blade.php
+- buy-side-ma.blade.php
+- capital-markets-investment-banking.blade.php
+- capital-raising-to-promote-growth.blade.php
+- customized-payment-risk-management-analytics.blade.php
+- decision-science-risk-assurance.blade.php
+- digital-presence-social-media.blade.php
+- financial-advisory-and-transaction-integration.blade.php
+- financial-technology-payment-solutions.blade.php
+- information-technology-services.blade.php
+- institutional-grade-bitcoin-custody.blade.php
+- merchant-accounts-across-the-globe.blade.php
+- our-services.blade.php
+- personal-bitcoin-wealth-management.blade.php
+- process-efficiency-compliance-tax-planning-filing.blade.php
+- proprietary-fintech-platform.blade.php
+- sell-side-ma.blade.php
+- structuring-incorporation-accounting-advisory.blade.php
+- tailored-payment-solutions-verification-services.blade.php
+- tax-credits.blade.php
+
+web/teams/
+- anupam-satyasheel.blade.php
+- bmap.blade.php
+- care.blade.php
+- core.blade.php
+- farl.blade.php
+- labs.blade.php
+- mets.blade.php
+- slat.blade.php
+- step.blade.php
+- teams-leader.blade.php
+- toad.blade.php
+
+web/v1/
+- author-details.blade.php
+- our-team.blade.php
+- podcast-list.blade.php
+
+Also make sure this layout exists on server:
+layouts/new-layout.blade.php

@@ -1,0 +1,720 @@
+/* ============================================================
+   FONT STYLE GUIDE
+   Desktop  : ≥ 1280px   (1280 · 1440 · 1920 viewports)
+   Tablet   : 768px – 1279px   (iPad, landscape phones, smaller laptops)
+   Mobile   : < 768px   (320 · 375 · 414px)
+   ============================================================ */
+
+/* ── Fluid / global ── */
+.extra-large-font {
+    font-family: "Lato", Arial, sans-serif;
+    font-size: calc(60px + (100 - 60) * ((100vw - 400px) / (1920 - 400)));
+}
+
+
+/* ============================================================
+   MOBILE   < 768px
+   ============================================================ */
+@media only screen and (max-width: 767px) {
+
+    /* Large Title — 40px / 2.5rem · 48px · 0 · Black 900 */
+    .larger-title,
+    .large-title {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 2.5rem;
+        font-weight: 900;
+        line-height: 48px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H1 — 32px / 2rem · 38px · 0 · Bold 700 */
+    .heading-1-bold,
+    .headline-h1 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 38px;
+        letter-spacing: 0;
+    }
+
+    .heading-1-regular {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 2rem;
+        font-weight: 400;
+        line-height: 38px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H2 — 28px / 1.75rem · 34px · 0 · Bold 700 */
+    .heading-2,
+    .headline-h2 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 34px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H3 — 24px / 1.5rem · 32px · 0 · Bold 700 */
+    .heading-3,
+    .headline-h3 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 32px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H4 — 20px / 1.375rem · 26px · 0 · Bold 700 */
+    .heading-4,
+    .headline-h4 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 26px;
+        letter-spacing: 0;
+    }
+
+    /* Display Sub · 28 — 20px / 1.25rem · 29px · 0 · Regular 400 */
+    .display-sub {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.25rem;
+        font-weight: 400;
+        line-height: 29px;
+        letter-spacing: 0;
+    }
+
+    /* Heading Plus · 26 — 18px / 1.125rem · 25px · 0 · Bold 700 */
+    .heading-plus {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 25px;
+        letter-spacing: 0;
+    }
+
+    /* Heading Lite · 24 — 18px / 1.125rem · 23px · 0 · Bold 700 */
+    .heading-lite {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 23px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H5 — 18px / 1.125rem · 22px · 0 · Bold 700 */
+    .heading-5,
+    .headline-h5 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 22px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H6 — 16px / 1rem · 22px · 0 · Bold 700 */
+    .heading-6,
+    .headline-h6 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 22px;
+        letter-spacing: 0;
+    }
+
+    /* Subheadline — 16px / 1rem · 150% · 24px · 0 · Bold 700 */
+    .subheadline,
+    .subheadline_medium {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 24px;
+        letter-spacing: 0;
+    }
+
+    .subheadline_light {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 300;
+        line-height: 24px;
+        letter-spacing: 0;
+    }
+
+    /* Eyebrow / Label — 12px / 0.75rem · 120% · 14px · 12% · Bold 700 */
+    .eyebrow {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 14px;
+        letter-spacing: 0.12em;
+    }
+
+    /* Body Large — 14px / 0.875rem · 20px · 0 · Regular 400 */
+    .body-large,
+    .body-text-1 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0;
+    }
+
+    /* Body Text — 14px / 0.875rem · 22px · 0 · Regular 400 */
+    .body-text,
+    .body-text-3 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0;
+    }
+
+    /* Body Small — 13px / 0.8125rem · 22px · 0 · Regular 400 */
+    .body-small,
+    .body-text-2 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.8125rem;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0;
+    }
+
+    /* Caption — 11px / 0.6875rem · 16px · 0 · Light 300 */
+    .caption,
+    .caption-1,
+    .caption-2 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.6875rem;
+        font-weight: 400;
+        line-height: 16px;
+        letter-spacing: 0;
+    }
+
+    /* Page Nav — 14px / 0.875rem · 20px · 0 · Bold 700 */
+    .page-nav,
+    .navigation {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Small — 12px / 1rem · 14px · 0 · Medium 500 */
+    .cta-small {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 14px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Medium — 16px / 1rem · 20px · 0 · Medium 500 */
+    .cta-medium {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Large — 17px / 1rem · 22px · 0 · Medium 500 */
+    .cta-large {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.0625rem;
+        font-weight: 500;
+        line-height: 22px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Primary — 15px / 0.9375rem · 19px · 0 · Bold 700 */
+    .cta-primary,
+    .cta-font {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        line-height: 19px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Secondary — 15px / 0.9375rem · 19px · 0 · Bold 700 */
+    .cta-secondary {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        line-height: 19px;
+        letter-spacing: 0;
+    }
+}
+
+
+/* ============================================================
+   TABLET   768px – 1279px
+   ============================================================ */
+@media only screen and (min-width: 768px) and (max-width: 1279px) {
+
+    /* Large Title — 56px / 3.5rem · 66px · 0 · Black 900 */
+    .larger-title,
+    .large-title {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        line-height: 66px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H1 — 42px / 2.625rem · 50px · 0 · Bold 700 */
+    .heading-1-bold,
+    .headline-h1 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 2.625rem;
+        font-weight: 700;
+        line-height: 50px;
+        letter-spacing: 0;
+    }
+
+    .heading-1-regular {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 2.625rem;
+        font-weight: 400;
+        line-height: 50px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H2 — 36px / 2.25rem · 44px · 0 · Bold 700 */
+    .heading-2,
+    .headline-h2 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 2.25rem;
+        font-weight: 700;
+        line-height: 44px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H3 — 28px / 1.75rem · 38px · 0 · Bold 700 */
+    .heading-3,
+    .headline-h3 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 38px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H4 — 24px / 1.625rem · 30px · 0 · Bold 700 */
+    .heading-4,
+    .headline-h4 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.625rem;
+        font-weight: 700;
+        line-height: 30px;
+        letter-spacing: 0;
+    }
+
+    /* Display Sub · 28 — 24px / 1.5rem · 34px · 0 · Regular 400 */
+    .display-sub {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.5rem;
+        font-weight: 400;
+        line-height: 34px;
+        letter-spacing: 0;
+    }
+
+    /* Heading Plus · 26 — 22px / 1.375rem · 30px · 0 · Bold 700 */
+    .heading-plus {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 30px;
+        letter-spacing: 0;
+    }
+
+    /* Heading Lite · 24 — 20px / 1.25rem · 26px · 0 · Bold 700 */
+    .heading-lite {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 26px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H5 — 20px / 1.25rem · 26px · 0 · Bold 700 */
+    .heading-5,
+    .headline-h5 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 26px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H6 — 18px / 1.125rem · 24px · 0 · Bold 700 */
+    .heading-6,
+    .headline-h6 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 24px;
+        letter-spacing: 0;
+    }
+
+    /* Subheadline — 18px / 1.125rem · 150% · 27px · 0 · Bold 700 */
+    .subheadline,
+    .subheadline_medium {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 27px;
+        letter-spacing: 0;
+    }
+
+    .subheadline_light {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.125rem;
+        font-weight: 300;
+        line-height: 27px;
+        letter-spacing: 0;
+    }
+
+    /* Eyebrow / Label — 13px / 0.8125rem · 120% · 16px · 14% · Bold 700 */
+    .eyebrow {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        line-height: 16px;
+        letter-spacing: 0.14em;
+    }
+
+    /* Body Large — 16px / 1rem · 22px · 0 · Regular 400 */
+    .body-large,
+    .body-text-1 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0;
+    }
+
+    /* Body Text — 16px / 1rem · 160% · 26px · 0 · Regular 400 */
+    .body-text,
+    .body-text-3 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 26px;
+        letter-spacing: 0;
+    }
+
+    /* Body Small — 14px / 0.875rem · 22px · 0 · Regular 400 */
+    .body-small,
+    .body-text-2 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0;
+    }
+
+    /* Caption — 12px / 0.75rem · 18px · 0 · Light 300 */
+    .caption,
+    .caption-1,
+    .caption-2 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.75rem;
+        font-weight: 400;
+        line-height: 18px;
+        letter-spacing: 0;
+    }
+
+    /* Page Nav — 16px / 1rem · 22px · 0 · Bold 700 */
+    .page-nav,
+    .navigation {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Small — 14px / 1rem · 17px · 0 · Medium 500 */
+    .cta-small {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 17px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Medium — 16px / 1rem · 20px · 0 · Medium 500 */
+    .cta-medium {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Large — 18px / 1rem · 24px · 0 · Medium 500 */
+    .cta-large {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.125rem;
+        font-weight: 500;
+        line-height: 24px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Primary — 16px / 1rem · 20px · 0 · Bold 700 */
+    .cta-primary,
+    .cta-font {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Secondary — 16px / 1rem · 20px · 0 · SemiBold 600 */
+    .cta-secondary {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: 0;
+    }
+}
+
+
+/* ============================================================
+   DESKTOP  ≥ 1280px
+   ============================================================ */
+@media only screen and (min-width: 1280px) {
+
+    /* Large Title — 72px / 4.5rem · 84px · 0 · Black 900 */
+    .larger-title,
+    .large-title {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 4.5rem;
+        font-weight: 900;
+        line-height: 84px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H1 — 52px / 3.25rem · 60px · 0 · Bold 700 */
+    .heading-1-bold,
+    .headline-h1 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 3.25rem;
+        font-weight: 700;
+        line-height: 60px;
+        letter-spacing: 0;
+    }
+
+    .heading-1-regular {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 3.25rem;
+        font-weight: 400;
+        line-height: 60px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H2 — 44px / 2.75rem · 54px · 0 · Bold 700 */
+    .heading-2,
+    .headline-h2 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 2.75rem;
+        font-weight: 700;
+        line-height: 54px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H3 — 36px / 2.25rem · 48px · 0 · Bold 700 */
+    .heading-3,
+    .headline-h3 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 2.25rem;
+        font-weight: 700;
+        line-height: 48px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H4 — 30px / 1.875rem · 38px · 0 · Bold 700 */
+    .heading-4,
+    .headline-h4 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.875rem;
+        font-weight: 700;
+        line-height: 38px;
+        letter-spacing: 0;
+    }
+
+    /* Display Sub · 28 — 28px / 1.75rem · 40px · 0 · Regular 400 */
+    .display-sub {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.75rem;
+        font-weight: 400;
+        line-height: 40px;
+        letter-spacing: 0;
+    }
+
+    /* Heading Plus · 26 — 26px / 1.625rem · 36px · 0 · Bold 700 */
+    .heading-plus {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.625rem;
+        font-weight: 700;
+        line-height: 36px;
+        letter-spacing: 0;
+    }
+
+    /* Heading Lite · 24 — 24px / 1.5rem · 30px · 0 · Bold 700 */
+    .heading-lite {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 30px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H5 — 22px / 1.375rem · 28px · 0 · Bold 700 */
+    .heading-5,
+    .headline-h5 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 28px;
+        letter-spacing: 0;
+    }
+
+    /* Headline H6 — 20px / 1.25rem · 28px · 0 · Bold 700 */
+    .heading-6,
+    .headline-h6 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 28px;
+        letter-spacing: 0;
+    }
+
+    /* Subheadline — 22px / 1.375rem · 150% · 33px · 0 · Bold 700 */
+    .subheadline,
+    .subheadline_medium {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 33px;
+        letter-spacing: 0;
+    }
+
+    .subheadline_light {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.375rem;
+        font-weight: 300;
+        line-height: 33px;
+        letter-spacing: 0;
+    }
+
+    /* Eyebrow / Label — 14px / 0.875rem · 120% · 17px · 16% · Bold 700 */
+    .eyebrow {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 700;
+        line-height: 17px;
+        letter-spacing: 0.16em;
+    }
+
+    /* Body Large — 18px / 1.125rem · 28px · 0 · Regular 400 */
+    .body-large,
+    .body-text-1 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.125rem;
+        font-weight: 400;
+        line-height: 28px;
+        letter-spacing: 0;
+    }
+
+    /* Body Text — 16px / 1rem · 160% · 26px · 0 · Regular 400 */
+    .body-text,
+    .body-text-3 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 26px;
+        letter-spacing: 0;
+    }
+
+    /* Body Small — 14px / 0.875rem · 170% · 24px · 0 · Regular 400 */
+    .body-small,
+    .body-text-2 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 24px;
+        letter-spacing: 0;
+    }
+
+    /* Caption — 13px / 0.8125rem · 20px · 0 · Light 300 */
+    .caption,
+    .caption-1,
+    .caption-2 {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.813rem;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0;
+    }
+
+    /* Page Nav — 16px / 1rem · 24px · 0 · Regular 400 */
+    .page-nav,
+    .navigation {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 24px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Small — 14px / 1rem · 17px · 0 · Medium 500 */
+    .cta-small {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 17px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Medium — 16px / 1rem · 20px · 0 · Medium 500 */
+    .cta-medium {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Large — 18px / 1rem · 24px · 0 · Medium 500 */
+    .cta-large {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1.125rem;
+        font-weight: 500;
+        line-height: 24px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Primary — 16px / 1rem · 20px · 0 · Bold 700 */
+    .cta-primary,
+    .cta-font {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0;
+    }
+
+    /* CTA Secondary — 16px / 1rem · 20px · 0 · SemiBold 600 */
+    .cta-secondary {
+        font-family: "Lato", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: 0;
+    }
+}

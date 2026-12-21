@@ -1,0 +1,38 @@
+<svg width="1728" height="6992" viewBox="0 0 1728 6992" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_419_38)">
+<rect width="1728" height="6992" fill="white"/>
+<g filter="url(#filter0_f_419_38)">
+<path d="M1832.78 5412.36C1674.31 5178.05 1082.92 4754.18 512.202 4781.81C251.669 4794.43 41.1188 4883.48 -132 4957.73" stroke="#F36B21" stroke-width="50"/>
+</g>
+<path d="M-221.178 4954.65C-67.163 5260.5 577.319 5860.92 1266.83 5916.05C1581.6 5941.21 1848.18 5866.86 2067.52 5804.5" stroke="#ECECEC" stroke-width="50"/>
+<path d="M-443.678 3516.65C-289.663 3822.5 354.819 4422.92 1044.33 4478.05C1359.1 4503.21 1625.68 4428.86 1845.02 4366.5" stroke="url(#paint0_linear_419_38)" stroke-opacity="0.2" stroke-width="50"/>
+<path d="M-35.6203 1845.65C104.966 2067.36 641.97 2476.78 1172.17 2466.79C1414.21 2462.23 1611.97 2385.38 1774.6 2321.25" stroke="url(#paint1_linear_419_38)" stroke-opacity="0.2" stroke-width="50"/>
+<path d="M0 1673.91C141.561 1673.91 835.225 1877.95 1277.04 1720.1C1478.72 1648.04 1615.71 1542.99 1728 1456" stroke="#F36B21" stroke-width="6"/>
+<g filter="url(#filter1_f_419_38)">
+<path d="M131.167 -9.89841C272.179 169.722 772.651 477.223 1230.65 422.329C1439.73 397.269 1604.18 313.514 1739.34 243.822" stroke="#F36B21" stroke-opacity="0.5" stroke-width="50"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_419_38" x="-441.854" y="4455.52" width="2595.34" height="1270.84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_419_38"/>
+</filter>
+<filter id="filter1_f_419_38" x="-88.4971" y="-225.336" width="2039.3" height="879.133" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur_419_38"/>
+</filter>
+<linearGradient id="paint0_linear_419_38" x1="-401.75" y1="3444.03" x2="1682.77" y2="4647.53" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0788BE"/>
+<stop offset="0.395" stop-color="#F36B21"/>
+</linearGradient>
+<linearGradient id="paint1_linear_419_38" x1="-9.11454" y1="1787.08" x2="1672.03" y2="2547.89" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0788BE"/>
+<stop offset="1" stop-color="#F36B21"/>
+</linearGradient>
+<clipPath id="clip0_419_38">
+<rect width="1728" height="6992" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,488 @@
+/* --- Brand Guidelines Colors and Fonts --- */
+:root {
+    /* Colors */
+    --primary-blue: rgb(0, 134, 188); /* #0086BC */
+    --primary-orange: rgb(240, 107, 33); /* #EF6B21 */
+    --secondary-blue: #0C84BC;
+    --secondary-orange: #EF6A24;
+    --black: #000000;
+    --white: #FFFFFF;
+    
+    /* Fonts */
+    --font-inter: 'Inter', sans-serif;
+    
+    /* Font Weights */
+    --inter-light: 300;
+    --inter-regular: 400;
+    --inter-medium: 500;
+    --inter-bold: 700;
+    --inter-black: 900;
+    
+    /* Font Sizes */
+    --h1-size: 35px;
+    --h2-size: 40px;
+    --h3-size: 26px;
+    --h4-size: 20px;
+    --body-cta-size: 18px;
+}
+
+/* --- Global Reset & Typography --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, input, textarea, button {
+    font-family: var(--font-inter);
+    color: var(--white);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-inter);
+    color: var(--white);
+    font-weight: var(--inter-medium); /* H1/H2 default specified as Medium */
+}
+@media screen and (max-width: 700px) {
+  .content-container {
+    display: unset !important;
+  }
+  .usp-section{
+    width: 100%;
+    padding-bottom: 20px;
+  }
+  .form-section{
+    width: 100%;
+    padding-bottom: 20px;
+  }
+  
+  .usp-section .headline {
+    background: #00000085;
+    padding: 10px;
+    font-size: 24px;
+}
+.content-container {
+    display: flex;
+    width: 92% !important;
+}
+}
+.col-1{
+    padding-bottom: 20px;
+  }
+/* --- Hero Section & Background --- */
+.hero-section {
+    position: relative;
+    width: 100%;
+     /* Full viewport height */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* Background Image */
+    background-image: url('Advertising_2880x1686_Hero-1-2048x1199.jpg');
+    background-size: cover;
+    background-position: center;
+    
+    /* Overlay for better text readability */
+    /* Adjusting opacity for a subtle darkening effect over the image */
+}
+
+/* --- Header & Logo --- */
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 30px 50px;
+}
+
+.logo {
+    height: 60px; /* Adjust logo size as needed */
+    width: auto;
+}
+
+/* --- Main Content Layout (USP & Form) --- */
+.content-container {
+    display: flex;
+    width: 80%;
+    max-width: 1400px;
+    gap: 50px;
+    padding-top: 100px; /* Space for the header */
+}
+
+/* --- USP Section (Left) --- */
+.usp-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 50px;
+}
+
+.headline {
+    font-size: var(--h1-size);
+    font-weight: var(--inter-medium);
+    line-height: 1.1;
+    margin-bottom: 30px;
+    /* Adding a subtle text shadow for readability against the background image */
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.know-more-link {
+        font-size: var(--body-cta-size);
+    font-weight: var(--inter-bold);
+    text-decoration: none;
+    color: rgb(255 255 255);
+    background-color: #f06a22;
+    padding: 15px 30px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+    display: inline-block;
+    text-align: center;
+}
+
+.know-more-link:hover {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+/* --- Form Section (Right) --- */
+.form-section {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.form-card {
+    background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white background for the form */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+}
+
+.form-title {
+    font-size: var(--h2-size);
+    font-weight: var(--inter-bold);
+    color: var(--black);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form-field {
+    margin-bottom: 20px;
+}
+/* --- Form Labels --- */
+.form-field label {
+    display: block; /* Makes label take full width and puts input on next line */
+    font-size: 16px; /* Slightly smaller than body copy but clear */
+    font-weight: var(--inter-medium); /* Use medium weight */
+    color: var(--black); /* Labels should be black against white form card */
+    margin-bottom: 8px; /* Space between label and input field */
+    text-transform: uppercase; /* Makes the label text uppercase as requested */
+}
+/* --- Awards Section --- */
+.awards-section {
+    background-color: var(--white); /* Or any background color that contrasts well */
+    padding: 80px 50px; /* Top/bottom padding, left/right padding */
+    text-align: center; /* Center aligns the H1 and the image container */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Ensures content is centered horizontally */
+}
+
+.awards-headline {
+    font-size: var(--h1-size); /* Reusing the H1 size from variables */
+    font-weight: var(--inter-medium); /* H1 font weight */
+    color: var(--black); /* White text against black background */
+    margin-bottom: 50px; /* Space between headline and logos */
+    max-width: 900px; /* Constrain width of headline if it's very long */
+    line-height: 1.2;
+}
+
+.awards-logos {
+    display: flex;
+    flex-wrap: wrap; /* Allows logos to wrap to the next line on smaller screens */
+    justify-content: center; /* Centers logos horizontally */
+    gap: 60px; /* Space between each logo */
+    max-width: 1200px; /* Max width for the logo container */
+    width: 100%;
+}
+
+.award-logo {
+    height: 100px; /* Adjust height of logos as needed to fit. Use max-height if you want. */
+    width: auto; /* Maintain aspect ratio */
+    filter: grayscale(0%) brightness(100%); /* Makes logos white for better contrast. Adjust as needed. */
+    opacity: 0.8; /* Slightly faded white */
+    transition: opacity 0.3s, filter 0.3s;
+}
+/* --- Work Section (Portfolio) --- */
+.work-section {
+    background-color: var(--black); /* Black background for this section */
+    padding: 80px 50px;
+    text-align: center; /* Center aligns main H1 */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Ensures content is centered horizontally */
+}
+
+.work-headline {
+    font-size: var(--h1-size); /* Reusing the H1 size */
+    font-weight: var(--inter-medium);
+    color: var(--white); /* White text against black background */
+    margin-bottom: 60px; /* Space between main headline and first category */
+    max-width: 900px;
+    line-height: 1.2;
+}
+
+.work-category {
+    margin-bottom: 60px; /* Space between categories */
+    width: 100%;
+    max-width: 1200px; /* Max width for each category content */
+}
+
+.category-title {
+    font-size: var(--h2-size); /* Using H2 size for category titles */
+    font-weight: var(--inter-bold); /* Bold for category titles */
+    color: var(--white); /* White text */
+    margin-bottom: 30px; /* Space between category title and images */
+    text-align: center; /* Ensure category titles are centered */
+}
+
+.work-gallery {
+    display: flex;
+    flex-wrap: wrap; /* Allows images to wrap on smaller screens */
+    justify-content: center; /* Centers images within their category */
+    gap: 30px; /* Space between images */
+}
+
+.work-image {
+    width: 100%; /* Default to full width for small screens */
+    max-width: 550px; /* Max width for individual images */
+    height: auto;
+    border-radius: 8px; /* Slightly rounded corners for images */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Subtle shadow for depth */
+    transition: transform 0.3s ease-in-out;
+}
+
+.work-image:hover {
+    transform: translateY(-5px); /* Slight lift effect on hover */
+}
+/* --- Digital Report Section --- */
+.digital-report-section {
+    background-color: var(--white); /* White background for this section */
+    padding: 80px 50px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers content horizontally */
+}
+
+.report-headline {
+    font-size: var(--h1-size); /* Using H1 size */
+    font-weight: var(--inter-medium);
+    color: var(--black); /* Black text against white background */
+    margin-bottom: 20px; /* Space below headline */
+    max-width: 900px;
+    line-height: 1.2;
+}
+
+.report-description {
+    font-size: var(--body-cta-size); /* 18px text */
+    font-weight: var(--inter-regular);
+    color: var(--black);
+    margin-bottom: 50px; /* Space below description and above steps */
+    max-width: 700px;
+    line-height: 1.5;
+}
+
+.report-steps {
+    display: flex;
+    flex-wrap: wrap; /* Allow steps to wrap on smaller screens */
+    justify-content: center;
+    gap: 30px; /* Space between step cards */
+    margin-bottom: 60px; /* Space below steps and above CTA button */
+    width: 100%;
+    max-width: 1200px;
+}
+
+.step-card {
+    background-color: var(--primary-blue); /* Blue background for step cards */
+    color: var(--white);
+    font-size: var(--body-cta-size);
+    font-weight: var(--inter-regular);
+    padding: 25px 30px;
+    border-radius: 8px;
+    flex: 1; /* Allows cards to grow and shrink */
+    min-width: 280px; /* Minimum width for each card */
+    max-width: 380px; /* Max width for each card */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.step-number {
+    font-weight: var(--inter-bold); /* Bold the "1st Step:" part */
+    margin-bottom: 8px;
+    display: block; /* Ensures it's on its own line */
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-orange); /* Orange background for CTA */
+    color: var(--white);
+    font-size: var(--body-cta-size);
+    font-weight: var(--inter-bold);
+    text-decoration: none;
+    padding: 20px 40px;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.2s;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.cta-button:hover {
+    background-color: var(--secondary-orange);
+    transform: translateY(-3px); /* Lift effect on hover */
+}
+/* --- Accreditations Section --- */
+.accreditations-section {
+    background-color: var(--white); /* Black background for visual separation */
+    padding: 80px 50px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers content horizontally */
+}
+
+.accreditations-headline {
+    font-size: var(--h1-size); /* Reusing H1 size */
+    font-weight: var(--inter-medium);
+    color: var(--black); /* White text against black background */
+    margin-bottom: 50px; /* Space between headline and logos */
+    max-width: 900px;
+    line-height: 1.2;
+}
+
+.accreditations-logos {
+    display: flex;
+    flex-wrap: wrap; /* Allows logos to wrap if needed */
+    justify-content: center;
+    gap: 60px; /* Space between each logo */
+    max-width: 1200px;
+    width: 100%;
+}
+
+.accreditation-logo {
+    height: 150px; /* Adjust height of logos as needed to fit. */
+    width: auto; /* Maintain aspect ratio */
+    filter: grayscale(0%) brightness(100%); /* Makes logos white for better contrast. Adjust as needed. */
+    opacity: 0.8; /* Slightly faded white */
+    transition: opacity 0.3s, filter 0.3s;
+}
+
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .accreditations-headline {
+        font-size: 45px; /* Adjust H1 for smaller screens */
+    }
+    .accreditation-logo {
+        height: 120px; /* Smaller on mobile */
+    }
+}
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .report-headline {
+        font-size: 45px;
+    }
+    .report-steps {
+        flex-direction: column; /* Stack steps vertically on smaller screens */
+        gap: 20px;
+    }
+    .step-card {
+        width: 90%; /* Make cards take more width on small screens */
+        max-width: 400px; /* Constrain max width for single column */
+    }
+}
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .work-headline {
+        font-size: 45px; /* Adjust H1 for smaller screens */
+    }
+
+    .category-title {
+        font-size: 32px; /* Adjust H2 for smaller screens */
+    }
+
+    .work-gallery {
+        flex-direction: column; /* Stack images vertically on very small screens */
+        align-items: center;
+    }
+}
+
+
+/* Optional: Adjust H1 size for awards section specifically if needed */
+/* @media (max-width: 768px) {
+    .awards-headline {
+        font-size: 45px;
+    }
+} */
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--primary-blue);
+    border-radius: 5px;
+    font-size: var(--body-cta-size);
+    color: var(--black); /* Input text color */
+    background-color: var(--white);
+    transition: border-color 0.3s;
+}
+
+/* Specific placeholder colors for contrast against white background */
+input::placeholder, textarea::placeholder {
+    color: #999; 
+    opacity: 1;
+    font-weight: var(--inter-light);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-orange);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary-orange);
+    color: var(--white);
+    font-size: var(--body-cta-size);
+    font-weight: var(--inter-bold);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.submit-button:hover {
+    background-color: var(--secondary-orange);
+    transform: translateY(-2px);
+}
+.usp-section .headline{
+    background: #00000085;
+    padding: 20px;
+}
