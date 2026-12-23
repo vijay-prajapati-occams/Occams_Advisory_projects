@@ -1,0 +1,4015 @@
+<!doctype html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0" />
+  <title>Document Categorization — Occams AI</title>
+  <link rel="shortcut icon" href="https://occams.ai/assets/icons/Fevicon.png" type="png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(20, 133, 189, 0.13);
+      box-shadow: 0 1px 12px rgba(20, 133, 189, 0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3ec;
+      border: 1px solid rgba(239, 106, 36, 0.25);
+      border-radius: 40px;
+      padding: 5px 13px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #c4511a;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ef6a24;
+      animation: bdot 2s ease-in-out infinite;
+    }
+
+    @keyframes bdot {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 2px rgba(239, 106, 36, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 0 5px rgba(239, 106, 36, 0.06);
+      }
+    }
+
+    /* BACK LINK */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1485bd;
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1.5px solid rgba(20, 133, 189, 0.25);
+      border-radius: 9px;
+      background: #f0f9ff;
+      transition: all 0.2s;
+      margin-bottom: 28px;
+    }
+
+    .back-link:hover {
+      background: #1485bd;
+      color: #fff;
+      border-color: #1485bd;
+    }
+
+    .back-link svg {
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .back-link:hover svg {
+      transform: translateX(-3px);
+    }
+
+    /* HERO STRIP */
+    .hero-strip {
+      background: linear-gradient(135deg,
+          #061622 0%,
+          #0f6a99 50%,
+          #1485bd 100%);
+      padding: 52px 48px 68px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero-strip::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%,
+          rgba(239, 106, 36, 0.18),
+          transparent 50%),
+        radial-gradient(circle at 80% 20%,
+          rgba(255, 255, 255, 0.05),
+          transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-strip::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: #f8fafc;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 40px;
+      padding: 5px 14px;
+      margin-bottom: 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-eyebrow-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ef6a24;
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-family: "Poppins", sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 5vw, 44px);
+      color: #fff;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: #f5903c;
+    }
+
+    .hero-sub {
+      font-size: clamp(13px, 1.5vw, 15px);
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* FORM AREA */
+    .form-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 44px 20px 72px;
+    }
+
+    .form-wrap {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    /* CARD */
+    .fcard {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow:
+        0 4px 24px rgba(20, 133, 189, 0.08),
+        0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    /* FIELDS */
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      color: #0f172a;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: "Poppins", sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        background 0.2s;
+      -webkit-appearance: none;
+    }
+
+    .field input:focus {
+      border-color: #1485bd;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(20, 133, 189, 0.1);
+    }
+
+    .field input::placeholder {
+      color: #94a3b8;
+    }
+
+    .field input:disabled {
+      opacity: 0.5;
+    }
+
+    .phone-combined {
+      width: 100%;
+      box-sizing: border-box;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .field-error {
+      display: block;
+      font-size: 11px;
+      color: #ef4444;
+      font-weight: 500;
+      margin-top: 5px;
+      min-height: 0;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .field input.input-error {
+      border-color: #ef4444 !important;
+      background: #fff5f5;
+    }
+
+    .field input.input-error:focus {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .fr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .fdiv {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 20px 0;
+    }
+
+    /* INFO BOX */
+    .ib {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 2px;
+    }
+
+    .ib-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 11px;
+    }
+
+    .ib-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .ib-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .ib-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ib-num.blue {
+      background: #e6f1fb;
+      color: #0f3f7a;
+    }
+
+    .ib-num.orange {
+      background: #fef0e8;
+      color: #c4511a;
+    }
+
+    .ib-num.green {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .ib-text {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .ib-text strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* SUBMIT BUTTONS */
+    .sbtn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      letter-spacing: 0.01em;
+      -webkit-appearance: none;
+    }
+
+    .sbtn:hover {
+      transform: translateY(-1px);
+    }
+
+    .sbtn:active {
+      transform: translateY(0);
+    }
+
+    .sbtn:disabled {
+      background: #cbd5e1 !important;
+      color: #94a3b8 !important;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .sbtn .sp {
+      width: 17px;
+      height: 17px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .sbtn.ld .sp {
+      display: block;
+    }
+
+    .sbtn.ld .st {
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .sbtn-blue {
+      background: linear-gradient(135deg, #1485bd, #1a9ad6);
+      box-shadow: 0 4px 16px rgba(20, 133, 189, 0.35);
+    }
+
+    .sbtn-blue:hover {
+      box-shadow: 0 6px 22px rgba(20, 133, 189, 0.5);
+    }
+
+    .sbtn-orange {
+      background: linear-gradient(135deg, #ef6a24, #f5903c);
+      box-shadow: 0 4px 16px rgba(239, 106, 36, 0.35);
+    }
+
+    .sbtn-orange:hover {
+      box-shadow: 0 6px 22px rgba(239, 106, 36, 0.5);
+    }
+
+    .sbtn-green {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.35);
+    }
+
+    .sbtn-green:hover {
+      box-shadow: 0 6px 22px rgba(5, 150, 105, 0.5);
+    }
+
+    /* SUCCESS CARD */
+    .scard {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 24px rgba(20, 133, 189, 0.08);
+      text-align: center;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scard-ico {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 26px;
+    }
+
+    .scard-ico.blue {
+      background: linear-gradient(135deg, #1485bd, #1a9ad6);
+      box-shadow: 0 6px 20px rgba(20, 133, 189, 0.35);
+    }
+
+    .scard-ico.orange {
+      background: linear-gradient(135deg, #ef6a24, #f5903c);
+      box-shadow: 0 6px 20px rgba(239, 106, 36, 0.35);
+    }
+
+    .scard-ico.green {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.35);
+    }
+
+    .scard-title {
+      font-family: "Poppins", sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .scard-sub {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .sdet {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .srow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 13px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .srow:last-child {
+      border-bottom: none;
+    }
+
+    .sl {
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .sv {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .sv-ok {
+      color: #059669;
+      font-weight: 600;
+    }
+
+    /* STEP LABEL */
+    .step-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    /* OTP / QUICK VERIFICATION */
+    #otp-section {
+      display: none;
+    }
+
+    .verify-card {
+      text-align: center;
+      position: relative;
+    }
+
+    .vhandle {
+      width: 40px;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      margin: 0 auto 18px;
+    }
+
+    .vshield {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1485bd, #1a9ad6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(20, 133, 189, 0.35);
+    }
+
+    .vshield svg {
+      width: 28px;
+      height: 28px;
+      fill: #fff;
+    }
+
+    .vqt {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .vqsub {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.65;
+      max-width: 400px;
+      margin: 0 auto 18px;
+    }
+
+    .vprog {
+      display: flex;
+      gap: 8px;
+      max-width: 260px;
+      margin: 0 auto 22px;
+    }
+
+    .vprog span {
+      flex: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      transition: background 0.25s;
+    }
+
+    .vprog[data-step="otp"] span:nth-child(1) {
+      background: #22c55e;
+    }
+
+    .vprog[data-step="otp"] span:nth-child(2) {
+      background: #1485bd;
+    }
+
+    .vprog[data-step="verify"] span:nth-child(1),
+    .vprog[data-step="verify"] span:nth-child(2) {
+      background: #22c55e;
+    }
+
+    .vprog[data-step="verify"] span:nth-child(3) {
+      background: #1485bd;
+    }
+
+    .vprog.vprog-done span {
+      background: #22c55e;
+    }
+
+    .vlbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .vpills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .vpill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      max-width: 100%;
+      word-break: break-all;
+    }
+
+    .otp-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: nowrap;
+    }
+
+    .otp-cell {
+      width: 44px;
+      height: 48px;
+      text-align: center;
+      font-family: "Poppins", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      color: #0f172a;
+      outline: none;
+      transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+    }
+
+    .otp-cell:focus {
+      border-color: #1485bd;
+      box-shadow: 0 0 0 3px rgba(20, 133, 189, 0.12);
+    }
+
+    .vresend {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+
+    .vresend-btn {
+      background: none;
+      border: none;
+      color: #1485bd;
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0 0 0 4px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .vresend-btn:disabled {
+      color: #94a3b8;
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    #verify-panel {
+      display: none;
+      padding: 28px 12px 8px;
+    }
+
+    .vspin {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #1485bd;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .vverify-msg {
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .vflow-banner {
+      margin-bottom: 20px;
+    }
+
+    .vflow-checkbig {
+      width: 72px;
+      height: 72px;
+      margin: 16px auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #059669, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 34px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
+    }
+
+    .vflow-verified {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .vflow-msg {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.65;
+      max-width: 380px;
+      margin: 0 auto 20px;
+    }
+
+    .already-verified-panel {
+      text-align: center;
+      padding: 20px 16px 12px;
+      margin-bottom: 4px;
+    }
+
+    .already-verified-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 10px;
+    }
+
+    .already-verified-detail {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.6;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .vflow-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 0 0 22px;
+    }
+
+    .vflow-qvsm {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    /* FOOTER */
+    .page-footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      background: #fff;
+      margin-top: auto;
+    }
+
+    .page-footer img {
+      height: 30px;
+      width: auto;
+    }
+
+    .page-footer span {
+      color: #474747;
+      font-weight: 500;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .nav {
+        padding: 0 16px;
+      }
+
+      .hero-strip {
+        padding: 40px 20px 56px;
+      }
+
+      .fr {
+        grid-template-columns: 1fr;
+      }
+
+      .fcard {
+        padding: 20px;
+      }
+
+      .page-footer {
+        padding: 16px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .sets-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .genlink-strip {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ── GENERATE UPLOAD LINK STRIP ── */
+    .genlink-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #fef3ec, #fff7f2);
+      border: 1px solid rgba(239, 106, 36, 0.22);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .genlink-strip-text {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .genlink-strip-text strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .genlink-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #ef6a24, #f5903c);
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 3px 10px rgba(239, 106, 36, 0.3);
+      white-space: nowrap;
+    }
+
+    .genlink-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 16px rgba(239, 106, 36, 0.45);
+    }
+
+    /* ── UPLOAD SECTION ── */
+    .upload-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 4px 0 14px;
+    }
+
+    .upload-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .upload-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 26px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s;
+      background: #f8fafc;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: #1485bd;
+      background: #f0f9ff;
+      box-shadow: 0 0 0 4px rgba(20, 133, 189, 0.08);
+    }
+
+    .upload-zone-ico {
+      font-size: 34px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .upload-zone-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .upload-zone-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .upload-zone input[type="file"] {
+      display: none;
+    }
+
+    .uz-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .uz-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1.5px solid #1485bd;
+      color: #1485bd;
+      font-family: "Poppins", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .uz-btn:hover {
+      background: #1485bd;
+      color: #fff;
+    }
+
+    .uz-btn-zip {
+      border-color: #ef6a24;
+      color: #ef6a24;
+    }
+
+    .uz-btn-zip:hover {
+      background: #ef6a24;
+      color: #fff;
+    }
+
+    .file-list {
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      margin-bottom: 5px;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .file-item-name {
+      flex: 1;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-item-size {
+      color: #94a3b8;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .file-item-rm {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #94a3b8;
+      font-size: 16px;
+      line-height: 1;
+      padding: 0 2px;
+      transition: color 0.15s;
+    }
+
+    .file-item-rm:hover {
+      color: #ef4444;
+    }
+
+    .upload-submit {
+      margin-top: 12px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .upload-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+    }
+
+    .upload-submit:disabled {
+      background: #cbd5e1 !important;
+      color: #94a3b8 !important;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .upload-submit .sp {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .upload-submit.ld .sp {
+      display: block;
+    }
+
+    .upload-submit.ld .st {
+      display: none;
+    }
+
+    .upload-status {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .upload-status.processing {
+      display: flex;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+
+    .upload-status.done {
+      display: flex;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .upload-status.error {
+      display: flex;
+      background: #fff5f5;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+    }
+
+    .zip-notice {
+      margin-top: 8px;
+      padding: 7px 11px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #1e40af;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.4;
+    }
+
+    /* ── SAMPLES COLUMN ── */
+    .samples-col {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .samples-col-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .sample-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 9px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+    }
+
+    .sample-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .sample-card:hover {
+      border-color: #1485bd;
+      background: #f0f9ff;
+    }
+
+    .sample-card-ico {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .sample-card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sample-card-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sample-card-cat {
+      font-size: 9px;
+      color: #1485bd;
+      font-weight: 600;
+      background: #e6f1fb;
+      border-radius: 4px;
+      padding: 1px 5px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .sample-dl-ico {
+      font-size: 13px;
+      color: #94a3b8;
+      flex-shrink: 0;
+      transition: color 0.15s;
+    }
+
+    .sample-card:hover .sample-dl-ico {
+      color: #1485bd;
+    }
+
+    /* ── TRAINING NOTICE ── */
+    .training-notice {
+      background: #fffbeb;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .training-notice-ico {
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .training-notice-body {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.65;
+    }
+
+    .training-notice-body strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16), 0 4px 20px rgba(0, 0, 0, 0.07);
+      animation: fadeUp 0.25s ease both;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px 0;
+      margin-bottom: 16px;
+    }
+
+    .modal-header-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #94a3b8;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px;
+      transition: color 0.15s;
+    }
+
+    .modal-close:hover {
+      color: #0f172a;
+    }
+
+    .modal-body {
+      padding: 0 24px 24px;
+    }
+
+    .modal-field {
+      margin-bottom: 13px;
+    }
+
+    .modal-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .modal-field input {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      color: #0f172a;
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-family: "Poppins", sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .modal-field input:focus {
+      border-color: #1485bd;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(20, 133, 189, 0.1);
+    }
+
+    .modal-field input.input-error {
+      border-color: #ef4444 !important;
+      background: #fff5f5;
+    }
+
+    .modal-field-err {
+      font-size: 11px;
+      color: #ef4444;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .modal-field-err:empty {
+      display: none;
+    }
+
+    .genlink-result {
+      display: none;
+      margin-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 18px;
+    }
+
+    .genlink-result.show {
+      display: block;
+    }
+
+    .genlink-result-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .genlink-url-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .genlink-url-text {
+      flex: 1;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: #1e40af;
+      font-weight: 600;
+      word-break: break-all;
+      line-height: 1.45;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1485bd;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: "Poppins", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: #0f6a99;
+    }
+
+    .copy-btn.copied {
+      background: #059669;
+    }
+
+    .genlink-meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .genlink-meta strong {
+      color: #0f172a;
+    }
+
+    #gl-otp-section {
+      margin-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 18px;
+    }
+
+    #gl-otp-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    #gl-resend-btn {
+      background: none;
+      border: none;
+      color: #1485bd;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    #gl-resend-btn:disabled {
+      color: #94a3b8;
+      cursor: default;
+    }
+
+    /* ── SET CARDS ── */
+    .set-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .set-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .set-card:hover {
+      border-color: #1485bd;
+      box-shadow: 0 2px 10px rgba(20, 133, 189, 0.08);
+    }
+
+    .set-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .set-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .set-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .set-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .set-label {
+      font-size: 10px;
+      color: #64748b;
+      margin: 2px 0 7px;
+      line-height: 1.4;
+    }
+
+    .set-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .set-dl-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #f0f9ff;
+      border: 1.5px solid #1485bd;
+      color: #1485bd;
+      font-family: "Poppins", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 5px 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .set-dl-btn:hover {
+      background: #1485bd;
+      color: #fff;
+    }
+
+    .set-toggle {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #94a3b8;
+      flex-shrink: 0;
+      transition: transform 0.22s;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+
+    .set-docs {
+      display: none;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .set-docs.open {
+      display: block;
+    }
+
+    .set-cats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+
+    .set-docs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .doc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* ── PROGRESS STEPS ── */
+    .prog-wrap {
+      display: none;
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .prog-wrap.show {
+      display: block;
+      animation: fadeUp 0.3s ease both;
+    }
+
+    .prog-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .prog-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .prog-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .prog-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      background: #e2e8f0;
+      transition: all 0.35s;
+    }
+
+    .prog-ico.active {
+      background: #eff6ff;
+      animation: po 0.9s ease-in-out infinite;
+    }
+
+    .prog-ico.done {
+      background: #dcfce7;
+      animation: none;
+    }
+
+    @keyframes po {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 2px rgba(20, 133, 189, 0.15);
+      }
+
+      50% {
+        box-shadow: 0 0 0 5px rgba(20, 133, 189, 0.06);
+      }
+    }
+
+    .prog-lbl {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .prog-lbl.active {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .prog-lbl.done {
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .prog-bar-track {
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      margin-top: 14px;
+      overflow: hidden;
+    }
+
+    .prog-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1485bd, #059669);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 1.4s ease;
+    }
+
+    /* ── RESULTS ── */
+    .results-wrap {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .results-wrap.show {
+      display: block;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .results-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .results-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-family: "Poppins", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .results-dl-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .results-table th {
+      padding: 7px 10px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-weight: 700;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+    }
+
+    .results-table th:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+
+    .results-table th:last-child {
+      border-radius: 0 6px 6px 0;
+    }
+
+    .results-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #0f172a;
+      font-weight: 500;
+    }
+
+    .results-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .conf-chip {
+      display: inline-block;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .conf-high {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .conf-med {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .conf-low {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* ── CHECKLIST ACCORDION ── */
+    .checklist-section {
+      margin-top: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .checklist-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #f8fafc;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .checklist-hdr:hover {
+      background: #f0f9ff;
+    }
+
+    .checklist-hdr-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .checklist-arr {
+      font-size: 11px;
+      color: #64748b;
+      transition: transform 0.25s;
+    }
+
+    .checklist-arr.open {
+      transform: rotate(180deg);
+    }
+
+    .checklist-body {
+      display: none;
+      padding: 0;
+      overflow-x: auto;
+    }
+
+    .checklist-body.open {
+      display: block;
+      animation: fadeUp 0.2s ease both;
+    }
+
+    .checklist-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .checklist-tbl th {
+      background: #1e3a5f;
+      color: #fff;
+      font-weight: 700;
+      padding: 9px 14px;
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .checklist-tbl td {
+      padding: 8px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      font-size: 12px;
+      color: #0f172a;
+    }
+
+    .checklist-tbl td:first-child {
+      font-weight: 500;
+      width: 38%;
+    }
+
+    .checklist-tbl td:last-child {
+      color: #475569;
+      font-size: 11px;
+    }
+
+    .checklist-tbl tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .checklist-tbl tr:hover td {
+      background: #f0f9ff;
+    }
+
+    .hero-disclaimer {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 7px;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 18px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, .7);
+    line-height: 1.6;
+    text-align: left;
+    max-width: 520px;
+}
+
+.hero-disclaimer svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="nav-logo">
+      <img
+        src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20169%2037%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M160.12%204.59243C159.554%206.35245%20158.285%207.72575%20156.52%208.32257C156.392%208.3652%20156.167%208.40783%20156.064%208.4596C155.918%208.53572%20155.915%208.75192%20156.064%208.82804C156.164%208.87981%20156.399%208.92244%20156.523%208.96507C158.197%209.5284%20159.527%2010.8804%20160.08%2012.5582C160.117%2012.6739%20160.15%2012.8596%20160.199%2012.9601C160.233%2013.0271%20160.29%2013.0576%20160.357%2013.0819H160.415C160.482%2013.0606%20160.54%2013.0271%20160.573%2012.9601C160.631%2012.8353%20160.674%2012.6039%20160.725%2012.4607C161.291%2010.8347%20162.594%209.53753%20164.222%208.97725C164.365%208.92853%20164.52%208.89808%20164.66%208.84936C164.76%208.81282%20164.797%208.76105%20164.821%208.65752V8.63925L164.797%208.56313C164.782%208.53268%20164.763%208.50223%20164.736%208.48396C164.672%208.43524%20164.456%208.39565%20164.365%208.3652C162.551%207.77447%20161.246%206.43771%20160.662%204.62592C160.613%204.47671%20160.601%204.21789%20160.394%204.21484H160.391C160.19%204.21484%20160.178%204.4554%20160.129%204.59852%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M44.6952%2015.5938L44.1719%2016.288C44.3301%2016.0444%2044.5035%2015.813%2044.6952%2015.5938Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M54.1182%2024.521C53.5035%2023.9059%2052.5602%2023.8115%2051.8117%2024.25C50.9719%2024.7433%2049.9921%2025.0265%2048.9484%2025.0265C45.8142%2025.0265%2043.2735%2022.4839%2043.2735%2019.3475C43.2735%2018.2239%2043.599%2017.1764%2044.1589%2016.2964L39.8594%2022.0058C41.0065%2025.943%2044.6397%2028.8206%2048.9453%2028.8206C50.7163%2028.8206%2052.3777%2028.3334%2053.7956%2027.4838C54.8393%2026.8596%2055.0067%2025.4132%2054.1486%2024.5545L54.1151%2024.521H54.1182ZM41.0583%2014.1131L41.7338%2013.2148C41.4903%2013.5011%2041.2652%2013.7995%2041.0583%2014.1131Z%22%20fill%3D%22%23EF6A24%22/%3E%3Cpath%20d%3D%22M54.1554%2014.1419L54.125%2014.1724C53.5103%2014.7875%2052.567%2014.8819%2051.8185%2014.4434C50.9787%2013.9501%2049.9989%2013.67%2048.9552%2013.67C47.2603%2013.67%2045.7389%2014.4129%2044.6982%2015.5914C44.5035%2015.8106%2044.33%2016.0451%2044.1718%2016.2887V16.2948L39.8692%2022.0042L36.8264%2026.0449C35.1132%2027.7592%2032.749%2028.8189%2030.1351%2028.8189H30.1017C30.0652%2028.8189%2030.0317%2028.8189%2029.9952%2028.8189C24.8315%2028.7458%2020.6719%2024.5315%2020.6719%2019.3489C20.6719%2014.1663%2024.9106%209.87891%2030.1382%209.87891C31.9122%209.87891%2033.5705%2010.3661%2034.9885%2011.2157C36.0322%2011.8399%2036.1995%2013.2863%2035.3384%2014.145L35.3049%2014.1785C34.6903%2014.7936%2033.747%2014.888%2032.9985%2014.4495C32.1586%2013.9562%2031.1788%2013.676%2030.1351%2013.676C27.001%2013.676%2024.4602%2016.2186%2024.4602%2019.352C24.4602%2022.4853%2027.001%2025.0309%2030.1351%2025.0309C31.6261%2025.0309%2032.9833%2024.4554%2033.9965%2023.5084L34.0756%2023.4049L41.0651%2014.1206L41.7406%2013.2223C43.475%2011.1791%2046.0645%209.88195%2048.9552%209.88195H49.0008C50.7566%209.89109%2052.3997%2010.3783%2053.8055%2011.2187C54.8461%2011.8429%2055.0135%2013.2893%2054.1554%2014.148V14.1419Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M9.46327%209.88195C4.23565%209.88195%200%2014.1206%200%2019.3489C0%2024.5772%204.23565%2028.8189%209.46327%2028.8189C14.6909%2028.8189%2018.9235%2024.5772%2018.9235%2019.3489C18.9235%2014.1206%2014.6878%209.87891%209.46327%209.87891V9.88195ZM9.46327%2025.0248C6.32913%2025.0248%203.79139%2022.4853%203.79139%2019.3489C3.79139%2016.2125%206.33218%2013.673%209.46327%2013.673C12.5944%2013.673%2015.1351%2016.2156%2015.1351%2019.3489C15.1351%2022.4822%2012.5944%2025.0248%209.46327%2025.0248Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M65.6893%209.88102C60.3522%209.91147%2056.0617%2014.3633%2056.29%2019.7621C56.4969%2024.6159%2060.4191%2028.5713%2065.2694%2028.8088C67.5789%2028.9215%2069.7181%2028.2059%2071.416%2026.9301C71.416%2027.4477%2071.6259%2027.9167%2071.9637%2028.2546C72.3045%2028.5957%2072.77%2028.8027%2073.2873%2028.8027H73.336C74.3675%2028.8027%2075.2074%2027.9654%2075.2074%2026.9301V19.5033C75.2074%2014.2293%2070.9626%209.85057%2065.6893%209.88102ZM65.7441%2025.0239C62.61%2025.0239%2060.0722%2022.4843%2060.0722%2019.348C60.0722%2016.2116%2062.613%2013.6721%2065.7441%2013.6721C68.8752%2013.6721%2071.416%2016.2147%2071.416%2019.348C71.416%2022.4813%2068.8752%2025.0239%2065.7441%2025.0239Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M100.948%2016.5651V26.912C100.948%2027.9565%20100.102%2028.806%2099.0554%2028.806C98.0117%2028.806%2097.1627%2027.9595%2097.1627%2026.912V16.5224C97.1627%2014.9634%2095.8878%2013.6418%2094.3298%2013.6692C92.8206%2013.6966%2091.6034%2014.9329%2091.6034%2016.4493V26.912C91.6034%2027.9565%2090.7575%2028.806%2089.7108%2028.806C88.6671%2028.806%2087.8181%2027.9595%2087.8181%2026.912V16.5224C87.8181%2014.9634%2086.5432%2013.6388%2084.9852%2013.6692C83.476%2013.6997%2082.2619%2014.9329%2082.2619%2016.4493V26.912C82.2619%2027.9565%2081.416%2028.806%2080.3692%2028.806C79.3255%2028.806%2078.4766%2027.9595%2078.4766%2026.912V16.5651C78.4766%2012.911%2081.4646%209.84165%2085.113%209.88124C86.9113%209.90255%2088.5332%2010.6455%2089.7077%2011.8361C90.8823%2010.6455%2092.5072%209.90255%2094.3085%209.88124C97.9569%209.84165%20100.942%2012.9141%20100.942%2016.5651H100.948Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M111.819%2017.5707H111.804C108.302%2016.7363%20107.918%2016.1852%20107.918%2015.2108V15.159C107.918%2014.1816%20108.923%2013.4964%20110.362%2013.4964C111.238%2013.4964%20112.111%2013.6974%20113.006%2014.1085C113.161%2014.1785%20113.675%2014.4922%20114.223%2014.8332C115.106%2015.3813%20116.265%2015.1225%20116.831%2014.2516C117.415%2013.3533%20117.147%2012.1536%20116.238%2011.5872C115.699%2011.2492%20115.197%2010.9447%20115.042%2010.8686C113.633%2010.1865%20112.105%209.85156%20110.41%209.85156C106.592%209.85156%20103.923%2012.1475%20103.923%2015.4331V15.4818C103.923%2019.0079%20106.211%2020.2503%20110.164%2021.2034C113.289%2021.9251%20113.818%2022.4884%20113.818%2023.4811V23.5328C113.818%2024.6016%20112.735%2025.3202%20111.119%2025.3202C110.532%2025.3202%20109.431%2025.0614%20108.445%2024.6199C107.66%2024.2697%20106.878%2023.8373%20106.23%2023.4537C105.35%2022.933%20104.215%2023.1918%20103.658%2024.0505L103.643%2024.0718C103.068%2024.9579%20103.324%2026.1454%20104.215%2026.7149C104.879%2027.1381%20105.545%2027.5583%20105.767%2027.674C107.401%2028.5206%20109.196%2028.9651%20111.046%2028.9651C115.157%2028.9651%20117.814%2026.7149%20117.814%2023.2283V23.1796C117.814%2020.2259%20116.076%2018.5999%20111.819%2017.5585V17.5707Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M134.504%2028.8001C135.964%2028.8001%20137.148%2027.6153%20137.148%2026.1539C137.148%2024.6925%20135.964%2023.5078%20134.504%2023.5078C133.043%2023.5078%20131.859%2024.6925%20131.859%2026.1539C131.859%2027.6153%20133.043%2028.8001%20134.504%2028.8001Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M153.697%2036.9996C150.46%2036.9996%20147.481%2035.2335%20145.926%2032.3894L136.761%2015.6235C136.326%2014.8288%20135.519%2014.3538%20134.622%2014.3629C133.718%2014.369%20132.924%2014.8501%20132.498%2015.651L123.673%2032.2889C122.134%2035.1939%20119.136%2036.9965%20115.85%2036.9965H2.69866C1.64887%2036.9965%200.796875%2036.1439%200.796875%2035.0934C0.796875%2034.0429%201.64887%2033.1903%202.69866%2033.1903H115.85C117.725%2033.1903%20119.435%2032.161%20120.311%2030.5045L129.135%2013.8666C130.209%2011.8386%20132.303%2010.5719%20134.597%2010.5566C134.609%2010.5566%20134.625%2010.5566%20134.637%2010.5566C136.916%2010.5566%20139.006%2011.796%20140.099%2013.7965L149.264%2030.5624C150.149%2032.1854%20151.847%2033.1903%20153.697%2033.1903C156.481%2033.1903%20158.748%2030.9217%20158.748%2028.1355V17.8312C158.748%2016.7807%20159.6%2015.9281%20160.65%2015.9281C161.7%2015.9281%20162.552%2016.7807%20162.552%2017.8312V28.1355C162.552%2033.0228%20158.578%2036.9996%20153.694%2036.9996H153.697Z%22%20fill%3D%22%23EF6A24%22/%3E%3C/svg%3E"
+        alt="Occams AI" />
+    </div>
+    <div class="nav-badge">
+      <span class="nav-badge-dot"></span>Document Organizer
+    </div>
+  </nav>
+
+  <section class="hero-strip">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>Occams AI &nbsp;&middot;&nbsp;
+      IIT2026 Live Demo
+    </div>
+    <h1 class="hero-title">Document <span>Organizer</span></h1>
+    <p class="hero-sub">
+      Upload a bulk folder or ZIP of your documents, tell us your categories — our AI segregates, organises, and labels
+      every file automatically, delivers a clean categorised ZIP to your inbox, and keeps getting smarter with every
+      use.
+    </p>
+    <div class="hero-disclaimer">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      Your data is fully secure — our AI runs entirely on-premises and never connects to any external LLM or third-party
+      API. Your documents never leave your environment.
+    </div>
+  </section>
+
+  <div class="form-area">
+    <div class="form-wrap">
+      <a href="https://occams.ai/iit" class="back-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        See All AI Workflows
+      </a>
+
+      <div id="form-section">
+        <div class="fcard">
+          <div class="field-error" id="err-global" role="alert" style="margin-bottom: 8px"></div>
+          <div class="fr">
+            <div class="field">
+              <label>First Name</label>
+              <input type="text" id="dn" placeholder="e.g. Sarah" autocomplete="given-name" />
+              <div class="field-error" id="err-dn" role="alert"></div>
+            </div>
+            <div class="field">
+              <label>Last Name</label>
+              <input type="text" id="dl" placeholder="e.g. Johnson" autocomplete="family-name" />
+              <div class="field-error" id="err-dl" role="alert"></div>
+            </div>
+          </div>
+          <div class="field" style="margin-top: 4px">
+            <label>Company Name</label>
+            <input type="text" id="dc" placeholder="e.g. Meridian Solutions Inc." autocomplete="organization" />
+            <div class="field-error" id="err-dc" role="alert"></div>
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="de" placeholder="e.g. sarah.johnson@meridian.com" autocomplete="email" />
+            <div class="field-error" id="err-de" role="alert"></div>
+            <!-- <div class="hint">
+                Categorization results and a demo report will be sent here.
+              </div> -->
+          </div>
+          <div class="field">
+            <label>Phone Number</label>
+            <input type="text" inputmode="tel" id="dp" class="phone-combined" value="+1" placeholder="+1 (904) 371-2941"
+              autocomplete="tel" spellcheck="false" aria-label="Phone number with country code" />
+            <div class="field-error" id="err-dp" role="alert"></div>
+          </div>
+          <div class="fdiv"></div>
+          <div class="ib">
+            <div class="ib-title">How it works</div>
+            <div class="ib-step">
+              <div class="ib-num blue">1</div>
+              <div class="ib-text">
+                <strong>Upload your documents</strong> — drop a bulk folder or ZIP and tell us your target categories. Sample sets are available if you want to try first
+              </div>
+            </div>
+            <div class="ib-step">
+              <div class="ib-num blue">2</div>
+              <div class="ib-text">
+                <strong>AI sorts and organises every file</strong> —  each document is classified, labelled, and placed into the right category folder automatically
+              </div>
+            </div>
+            <div class="ib-step">
+              <div class="ib-num green">3</div>
+              <div class="ib-text">
+                <strong>A clean ZIP lands in your inbox </strong> — your fully organised, categorised document bundle is packaged and emailed to you, ready to use
+              </div>
+            </div>
+          </div>
+          <button class="sbtn sbtn-blue" id="dbtn" onclick="submitDC()">
+            <span class="st">Organise my documents &#8594;</span>
+            <div class="sp"></div>
+          </button>
+        </div>
+      </div>
+
+      <div id="otp-section" style="display: none">
+        <div class="fcard verify-card">
+          <div class="vhandle" aria-hidden="true"></div>
+          <div class="vshield" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+              <path
+                d="M12 2L4 5v6.09c0 4.52 2.98 8.65 7.2 10.91.5.25 1.1.25 1.6 0C16.02 19.74 19 15.61 19 11.09V5l-8-3zm0 15.88c-2.55-1.26-4.2-3.82-4.2-6.79V6.3l4.2-1.57 4.2 1.57v4.79c0 2.97-1.65 5.53-4.2 6.79z" />
+            </svg>
+          </div>
+          <div class="vqt">Quick Verification</div>
+          <p class="vqsub">
+            A single OTP will be sent to your email &amp; phone.
+          </p>
+          <div class="vprog" id="vprog" data-step="otp">
+            <span></span><span></span><span></span>
+          </div>
+          <div id="otp-panel">
+            <div class="vlbl">OTP sent to</div>
+            <div class="vpills">
+              <span class="vpill">&#9993; <span id="otp-email-disp"></span></span><span class="vpill">&#128222; <span
+                  id="otp-phone-disp"></span></span>
+            </div>
+            <div class="otp-row" id="otp-row">
+              <input class="otp-cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code"
+                aria-label="Digit 1" />
+              <input class="otp-cell" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+              <input class="otp-cell" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+              <input class="otp-cell" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+              <input class="otp-cell" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+              <input class="otp-cell" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+            </div>
+            <div class="vresend">
+              <span id="resend-txt">Resend in 49s</span>
+              <button type="button" class="vresend-btn" id="resend-btn" disabled>
+                Resend OTP
+              </button>
+            </div>
+            <button type="button" class="sbtn sbtn-blue" id="otp-verify-btn" onclick="verifyOtpDC()">
+              <span class="st">&#10003; Verify OTP</span>
+              <div class="sp"></div>
+            </button>
+          </div>
+          <div id="verify-panel">
+            <div class="vspin" aria-hidden="true"></div>
+            <p class="vverify-msg">Verifying your code…</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="success-section" style="display: none">
+
+        <!-- Generate Upload Link strip -->
+        <div class="genlink-strip">
+          <div class="genlink-strip-text">
+            <strong>Share this demo remotely</strong> — Generate a unique upload link for anyone to run the
+            categorization workflow without being here in person.
+          </div>
+          <button class="genlink-btn" onclick="openGenLinkModal()">
+            &#128279; Generate Upload Link
+          </button>
+        </div>
+
+        <!-- Verified / Already-Verified banner -->
+        <div class="scard" style="margin-bottom: 16px;">
+          <div id="already-verified-notice" class="already-verified-panel" style="display:none" role="status">
+            <p class="already-verified-title">You are already verified</p>
+            <p class="already-verified-detail" id="already-verified-detail"></p>
+          </div>
+          <div id="vflow-otp-success-banner" class="vflow-banner">
+            <div class="vshield" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path
+                  d="M12 2L4 5v6.09c0 4.52 2.98 8.65 7.2 10.91.5.25 1.1.25 1.6 0C16.02 19.74 19 15.61 19 11.09V5l-8-3zm0 15.88c-2.55-1.26-4.2-3.82-4.2-6.79V6.3l4.2-1.57 4.2 1.57v4.79c0 2.97-1.65 5.53-4.2 6.79z" />
+              </svg>
+            </div>
+            <div class="vflow-qvsm">Quick Verification</div>
+            <p class="vqsub" style="margin-bottom: 14px">A single OTP will be sent to your email &amp; phone.</p>
+            <div class="vprog vprog-done" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="vflow-checkbig" aria-hidden="true">&#10003;</div>
+            <div class="vflow-verified">You're Verified!</div>
+            <p class="vflow-msg" id="vflow-verified-msg">Upload your documents below to start the demo.</p>
+          </div>
+        </div>
+
+        <!-- Upload Section card -->
+        <div class="scard">
+          <div class="upload-section-title">Step 2 &mdash; Upload Your Documents</div>
+          <div class="upload-grid">
+
+            <!-- Left: upload zone -->
+            <div>
+              <div class="upload-zone" id="upload-zone" ondragover="uzDragOver(event)" ondragleave="uzDragLeave(event)"
+                ondrop="uzDrop(event)" onclick="document.getElementById('file-input-bulk').click()">
+                <span class="upload-zone-ico">&#128194;</span>
+                <div class="upload-zone-text">Drag &amp; drop files here</div>
+                <div class="upload-zone-sub">Only PDF, image (JPG, PNG) and ZIP files are allowed<br>Multiple files or a
+                  single ZIP archive</div>
+                <input type="file" id="file-input-bulk" multiple
+                  accept=".pdf,application/pdf,image/*,.zip,application/zip,application/x-zip-compressed"
+                  onchange="handleFileSelect(this.files); this.value='';" />
+                <div class="uz-btns">
+                  <button type="button" class="uz-btn"
+                    onclick="event.stopPropagation(); document.getElementById('file-input-bulk').click()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    Browse Files or ZIP
+                  </button>
+                </div>
+              </div>
+              <div class="file-list" id="file-list"></div>
+              <button type="button" class="upload-submit" id="upload-submit-btn" onclick="runClassification()" disabled>
+                <span class="st">&#9889; Run AI Categorization</span>
+                <div class="sp"></div>
+              </button>
+              <div class="upload-status" id="upload-status"></div>
+
+              <!-- 4-step classification progress -->
+              <div class="prog-wrap" id="prog-wrap">
+                <div class="prog-title">Processing your documents</div>
+                <div class="prog-step">
+                  <div class="prog-ico" id="step-ico-1">&#128194;</div>
+                  <span class="prog-lbl" id="step-lbl-1">Reading Files</span>
+                </div>
+                <div class="prog-step">
+                  <div class="prog-ico" id="step-ico-2">&#128269;</div>
+                  <span class="prog-lbl" id="step-lbl-2">VLM Analysis</span>
+                </div>
+                <div class="prog-step">
+                  <div class="prog-ico" id="step-ico-3">&#127991;</div>
+                  <span class="prog-lbl" id="step-lbl-3">Categorising</span>
+                </div>
+                <div class="prog-step">
+                  <div class="prog-ico" id="step-ico-4">&#128230;</div>
+                  <span class="prog-lbl" id="step-lbl-4">Building ZIP</span>
+                </div>
+                <div class="prog-bar-track">
+                  <div class="prog-bar-fill" id="prog-bar-fill"></div>
+                </div>
+              </div>
+
+              <!-- Email confirmation + download -->
+              <div class="results-wrap" id="results-wrap">
+                <div
+                  style="background:linear-gradient(135deg,#ecfdf5 0%,#f0fdfa 100%);border:1px solid #86efac;border-radius:14px;padding:28px 26px;text-align:center;box-shadow:0 2px 12px rgba(16,185,129,0.08);">
+                  <div style="font-size:40px;line-height:1;margin-bottom:12px;">&#9993;&#65039;</div>
+                  <div style="font-size:17px;font-weight:700;color:#065f46;margin-bottom:8px;letter-spacing:-0.01em;">
+                    Your Categorized ZIP has been dispatched</div>
+                  <div style="font-size:13px;color:#047857;line-height:1.6;max-width:460px;margin:0 auto;">A copy of
+                    your AI-categorized documents bundle has been delivered to <strong id="email-sent-addr"
+                      style="color:#064e3b;">&mdash;</strong>. Kindly review your inbox shortly; if it does not appear
+                    within a few minutes, please check your spam or junk folder.</div>
+                  <button type="button" id="dl-categorized-btn" onclick="downloadCategorizedZip()"
+                    style="display:none;margin-top:20px;background:linear-gradient(135deg,#059669 0%,#047857 55%,#065f46 100%);color:#fff;border:0;border-radius:10px;padding:13px 28px;font-size:13.5px;font-weight:700;letter-spacing:0.02em;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,0.35),inset 0 1px 0 rgba(255,255,255,0.18);transition:transform .18s ease, box-shadow .18s ease;"
+                    onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 10px 22px rgba(5,150,105,0.45),inset 0 1px 0 rgba(255,255,255,0.2)'"
+                    onmouseout="this.style.transform='';this.style.boxShadow='0 6px 18px rgba(5,150,105,0.35),inset 0 1px 0 rgba(255,255,255,0.18)'">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                      stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:8px;">
+                      <path d="M12 3v13M6 11l6 6 6-6" />
+                      <path d="M3 21h18" />
+                    </svg>Download Categorized ZIP
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 5 sample employee document sets -->
+            <div class="samples-col">
+              <div class="samples-col-title">Sample Employee Sets</div>
+              <div id="sets-container" class="sets-grid"></div>
+            </div>
+          </div>
+
+          <!-- Onboarding document checklist accordion -->
+          <div class="checklist-section">
+            <div class="checklist-hdr" onclick="toggleChecklist()">
+              <span class="checklist-hdr-title">&#128203; Onboarding Document Checklist &mdash; 27 types across 7
+                categories</span>
+              <span class="checklist-arr" id="checklist-arr">&#9660;</span>
+            </div>
+            <div class="checklist-body" id="checklist-body"></div>
+          </div>
+
+          <!-- Training & privacy notice -->
+          <div class="training-notice">
+            <span class="training-notice-ico">&#128274;</span>
+            <div class="training-notice-body">
+              <strong>Currently trained on these 5 document types &amp; categories.</strong>
+              The workflow classifies: Invoices, Contracts, Receipts, Financial Reports, and Purchase Orders.
+              It can be retrained and extended to match your exact document taxonomy and use case.<br /><br />
+              <strong>Zero data privacy concerns</strong> — the entire pipeline runs on our on-premise infrastructure
+              and does <strong>not</strong> connect to any live LLM or external AI API. Your documents never leave the
+              local environment.
+            </div>
+          </div>
+
+          <!-- hidden elements to keep JS references intact -->
+          <span id="d-cn" style="display:none"></span>
+          <span id="d-cc" style="display:none"></span>
+          <span id="d-ce" style="display:none"></span>
+          <span id="d-cp" style="display:none"></span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <img
+      src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20169%2037%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M160.12%204.59243C159.554%206.35245%20158.285%207.72575%20156.52%208.32257C156.392%208.3652%20156.167%208.40783%20156.064%208.4596C155.918%208.53572%20155.915%208.75192%20156.064%208.82804C156.164%208.87981%20156.399%208.92244%20156.523%208.96507C158.197%209.5284%20159.527%2010.8804%20160.08%2012.5582C160.117%2012.6739%20160.15%2012.8596%20160.199%2012.9601C160.233%2013.0271%20160.29%2013.0576%20160.357%2013.0819H160.415C160.482%2013.0606%20160.54%2013.0271%20160.573%2012.9601C160.631%2012.8353%20160.674%2012.6039%20160.725%2012.4607C161.291%2010.8347%20162.594%209.53753%20164.222%208.97725C164.365%208.92853%20164.52%208.89808%20164.66%208.84936C164.76%208.81282%20164.797%208.76105%20164.821%208.65752V8.63925L164.797%208.56313C164.782%208.53268%20164.763%208.50223%20164.736%208.48396C164.672%208.43524%20164.456%208.39565%20164.365%208.3652C162.551%207.77447%20161.246%206.43771%20160.662%204.62592C160.613%204.47671%20160.601%204.21789%20160.394%204.21484H160.391C160.19%204.21484%20160.178%204.4554%20160.129%204.59852%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M44.6952%2015.5938L44.1719%2016.288C44.3301%2016.0444%2044.5035%2015.813%2044.6952%2015.5938Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M54.1182%2024.521C53.5035%2023.9059%2052.5602%2023.8115%2051.8117%2024.25C50.9719%2024.7433%2049.9921%2025.0265%2048.9484%2025.0265C45.8142%2025.0265%2043.2735%2022.4839%2043.2735%2019.3475C43.2735%2018.2239%2043.599%2017.1764%2044.1589%2016.2964L39.8594%2022.0058C41.0065%2025.943%2044.6397%2028.8206%2048.9453%2028.8206C50.7163%2028.8206%2052.3777%2028.3334%2053.7956%2027.4838C54.8393%2026.8596%2055.0067%2025.4132%2054.1486%2024.5545L54.1151%2024.521H54.1182ZM41.0583%2014.1131L41.7338%2013.2148C41.4903%2013.5011%2041.2652%2013.7995%2041.0583%2014.1131Z%22%20fill%3D%22%23EF6A24%22/%3E%3Cpath%20d%3D%22M54.1554%2014.1419L54.125%2014.1724C53.5103%2014.7875%2052.567%2014.8819%2051.8185%2014.4434C50.9787%2013.9501%2049.9989%2013.67%2048.9552%2013.67C47.2603%2013.67%2045.7389%2014.4129%2044.6982%2015.5914C44.5035%2015.8106%2044.33%2016.0451%2044.1718%2016.2887V16.2948L39.8692%2022.0042L36.8264%2026.0449C35.1132%2027.7592%2032.749%2028.8189%2030.1351%2028.8189H30.1017C30.0652%2028.8189%2030.0317%2028.8189%2029.9952%2028.8189C24.8315%2028.7458%2020.6719%2024.5315%2020.6719%2019.3489C20.6719%2014.1663%2024.9106%209.87891%2030.1382%209.87891C31.9122%209.87891%2033.5705%2010.3661%2034.9885%2011.2157C36.0322%2011.8399%2036.1995%2013.2863%2035.3384%2014.145L35.3049%2014.1785C34.6903%2014.7936%2033.747%2014.888%2032.9985%2014.4495C32.1586%2013.9562%2031.1788%2013.676%2030.1351%2013.676C27.001%2013.676%2024.4602%2016.2186%2024.4602%2019.352C24.4602%2022.4853%2027.001%2025.0309%2030.1351%2025.0309C31.6261%2025.0309%2032.9833%2024.4554%2033.9965%2023.5084L34.0756%2023.4049L41.0651%2014.1206L41.7406%2013.2223C43.475%2011.1791%2046.0645%209.88195%2048.9552%209.88195H49.0008C50.7566%209.89109%2052.3997%2010.3783%2053.8055%2011.2187C54.8461%2011.8429%2055.0135%2013.2893%2054.1554%2014.148V14.1419Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M9.46327%209.88195C4.23565%209.88195%200%2014.1206%200%2019.3489C0%2024.5772%204.23565%2028.8189%209.46327%2028.8189C14.6909%2028.8189%2018.9235%2024.5772%2018.9235%2019.3489C18.9235%2014.1206%2014.6878%209.87891%209.46327%209.87891V9.88195ZM9.46327%2025.0248C6.32913%2025.0248%203.79139%2022.4853%203.79139%2019.3489C3.79139%2016.2125%206.33218%2013.673%209.46327%2013.673C12.5944%2013.673%2015.1351%2016.2156%2015.1351%2019.3489C15.1351%2022.4822%2012.5944%2025.0248%209.46327%2025.0248Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M65.6893%209.88102C60.3522%209.91147%2056.0617%2014.3633%2056.29%2019.7621C56.4969%2024.6159%2060.4191%2028.5713%2065.2694%2028.8088C67.5789%2028.9215%2069.7181%2028.2059%2071.416%2026.9301C71.416%2027.4477%2071.6259%2027.9167%2071.9637%2028.2546C72.3045%2028.5957%2072.77%2028.8027%2073.2873%2028.8027H73.336C74.3675%2028.8027%2075.2074%2027.9654%2075.2074%2026.9301V19.5033C75.2074%2014.2293%2070.9626%209.85057%2065.6893%209.88102ZM65.7441%2025.0239C62.61%2025.0239%2060.0722%2022.4843%2060.0722%2019.348C60.0722%2016.2116%2062.613%2013.6721%2065.7441%2013.6721C68.8752%2013.6721%2071.416%2016.2147%2071.416%2019.348C71.416%2022.4813%2068.8752%2025.0239%2065.7441%2025.0239Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M100.948%2016.5651V26.912C100.948%2027.9565%20100.102%2028.806%2099.0554%2028.806C98.0117%2028.806%2097.1627%2027.9595%2097.1627%2026.912V16.5224C97.1627%2014.9634%2095.8878%2013.6418%2094.3298%2013.6692C92.8206%2013.6966%2091.6034%2014.9329%2091.6034%2016.4493V26.912C91.6034%2027.9565%2090.7575%2028.806%2089.7108%2028.806C88.6671%2028.806%2087.8181%2027.9595%2087.8181%2026.912V16.5224C87.8181%2014.9634%2086.5432%2013.6388%2084.9852%2013.6692C83.476%2013.6997%2082.2619%2014.9329%2082.2619%2016.4493V26.912C82.2619%2027.9565%2081.416%2028.806%2080.3692%2028.806C79.3255%2028.806%2078.4766%2027.9595%2078.4766%2026.912V16.5651C78.4766%2012.911%2081.4646%209.84165%2085.113%209.88124C86.9113%209.90255%2088.5332%2010.6455%2089.7077%2011.8361C90.8823%2010.6455%2092.5072%209.90255%2094.3085%209.88124C97.9569%209.84165%20100.942%2012.9141%20100.942%2016.5651H100.948Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M111.819%2017.5707H111.804C108.302%2016.7363%20107.918%2016.1852%20107.918%2015.2108V15.159C107.918%2014.1816%20108.923%2013.4964%20110.362%2013.4964C111.238%2013.4964%20112.111%2013.6974%20113.006%2014.1085C113.161%2014.1785%20113.675%2014.4922%20114.223%2014.8332C115.106%2015.3813%20116.265%2015.1225%20116.831%2014.2516C117.415%2013.3533%20117.147%2012.1536%20116.238%2011.5872C115.699%2011.2492%20115.197%2010.9447%20115.042%2010.8686C113.633%2010.1865%20112.105%209.85156%20110.41%209.85156C106.592%209.85156%20103.923%2012.1475%20103.923%2015.4331V15.4818C103.923%2019.0079%20106.211%2020.2503%20110.164%2021.2034C113.289%2021.9251%20113.818%2022.4884%20113.818%2023.4811V23.5328C113.818%2024.6016%20112.735%2025.3202%20111.119%2025.3202C110.532%2025.3202%20109.431%2025.0614%20108.445%2024.6199C107.66%2024.2697%20106.878%2023.8373%20106.23%2023.4537C105.35%2022.933%20104.215%2023.1918%20103.658%2024.0505L103.643%2024.0718C103.068%2024.9579%20103.324%2026.1454%20104.215%2026.7149C104.879%2027.1381%20105.545%2027.5583%20105.767%2027.674C107.401%2028.5206%20109.196%2028.9651%20111.046%2028.9651C115.157%2028.9651%20117.814%2026.7149%20117.814%2023.2283V23.1796C117.814%2020.2259%20116.076%2018.5999%20111.819%2017.5585V17.5707Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M134.504%2028.8001C135.964%2028.8001%20137.148%2027.6153%20137.148%2026.1539C137.148%2024.6925%20135.964%2023.5078%20134.504%2023.5078C133.043%2023.5078%20131.859%2024.6925%20131.859%2026.1539C131.859%2027.6153%20133.043%2028.8001%20134.504%2028.8001Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M153.697%2036.9996C150.46%2036.9996%20147.481%2035.2335%20145.926%2032.3894L136.761%2015.6235C136.326%2014.8288%20135.519%2014.3538%20134.622%2014.3629C133.718%2014.369%20132.924%2014.8501%20132.498%2015.651L123.673%2032.2889C122.134%2035.1939%20119.136%2036.9965%20115.85%2036.9965H2.69866C1.64887%2036.9965%200.796875%2036.1439%200.796875%2035.0934C0.796875%2034.0429%201.64887%2033.1903%202.69866%2033.1903H115.85C117.725%2033.1903%20119.435%2032.161%20120.311%2030.5045L129.135%2013.8666C130.209%2011.8386%20132.303%2010.5719%20134.597%2010.5566C134.609%2010.5566%20134.625%2010.5566%20134.637%2010.5566C136.916%2010.5566%20139.006%2011.796%20140.099%2013.7965L149.264%2030.5624C150.149%2032.1854%20151.847%2033.1903%20153.697%2033.1903C156.481%2033.1903%20158.748%2030.9217%20158.748%2028.1355V17.8312C158.748%2016.7807%20159.6%2015.9281%20160.65%2015.9281C161.7%2015.9281%20162.552%2016.7807%20162.552%2017.8312V28.1355C162.552%2033.0228%20158.578%2036.9996%20153.694%2036.9996H153.697Z%22%20fill%3D%22%23EF6A24%22/%3E%3C/svg%3E"
+      alt="Occams AI" />
+    <span>2026 Occams AI. Platinum Sponsor, IIT Alumni Conference 2026.</span>
+  </footer>
+
+  <!-- Generate Upload Link Modal -->
+  <div class="modal-overlay" id="genlink-modal" onclick="modalOverlayClick(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-header-title">&#128279; Generate Upload Link</div>
+        <button class="modal-close" onclick="closeGenLinkModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:#64748b;margin-bottom:16px;line-height:1.6;">
+          Generate a shareable link. Anyone with it can upload documents directly and receive the AI-categorised results
+          ZIP to their email — no registration required.
+        </p>
+        <div class="modal-field">
+          <label>Full Name <span style="color:#ef4444">*</span></label>
+          <input type="text" id="gl-name" placeholder="e.g. James Carter" autocomplete="name" />
+          <div class="modal-field-err" id="gl-err-name"></div>
+        </div>
+        <div class="modal-field">
+          <label>Email <span style="color:#ef4444">*</span></label>
+          <input type="email" id="gl-email" placeholder="e.g. james.carter@techcorp.com" autocomplete="email" />
+          <div class="modal-field-err" id="gl-err-email"></div>
+        </div>
+        <div class="modal-field">
+          <label>Company <span
+              style="color:#94a3b8;font-size:10px;text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></label>
+          <input type="text" id="gl-company" placeholder="e.g. TechCorp Inc." autocomplete="organization" />
+        </div>
+        <button type="button" class="sbtn sbtn-orange" id="gl-submit-btn" onclick="submitGenLink()"
+          style="margin-top:6px;">
+          <span class="st">Generate My Upload Link &#8594;</span>
+          <div class="sp"></div>
+        </button>
+
+        <!-- OTP verification step (shown for new leads only) -->
+        <div id="gl-otp-section" style="display:none;">
+          <div style="font-size:13px;color:#0f172a;font-weight:600;margin-bottom:6px;">&#10003; OTP sent to your email
+          </div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:14px;">Enter the 6-digit code sent to <strong
+              id="gl-otp-email-disp" style="color:#1485bd;"></strong></div>
+          <div id="gl-otp-row">
+            <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+            <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+            <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+            <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+            <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+            <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+          </div>
+          <div class="modal-field-err" id="gl-otp-err" style="margin-bottom:10px;text-align:center;"></div>
+          <button type="button" class="sbtn sbtn-orange" id="gl-otp-verify-btn" onclick="verifyGenLinkOtp()"
+            style="width:100%;">
+            <span class="st">&#10003; Verify OTP</span>
+            <div class="sp"></div>
+          </button>
+          <div style="margin-top:12px;text-align:center;font-size:12px;color:#94a3b8;">
+            <span id="gl-resend-txt"></span>
+            <button type="button" id="gl-resend-btn" onclick="resendGenLinkOtp()">Resend OTP</button>
+          </div>
+        </div>
+
+        <div class="genlink-result" id="genlink-result">
+          <div class="genlink-result-lbl">Your Upload Link</div>
+          <div class="genlink-url-row">
+            <div class="genlink-url-text" id="genlink-url-text"></div>
+            <button type="button" class="copy-btn" id="copy-btn" onclick="copyGenLink()">&#128203; Copy</button>
+          </div>
+          <div class="genlink-meta" id="genlink-meta">
+            <strong>&#8987; Link valid for 24 hours.</strong> Open it in any browser to upload a ZIP or multiple files —
+            the categorization workflow runs automatically in the backend.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SERVICE_HUB = {
+      baseUrl: "https://services.occams.ai",
+      apiKey: "dev-api-key-12345",
+    };
+    const LEAD_LINKS = {
+      baseUrl: "https://services.occams.ai",
+      apiKey: "dev-api-key-12345",
+    };
+    const UPLOAD_BASE_URL = "https://occams.ai/iit/";
+    function g(id) {
+      return document.getElementById(id).value.trim();
+    }
+    const E164_CC_PREFIXES = ["1242", "1246", "1264", "1268", "1284", "1340", "1345", "1441", "1473", "1649", "1664", "1670", "1671", "1684", "1721", "1758", "1767", "1784", "1787", "1829", "1849", "1868", "1869", "1876", "1939", "211", "212", "213", "216", "218", "220", "221", "222", "223", "224", "225", "226", "227", "228", "229", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "240", "241", "242", "243", "244", "245", "246", "248", "249", "250", "251", "252", "253", "254", "255", "256", "257", "258", "260", "261", "263", "264", "265", "266", "267", "268", "269", "290", "291", "297", "298", "299", "350", "351", "352", "353", "354", "355", "356", "357", "358", "359", "370", "371", "372", "373", "374", "375", "376", "377", "378", "380", "381", "382", "383", "385", "386", "387", "389", "420", "421", "423", "500", "501", "502", "503", "504", "505", "506", "507", "508", "509", "590", "591", "593", "594", "595", "596", "597", "598", "599", "670", "672", "673", "674", "675", "676", "677", "678", "679", "680", "681", "682", "683", "685", "686", "687", "688", "689", "690", "691", "692", "850", "852", "853", "855", "856", "880", "886", "960", "961", "962", "963", "964", "965", "966", "967", "968", "970", "971", "972", "973", "974", "975", "976", "977", "992", "993", "994", "995", "996", "998", "20", "27", "30", "31", "32", "33", "34", "36", "39", "40", "41", "43", "44", "45", "46", "47", "48", "49", "51", "52", "53", "54", "55", "56", "57", "58", "60", "61", "62", "63", "64", "65", "66", "81", "82", "84", "86", "90", "91", "92", "93", "94", "95", "98", "1", "7"];
+    function splitCcNationalFromDigits(allDigits) {
+      if (!allDigits) return { ccDigits: "", nationalDigits: "" };
+      for (const p of E164_CC_PREFIXES) {
+        if (allDigits.startsWith(p)) {
+          return { ccDigits: p, nationalDigits: allDigits.slice(p.length, p.length + 15) };
+        }
+      }
+      return { ccDigits: "", nationalDigits: allDigits.slice(0, 15) };
+    }
+    function formatNationalDigits(ccDigits, nationalDigits) {
+      const d = String(nationalDigits).replace(/\D/g, "").slice(0, 15);
+      if (!d) return "";
+      if (ccDigits === "91") {
+        const n = d.slice(0, 10);
+        return n.length <= 5 ? n : n.slice(0, 5) + " " + n.slice(5);
+      }
+      if (ccDigits === "1" && d.length <= 10) {
+        const n = d.slice(0, 10);
+        if (n.length <= 3) return n;
+        if (n.length <= 6) return "(" + n.slice(0, 3) + ") " + n.slice(3);
+        return "(" + n.slice(0, 3) + ") " + n.slice(3, 6) + "-" + n.slice(6);
+      }
+      let out = "";
+      for (let i = 0; i < d.length && i < 15; i++) {
+        if (i > 0 && i % 3 === 0) out += " ";
+        out += d[i];
+      }
+      return out;
+    }
+    function applyCombinedPhoneFormat(el, defaultCcDigits) {
+      const allDigits = el.value.replace(/\D/g, "");
+      if (!allDigits) { el.value = "+" + defaultCcDigits; return; }
+      let { ccDigits, nationalDigits } = splitCcNationalFromDigits(allDigits);
+      let next;
+      if (!ccDigits) {
+        next = "+" + allDigits;
+      } else {
+        const natFmt = formatNationalDigits(ccDigits, nationalDigits);
+        next = "+" + ccDigits + (natFmt ? " " + natFmt : "");
+      }
+      el.value = next;
+    }
+    function composeE164FromId(phoneElId, defaultCcDigits) {
+      const el = document.getElementById(phoneElId);
+      if (!el) return "";
+      const allDigits = el.value.replace(/\D/g, "");
+      if (!allDigits) return "";
+      let { ccDigits, nationalDigits } = splitCcNationalFromDigits(allDigits);
+      if (!ccDigits) {
+        if (defaultCcDigits === "91" && /^[6-9]\d{9}$/.test(allDigits)) return "+91" + allDigits;
+        if (defaultCcDigits === "1" && /^\d{10}$/.test(allDigits)) return "+1" + allDigits;
+        return "";
+      }
+      const nat = nationalDigits.replace(/\D/g, "");
+      if (!nat) return "";
+      return "+" + ccDigits + nat;
+    }
+    function formatPhoneForDisplayFromId(phoneElId) {
+      const el = document.getElementById(phoneElId);
+      if (!el) return "";
+      return el.value.trim().replace(/\s+/g, " ");
+    }
+    function wireCombinedPhone(phoneElId, defaultCcDigits) {
+      const el = document.getElementById(phoneElId);
+      if (!el) return;
+      el.addEventListener("blur", () => applyCombinedPhoneFormat(el, defaultCcDigits));
+      applyCombinedPhoneFormat(el, defaultCcDigits);
+    }
+    function capitalizeFirstLetterInField(inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const trimmed = el.value.trim();
+      if (!trimmed) { el.value = ""; return; }
+      el.value = trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+    }
+    function wireNameFieldsFirstLetter(ids) {
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("blur", () => capitalizeFirstLetterInField(id));
+      });
+    }
+    function setBtn(id, loading) {
+      const b = document.getElementById(id);
+      if (!b) return;
+      b.disabled = loading;
+      b.classList.toggle("ld", loading);
+    }
+    function toE164Phone(raw) {
+      const t = String(raw).trim().replace(/[\s\-().]/g, "");
+      if (!t) return "";
+      if (t.startsWith("+")) {
+        const rest = t.slice(1).replace(/\D/g, "");
+        return rest ? "+" + rest : "";
+      }
+      const digits = t.replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.length === 10 && /^[6-9]\d{9}$/.test(digits)) return "+91" + digits;
+      return "+" + digits;
+    }
+    async function apiPost(path, body) {
+      const base = SERVICE_HUB.baseUrl.replace(/\/$/, "");
+      const res = await fetch(base + path, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": SERVICE_HUB.apiKey,
+        },
+        body: JSON.stringify(body),
+      });
+      let data = {};
+      try { data = await res.json(); } catch (e) { }
+      if (!res.ok) {
+        const m = data.message ?? data.error?.message;
+        const msg = Array.isArray(m)
+          ? m.join("; ")
+          : typeof m === "string"
+            ? m
+            : data.error?.code
+              ? data.error.code + ": " + (data.error.message || "")
+              : res.statusText || "Request failed";
+        throw new Error(msg);
+      }
+      return data;
+    }
+    function otpSendResult(res) {
+      if (!res || typeof res !== "object") return { alreadyVerified: false, message: "" };
+      const inner = res.data && typeof res.data === "object" ? res.data : res;
+      return { alreadyVerified: inner.alreadyVerified === true, message: inner.message || res.message || "" };
+    }
+    function boothPayload(session) {
+      if (!session) return null;
+      return { ...session };
+    }
+    let __dcD = null, __resendTimerDC = null;
+    function maskEmail(s) {
+      const at = s.indexOf("@");
+      if (at < 1) return s;
+      const u = s.slice(0, at), dom = s.slice(at + 1);
+      const vis = u.length <= 2 ? u : u.slice(0, 2) + "***" + u.slice(-1);
+      return vis + "@" + dom;
+    }
+    function otpCellsDC() {
+      return [...document.querySelectorAll("#otp-row .otp-cell")];
+    }
+    function clearOtpDC() {
+      otpCellsDC().forEach((el) => { el.value = ""; });
+      otpCellsDC()[0] && otpCellsDC()[0].focus();
+    }
+    function readOtpDC() {
+      return otpCellsDC().map((el) => el.value.replace(/\D/g, "")).join("");
+    }
+    function wireOtpDC() {
+      const cells = otpCellsDC();
+      cells.forEach((el, i) => {
+        el.addEventListener("input", (e) => {
+          const v = e.target.value.replace(/\D/g, "").slice(-1);
+          e.target.value = v;
+          if (v && i < cells.length - 1) cells[i + 1].focus();
+        });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !el.value && i > 0) cells[i - 1].focus();
+        });
+      });
+      cells[0].addEventListener("paste", (e) => {
+        e.preventDefault();
+        const t = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
+        for (let j = 0; j < 6; j++) cells[j].value = t[j] || "";
+        cells[Math.min(t.length, 5)].focus();
+      });
+    }
+    function startResendDC() {
+      const txt = document.getElementById("resend-txt"), btn = document.getElementById("resend-btn");
+      if (__resendTimerDC) clearInterval(__resendTimerDC);
+      let n = 49;
+      txt.textContent = "Resend in " + n + "s";
+      txt.style.display = "";
+      btn.disabled = true;
+      __resendTimerDC = setInterval(() => {
+        n--;
+        if (n <= 0) {
+          clearInterval(__resendTimerDC);
+          __resendTimerDC = null;
+          txt.textContent = "";
+          txt.style.display = "none";
+          btn.disabled = false;
+          return;
+        }
+        txt.textContent = "Resend in " + n + "s";
+      }, 1000);
+    }
+    function applySuccessHeaderMode(opts) {
+      opts = opts || {};
+      const banner = document.getElementById("vflow-otp-success-banner");
+      const notice = document.getElementById("already-verified-notice");
+      const detail = document.getElementById("already-verified-detail");
+      if (!banner || !notice) return;
+      if (opts.alreadyVerified) {
+        banner.style.display = "none";
+        notice.style.display = "block";
+        if (detail)
+          detail.textContent = opts.message ||
+            "This email and phone are already verified. The Document Categorization demo continues with your saved details.";
+      } else {
+        banner.style.display = "";
+        notice.style.display = "none";
+        if (detail) detail.textContent = "";
+      }
+    }
+    function openOtpGateDC(email, phone) {
+      applySuccessHeaderMode({});
+      document.getElementById("form-section").style.display = "none";
+      document.getElementById("otp-section").style.display = "block";
+      document.getElementById("success-section").style.display = "none";
+      document.getElementById("vprog").setAttribute("data-step", "otp");
+      document.getElementById("otp-panel").style.display = "block";
+      document.getElementById("verify-panel").style.display = "none";
+      document.getElementById("otp-email-disp").textContent = maskEmail(email);
+      document.getElementById("otp-phone-disp").textContent = phone;
+      clearOtpDC();
+      startResendDC();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function showSuccess(opts) {
+      opts = opts || {};
+      applySuccessHeaderMode(opts);
+      document.getElementById("form-section").style.display = "none";
+      document.getElementById("otp-section").style.display = "none";
+      document.getElementById("success-section").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function finalizeDCFlow(opts) {
+      opts = opts || {};
+      if (!__dcD) return;
+      document.getElementById("d-cn").textContent = __dcD.name || "—";
+      document.getElementById("d-cc").textContent = __dcD.company || "—";
+      document.getElementById("d-ce").textContent = __dcD.email || "—";
+      document.getElementById("d-cp").textContent = __dcD.phone || "—";
+      if (!opts.alreadyVerified) {
+        document.getElementById("vflow-verified-msg").textContent =
+          "Upload your documents below to start the demo.";
+      }
+      showSuccess(opts);
+    }
+
+    /* ── LEGACY SAMPLE DATA (unused) ── */
+    const _SAMPLE_DOCS = {
+      invoice: {
+        filename: "Invoice_Demo.txt",
+        content: `INVOICE
+==================================================
+Invoice Number  : INV-2025-00147
+Invoice Date    : March 15, 2025
+Due Date        : April 14, 2025
+Status          : UNPAID
+==================================================
+VENDOR
+Company         : Apex Consulting Solutions Pvt. Ltd.
+Address         : 401, Sunrise Tower, BKC, Mumbai - 400051
+GSTIN           : 27AADCA1234B1Z5
+Email           : billing@apexconsult.in
+--------------------------------------------------
+BILL TO
+Company         : Meridian Enterprises Ltd.
+Contact         : Ms. Priya Kapoor (CFO)
+Address         : 12th Floor, Prestige Towers, Bangalore - 560001
+==================================================
+SERVICES RENDERED
+--------------------------------------------------
+# | Description                        | Qty | Rate    | Amount
+1 | ERP Implementation Consulting      | 40h | 4,500   | 1,80,000
+2 | Process Automation Design          | 20h | 5,000   | 1,00,000
+3 | Staff Training & Documentation     |  8h | 3,000   |   24,000
+4 | Post-go-live Support (30 days)     |  1  | 45,000  |   45,000
+--------------------------------------------------
+                              Sub-Total  :  3,49,000
+                              GST @ 18% :    62,820
+                        TOTAL DUE (INR) :  4,11,820
+==================================================
+PAYMENT TERMS: Net 30 | NEFT/RTGS | HDFC Bank
+Late interest: 1.5% per month after due date.
+==================================================`
+      },
+      contract: {
+        filename: "Service_Contract_Demo.txt",
+        content: `SERVICE AGREEMENT
+==================================================
+Agreement No.   : AGR-2025-0042
+Effective Date  : January 1, 2025
+Expiry Date     : December 31, 2025
+==================================================
+PARTIES
+Service Provider: TechBridge Systems Inc.
+                  Suite 900, 1 King St W, Toronto, ON M5H 1A1
+Client          : GlobalEdge Logistics Corp.
+                  2100 Boul. De Maisonneuve, Montreal, QC H3G 1L8
+==================================================
+SCOPE OF SERVICES
+1. MANAGED IT SERVICES
+   1.1 24x7 network monitoring and incident response
+   1.2 Patch management and vulnerability assessments (monthly)
+   1.3 Help-desk support Tier 1, 2, 3 (SLA: 4 hrs critical)
+   1.4 Quarterly security audits and compliance reporting
+2. CLOUD INFRASTRUCTURE
+   2.1 AWS environment management (EC2, RDS, S3)
+   2.2 Automated daily backups with 30-day retention
+   2.3 Disaster Recovery planning and annual DR drill
+==================================================
+FINANCIAL TERMS
+Monthly Retainer : CAD 18,500 + applicable HST
+Payment Terms    : Net 30 from invoice date
+Late Fee         : 2% per month on overdue balances
+==================================================
+CONFIDENTIALITY
+Both parties agree to hold all non-public information in strict
+confidence for 3 years post-termination.
+TERMINATION: 60 days written notice by either party.
+GOVERNING LAW: Province of Ontario, Canada.
+==================================================`
+      },
+      receipt: {
+        filename: "Expense_Receipt_Demo.txt",
+        content: `EXPENSE RECEIPT
+==================================================
+Receipt No.     : RCT-2025-7741
+Date            : February 22, 2025
+Time            : 14:38 IST
+==================================================
+VENDOR
+The Oberoi Grand
+15 Jawaharlal Nehru Road, Kolkata - 700013
+GSTIN           : 19AAAAO1234C1Z2
+==================================================
+GUEST INFORMATION
+Name            : Mr. Arjun Mehta
+Department      : Business Development
+Employee ID     : EMP-004492
+Purpose         : Client Entertainment - Tata Steel QBR Meeting
+==================================================
+CHARGES BREAKDOWN
+--------------------------------------------------
+Item                          | Amount (INR)
+Deluxe Double Room (2 nights) |      28,000
+Breakfast (2 pax x 2 days)   |       4,800
+Airport Transfer (Arrival)    |       1,200
+Airport Transfer (Departure)  |       1,200
+Minibar                       |       1,450
+Laundry Services              |         680
+Business Centre (2 hrs)       |         900
+--------------------------------------------------
+Sub-Total                     |      38,230
+CGST @ 9%                     |       3,441
+SGST @ 9%                     |       3,441
+TOTAL CHARGED (INR)           |      45,112
+--------------------------------------------------
+Payment: Corporate Amex XXXX 4872 | Auth: AUTH-9021XK
+REIMBURSABLE: YES | Approved By: Ms. Sunita Rao (VP-BD)
+==================================================`
+      },
+      report: {
+        filename: "Financial_Report_Q1_Demo.txt",
+        content: `QUARTERLY FINANCIAL REPORT - Q1 2025
+==================================================
+Company         : Helios Manufacturing Ltd.
+Period          : January 1 - March 31, 2025
+Currency        : INR (in Lakhs)
+Prepared by     : Finance Department
+Approved by     : CFO - Mr. Vikram Nair
+Confidential - For Internal Use Only
+==================================================
+1. EXECUTIVE SUMMARY
+Q1 2025 delivered strong revenue growth of 18% YoY, driven by expanded
+export volumes and successful launch of the HX-200 product line.
+EBITDA margin improved by 220 bps to 23.4%.
+==================================================
+2. INCOME STATEMENT (INR Lakhs)
+--------------------------------------------------
+                        Q1 2025   Q1 2024   Change
+Revenue                   4,820     4,085   +18.0%
+  Domestic                3,010     2,650   +13.6%
+  Export                  1,810     1,435   +26.1%
+Cost of Goods Sold        2,760     2,410   +14.5%
+Gross Profit              2,060     1,675   +23.0%
+Gross Margin              42.7%     41.0%  +170bps
+EBITDA                    1,126       787   +43.1%
+EBITDA Margin             23.4%     19.2%  +220bps
+PAT                         526       266   +97.7%
+==================================================
+3. KEY RATIOS
+Inventory Turnover: 5.5x | DSO: 42 days
+Current Ratio: 2.1 | Debt/Equity: 0.27
+Return on Equity: 27.6%
+==================================================
+FY2025 GUIDANCE: Revenue INR 19,500-20,000 Lakh
+EBITDA margin 22-24%, Capex INR 1,200 Lakh.
+==================================================`
+      },
+      po: {
+        filename: "Purchase_Order_Demo.txt",
+        content: `PURCHASE ORDER
+==================================================
+PO Number       : PO-2025-MUM-0891
+PO Date         : March 28, 2025
+Required By     : April 15, 2025
+Status          : ISSUED
+==================================================
+BUYER
+Nexus Retail Pvt. Ltd.
+7th Floor, Infinity IT Park, Malad West, Mumbai - 400064
+GSTIN           : 27AACNN4567F1Z8
+Contact         : Mr. Rohit Desai (+91 98765 43210)
+==================================================
+VENDOR
+Office World Supplies Co.
+Plot 24, MIDC Industrial Estate, Pune - 411018
+Vendor Code     : VND-OWS-1042
+==================================================
+DELIVERY: DAP - Nexus Central Warehouse, Bhiwandi, Thane
+==================================================
+LINE ITEMS
+--------------------------------------------------
+# | Description                  | Qty | Rate  | Total
+1 | A4 Copy Paper 80gsm (500sht) | 200 |   350 |  70,000
+2 | Ballpoint Pens Blue (box 50) |  40 |   280 |  11,200
+3 | Sticky Notes 3x3 (Pk of 12) |  60 |   180 |  10,800
+4 | Lever Arch Files (Box of 10) |  30 |   620 |  18,600
+5 | Whiteboard Markers (Box 12)  |  25 |   340 |   8,500
+6 | Stapler + Staples Combo      |  20 |   450 |   9,000
+7 | Desk Organiser 6-Compartment |  50 |   890 |  44,500
+8 | Printer Cartridge HP 680 Blk |  15 | 1,200 |  18,000
+--------------------------------------------------
+                      Sub-Total  :  1,90,600
+                      GST @ 12% :    22,872
+                TOTAL PO VALUE  :  2,13,472
+==================================================
+Payment Terms: Net 45 days from GRN acceptance
+Approved By: Mr. Anil Mehrotra, Head of Procurement
+==================================================`
+      }
+    };
+
+    /* ── CATEGORY COLOURS ── */
+    const CAT_COLORS = {
+      "IDENTITY_AND_PERSONAL_INFORMATION": { bg: "#dbeafe", text: "#1e40af" },
+      "EDUCATIONAL_DOCUMENTS": { bg: "#dcfce7", text: "#166534" },
+      "PREVIOUS_EMPLOYMENT_DOCUMENTS": { bg: "#fef9c3", text: "#854d0e" },
+      "BANKING_AND_FINANCIAL_DETAILS": { bg: "#fce7f3", text: "#9d174d" },
+      "TAX_AND_STATUTORY_COMPLIANCE": { bg: "#ffedd5", text: "#9a3412" },
+      "ADDRESS_AND_CONTACT_PROOF": { bg: "#ede9fe", text: "#5b21b6" },
+      "BACKGROUND_VERIFICATION": { bg: "#f1f5f9", text: "#475569" },
+    };
+    const CAT_LABELS = {
+      "IDENTITY_AND_PERSONAL_INFORMATION": "Identity",
+      "EDUCATIONAL_DOCUMENTS": "Education",
+      "PREVIOUS_EMPLOYMENT_DOCUMENTS": "Employment",
+      "BANKING_AND_FINANCIAL_DETAILS": "Banking",
+      "TAX_AND_STATUTORY_COMPLIANCE": "Tax & Statutory",
+      "ADDRESS_AND_CONTACT_PROOF": "Address",
+      "BACKGROUND_VERIFICATION": "Background",
+    };
+
+    const CHECKLIST = {
+      "IDENTITY_AND_PERSONAL_INFORMATION": ["PAN Card", "Aadhaar Card / National ID", "Passport", "Passport-size Photograph", "Date of Birth Proof"],
+      "EDUCATIONAL_DOCUMENTS": ["10th Marksheet", "12th Marksheet", "Graduation Degree & Marksheets", "Post-graduation Certificates", "Professional Certifications"],
+      "PREVIOUS_EMPLOYMENT_DOCUMENTS": ["Offer Letters", "Experience / Relieving Letters", "Salary Slips", "Bank Statements (salary proof)", "Form 16", "PF / UAN Details"],
+      "BANKING_AND_FINANCIAL_DETAILS": ["Cancelled Cheque / Passbook", "Investment Declaration"],
+      "TAX_AND_STATUTORY_COMPLIANCE": ["Form 11 (PF Declaration)", "Previous Employer PF Details", "ESIC Details"],
+      "ADDRESS_AND_CONTACT_PROOF": ["Current Address Proof", "Permanent Address Proof", "Emergency Contact Details"],
+      "BACKGROUND_VERIFICATION": ["BGV References (2\u20133 contacts)", "Previous Employer Contact", "Address History (3\u20135 years)"],
+    };
+
+    const SETS = [
+      {
+        id: "ravi", name: "Ravi", label: "Candidate \u00b7 5 docs",
+        color: "#1485bd", zipFile: "Zip_1_Candidate_Ravi_5docs 2.zip",
+        cats: ["IDENTITY_AND_PERSONAL_INFORMATION", "EDUCATIONAL_DOCUMENTS", "PREVIOUS_EMPLOYMENT_DOCUMENTS", "ADDRESS_AND_CONTACT_PROOF"],
+        docs: [
+          { name: "PAN_Card.pdf", cat: "IDENTITY_AND_PERSONAL_INFORMATION" },
+          { name: "Aadhaar_Anjali.pdf", cat: "IDENTITY_AND_PERSONAL_INFORMATION" },
+          { name: "10th_Marksheet.pdf", cat: "EDUCATIONAL_DOCUMENTS" },
+          { name: "Experience_Certificate_Keka.pdf", cat: "PREVIOUS_EMPLOYMENT_DOCUMENTS" },
+          { name: "Domicile_Certificate.pdf", cat: "ADDRESS_AND_CONTACT_PROOF" },
+        ]
+      },
+      {
+        id: "priya", name: "Priya", label: "Candidate \u00b7 5 docs",
+        color: "#7c3aed", zipFile: "Zip_2_Candidate_Priya_5docs 2.zip",
+        cats: ["IDENTITY_AND_PERSONAL_INFORMATION", "EDUCATIONAL_DOCUMENTS", "PREVIOUS_EMPLOYMENT_DOCUMENTS"],
+        docs: [
+          { name: "PAN_Card.pdf", cat: "IDENTITY_AND_PERSONAL_INFORMATION" },
+          { name: "Aadhaar_Firdos.pdf", cat: "IDENTITY_AND_PERSONAL_INFORMATION" },
+          { name: "12th_Marksheet.pdf", cat: "EDUCATIONAL_DOCUMENTS" },
+          { name: "Experience_Letter_Template.pdf", cat: "PREVIOUS_EMPLOYMENT_DOCUMENTS" },
+          { name: "Birth_Certificate_Hyderabad.pdf", cat: "IDENTITY_AND_PERSONAL_INFORMATION" },
+        ]
+      },
+      {
+        id: "amit", name: "Amit", label: "Candidate \u00b7 5 docs",
+        color: "#059669", zipFile: "Zip_3_Candidate_Amit_5docs 2.zip",
+        cats: ["IDENTITY_AND_PERSONAL_INFORMATION", "EDUCATIONAL_DOCUMENTS", "BANKING_AND_FINANCIAL_DETAILS"],
+        docs: [
+          { name: "PAN_Card.pdf", cat: "IDENTITY_AND_PERSONAL_INFORMATION" },
+          { name: "Aadhaar_Subhash.pdf", cat: "IDENTITY_AND_PERSONAL_INFORMATION" },
+          { name: "Graduation_Certificate.pdf", cat: "EDUCATIONAL_DOCUMENTS" },
+          { name: "Cancelled_Cheque_ICICI.pdf", cat: "BANKING_AND_FINANCIAL_DETAILS" },
+          { name: "Bank_Statement_SBI_Wipro.pdf", cat: "BANKING_AND_FINANCIAL_DETAILS" },
+        ]
+      },
+      {
+        id: "sneha", name: "Sneha", label: "Candidate \u00b7 4 docs",
+        color: "#dc2626", zipFile: "Zip_4_Candidate_Sneha_4docs 2.zip",
+        cats: ["IDENTITY_AND_PERSONAL_INFORMATION", "PREVIOUS_EMPLOYMENT_DOCUMENTS", "BANKING_AND_FINANCIAL_DETAILS", "BACKGROUND_VERIFICATION"],
+        docs: [
+          { name: "Aadhaar_Bhushan.pdf", cat: "IDENTITY_AND_PERSONAL_INFORMATION" },
+          { name: "Form_16.pdf", cat: "PREVIOUS_EMPLOYMENT_DOCUMENTS" },
+          { name: "Cancelled_Cheque_HDFC.pdf", cat: "BANKING_AND_FINANCIAL_DETAILS" },
+          { name: "BGV_Background_Check.pdf", cat: "BACKGROUND_VERIFICATION" },
+        ]
+      },
+      {
+        id: "sutapa", name: "Sutapa", label: "Candidate \u00b7 3 docs",
+        color: "#d97706", zipFile: "Zip_5_Candidate_Sutapa_3docs 1.zip",
+        cats: ["IDENTITY_AND_PERSONAL_INFORMATION", "TAX_AND_STATUTORY_COMPLIANCE"],
+        docs: [
+          { name: "Aadhaar_Sutapa.pdf", cat: "IDENTITY_AND_PERSONAL_INFORMATION" },
+          { name: "Form_16A_TDS.pdf", cat: "TAX_AND_STATUTORY_COMPLIANCE" },
+          { name: "Form_11_EPF_Declaration.pdf", cat: "TAX_AND_STATUTORY_COMPLIANCE" },
+        ]
+      },
+    ];
+
+    function renderSets() {
+      const container = document.getElementById("sets-container");
+      if (!container) return;
+      container.innerHTML = SETS.map(s => {
+        const initials = s.name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
+        const catBadges = s.cats.map(c => {
+          const col = CAT_COLORS[c] || CAT_COLORS["Other"];
+          return `<span style="background:${col.bg};color:${col.text};font-size:9px;font-weight:700;border-radius:4px;padding:1px 6px;">${c}</span>`;
+        }).join("");
+        const docChips = s.docs.map(d => {
+          const col = CAT_COLORS[d.cat] || CAT_COLORS["Other"];
+          return `<span class="doc-chip" style="background:${col.bg};color:${col.text};">\ud83d\udcc4 ${d.name}</span>`;
+        }).join("");
+        return `<div class="set-card">
+            <div class="set-card-header">
+              <div class="set-avatar" style="background:${s.color};">${initials}</div>
+              <div class="set-info">
+                <div class="set-name">${s.name}</div>
+                <div class="set-label">${s.label}</div>
+                <div class="set-actions-row">
+                  <button type="button" class="set-dl-btn" onclick="event.stopPropagation();downloadSet('${s.id}')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6"/><path d="M3 21h18"/></svg> Download ZIP</button>
+                  <span class="set-toggle" id="tog-${s.id}" onclick="event.stopPropagation();toggleSetDocs('${s.id}')"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+                </div>
+              </div>
+            </div>
+            <div class="set-docs" id="docs-${s.id}">
+              <div class="set-cats-row">${catBadges}</div>
+              <div class="set-docs-grid">${docChips}</div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function toggleSetDocs(id) {
+      const docs = document.getElementById("docs-" + id);
+      const tog = document.getElementById("tog-" + id);
+      if (!docs) return;
+      const willOpen = !docs.classList.contains("open");
+      document.querySelectorAll(".set-docs.open").forEach(el => {
+        el.classList.remove("open");
+        const tId = el.id.replace("docs-", "tog-");
+        const t = document.getElementById(tId);
+        if (t) t.style.transform = "";
+      });
+      if (willOpen) {
+        docs.classList.add("open");
+        if (tog) tog.style.transform = "rotate(180deg)";
+      }
+    }
+
+    function sampleDocContent(docName, cat, employeeName, role) {
+      const title = docName.replace(/\.[^.]+$/, "").replace(/_/g, " ");
+      const dt = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" });
+      const sep = "=".repeat(52);
+      const templates = {
+        Identity: [
+          "IDENTITY DOCUMENT", sep,
+          "Document Type   : " + title,
+          "Document Holder : " + employeeName,
+          "Issue Date      : " + dt,
+          "Verification    : VERIFIED \u2713",
+          sep,
+          "This document was submitted as part of employee",
+          "onboarding at Occams AI \u00b7 IIT2026 Demo.",
+        ],
+        Education: [
+          "EDUCATIONAL CERTIFICATE", sep,
+          "Certificate     : " + title,
+          "Candidate Name  : " + employeeName,
+          "Issue Date      : " + dt,
+          "Authentication  : GENUINE \u2713",
+          sep,
+          "Verified by the institution and accepted as part",
+          "of the onboarding documentation.",
+        ],
+        Employment: [
+          "EMPLOYMENT DOCUMENT", sep,
+          "Document        : " + title,
+          "Employee Name   : " + employeeName,
+          "Designation     : " + role,
+          "Date            : " + dt,
+          sep,
+          "Issued by the previous employer and submitted",
+          "for background verification.",
+        ],
+        Financial: [
+          "FINANCIAL DOCUMENT", sep,
+          "Document        : " + title,
+          "Account Holder  : " + employeeName,
+          "Period          : Last 6 Months",
+          "Date            : " + dt,
+          sep,
+          "Submitted for salary credit setup and",
+          "compliance as part of onboarding.",
+        ],
+        Medical: [
+          "MEDICAL CERTIFICATE", sep,
+          "Document        : " + title,
+          "Patient Name    : " + employeeName,
+          "Examination Date: " + dt,
+          "Fitness Status  : FIT FOR EMPLOYMENT \u2713",
+          sep,
+          "Issued by a certified medical practitioner",
+          "and submitted as pre-employment requirement.",
+        ],
+        Legal: [
+          "LEGAL DOCUMENT", sep,
+          "Document        : " + title,
+          "Party Name      : " + employeeName,
+          "Execution Date  : " + dt,
+          "Status          : SIGNED & ACCEPTED \u2713",
+          sep,
+          "Executed and filed as part of the employment",
+          "agreement and compliance process.",
+        ],
+        Other: [
+          "ONBOARDING DOCUMENT", sep,
+          "Document        : " + title,
+          "Submitted By    : " + employeeName,
+          "Date            : " + dt,
+          sep,
+          "Submitted as part of the general onboarding",
+          "documentation set.",
+        ],
+      };
+      const lines = templates[cat] || templates.Other;
+      return lines.join("\n") + "\n\n" + sep + "\nOccams AI \u00b7 Document Categorization \u00b7 IIT2026 Demo\n" + sep;
+    }
+
+    async function downloadSet(id) {
+      const s = SETS.find(x => x.id === id);
+      if (!s || !s.zipFile) return;
+      const a = Object.assign(document.createElement("a"), {
+        href: "zip/" + encodeURIComponent(s.zipFile),
+        download: s.zipFile,
+      });
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => document.body.removeChild(a), 500);
+    }
+
+    const CHECKLIST_TABLE = [
+      { doc: "PAN Card", cats: ["IDENTITY_AND_PERSONAL_INFORMATION", "BANKING_AND_FINANCIAL_DETAILS", "TAX_AND_STATUTORY_COMPLIANCE"] },
+      { doc: "Aadhaar Card / National ID", cats: ["IDENTITY_AND_PERSONAL_INFORMATION", "ADDRESS_AND_CONTACT_PROOF"] },
+      { doc: "Passport", cats: ["IDENTITY_AND_PERSONAL_INFORMATION", "ADDRESS_AND_CONTACT_PROOF"] },
+      { doc: "Passport-size Photograph", cats: ["IDENTITY_AND_PERSONAL_INFORMATION"] },
+      { doc: "Date of Birth Proof", cats: ["IDENTITY_AND_PERSONAL_INFORMATION"] },
+      { doc: "10th Marksheet", cats: ["EDUCATIONAL_DOCUMENTS"] },
+      { doc: "12th Marksheet", cats: ["EDUCATIONAL_DOCUMENTS"] },
+      { doc: "Graduation Degree & Marksheets", cats: ["EDUCATIONAL_DOCUMENTS"] },
+      { doc: "Post-graduation Certificates", cats: ["EDUCATIONAL_DOCUMENTS"] },
+      { doc: "Professional Certifications", cats: ["EDUCATIONAL_DOCUMENTS"] },
+      { doc: "Offer Letters", cats: ["PREVIOUS_EMPLOYMENT_DOCUMENTS"] },
+      { doc: "Experience / Relieving Letters", cats: ["PREVIOUS_EMPLOYMENT_DOCUMENTS"] },
+      { doc: "Salary Slips", cats: ["PREVIOUS_EMPLOYMENT_DOCUMENTS"] },
+      { doc: "Bank Statements (salary proof)", cats: ["PREVIOUS_EMPLOYMENT_DOCUMENTS"] },
+      { doc: "Form 16", cats: ["PREVIOUS_EMPLOYMENT_DOCUMENTS"] },
+      { doc: "PF / UAN Details", cats: ["PREVIOUS_EMPLOYMENT_DOCUMENTS"] },
+      { doc: "Cancelled Cheque / Passbook", cats: ["BANKING_AND_FINANCIAL_DETAILS"] },
+      { doc: "Investment Declaration", cats: ["BANKING_AND_FINANCIAL_DETAILS"] },
+      { doc: "Form 11 (PF Declaration)", cats: ["TAX_AND_STATUTORY_COMPLIANCE"] },
+      { doc: "Previous Employer PF Details", cats: ["TAX_AND_STATUTORY_COMPLIANCE"] },
+      { doc: "ESIC Details", cats: ["TAX_AND_STATUTORY_COMPLIANCE"] },
+      { doc: "Current Address Proof", cats: ["ADDRESS_AND_CONTACT_PROOF"] },
+      { doc: "Permanent Address Proof", cats: ["ADDRESS_AND_CONTACT_PROOF"] },
+      { doc: "Emergency Contact Details", cats: ["ADDRESS_AND_CONTACT_PROOF"] },
+      { doc: "BGV References (2\u20133 contacts)", cats: ["BACKGROUND_VERIFICATION"] },
+      { doc: "Previous Employer Contact", cats: ["BACKGROUND_VERIFICATION"] },
+      { doc: "Address History (3\u20135 years)", cats: ["BACKGROUND_VERIFICATION"] },
+    ];
+
+    function renderChecklist() {
+      const body = document.getElementById("checklist-body");
+      if (!body) return;
+      body.innerHTML = `<table class="checklist-tbl">
+          <thead><tr><th>Document</th><th>Categories (in order)</th></tr></thead>
+          <tbody>${CHECKLIST_TABLE.map(r => `<tr><td>${r.doc}</td><td>${r.cats.join(", ")}</td></tr>`).join("")}</tbody>
+        </table>`;
+    }
+
+    function toggleChecklist() {
+      const body = document.getElementById("checklist-body");
+      const arr = document.getElementById("checklist-arr");
+      if (!body) return;
+      const isOpen = body.classList.contains("open");
+      body.classList.toggle("open", !isOpen);
+      if (arr) arr.classList.toggle("open", !isOpen);
+    }
+
+    /* ── UPLOAD ZONE ── */
+    let selectedFiles = [];
+    function uzDragOver(e) { e.preventDefault(); document.getElementById("upload-zone").classList.add("dragover"); }
+    function uzDragLeave(e) { document.getElementById("upload-zone").classList.remove("dragover"); }
+    function uzDrop(e) {
+      e.preventDefault();
+      document.getElementById("upload-zone").classList.remove("dragover");
+      handleFileSelect(e.dataTransfer.files);
+    }
+    const MAX_FILES = 10;
+    function handleFileSelect(files) {
+      if (!files || !files.length) return;
+      let incoming = Array.from(files);
+      const isZip = f => /\.zip$/i.test(f.name) || f.type === "application/zip" || f.type === "application/x-zip-compressed";
+      const isPdf = f => /\.pdf$/i.test(f.name) || f.type === "application/pdf";
+      const isImage = f => /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(f.name) || /^image\//.test(f.type);
+      const isAllowed = f => isZip(f) || isPdf(f) || isImage(f);
+      const rejected = incoming.filter(f => !isAllowed(f));
+      incoming = incoming.filter(isAllowed);
+      if (rejected.length) {
+        const names = rejected.slice(0, 3).map(f => f.name).join(", ") + (rejected.length > 3 ? "…" : "");
+        showFileError("Only PDF, image, and ZIP files are accepted. Rejected: " + names);
+      }
+      if (!incoming.length) return;
+      const zips = incoming.filter(isZip);
+      if (zips.length) {
+        if (zips.length > 1) { showFileError("Please upload a single ZIP archive."); return; }
+        if (incoming.length > 1) { showFileError("A ZIP archive must be uploaded on its own. Other files were skipped."); }
+        selectedFiles = zips;
+        renderFileList();
+        document.getElementById("upload-submit-btn").disabled = false;
+        return;
+      }
+      const available = MAX_FILES - selectedFiles.length;
+      if (available <= 0) {
+        showFileError("Maximum " + MAX_FILES + " files allowed. Remove some files before adding more.");
+        return;
+      }
+      if (incoming.length > available) {
+        showFileError("Only " + available + " more file" + (available !== 1 ? "s" : "") + " can be added (max " + MAX_FILES + " total). " + (incoming.length - available) + " file" + (incoming.length - available !== 1 ? "s were" : " was") + " skipped.");
+        selectedFiles = [...selectedFiles, ...incoming.slice(0, available)];
+      } else {
+        selectedFiles = [...selectedFiles, ...incoming];
+      }
+      renderFileList();
+      document.getElementById("upload-submit-btn").disabled = false;
+    }
+    function showFileError(msg) {
+      const statusEl = document.getElementById("upload-status");
+      statusEl.className = "upload-status error";
+      statusEl.innerHTML = "⚠️ " + msg;
+      setTimeout(() => { if (statusEl.classList.contains("error")) statusEl.className = "upload-status"; }, 4000);
+    }
+    function removeFile(idx) {
+      selectedFiles.splice(idx, 1);
+      renderFileList();
+      document.getElementById("upload-submit-btn").disabled = selectedFiles.length === 0;
+    }
+    function fmtBytes(b) {
+      if (b < 1024) return b + " B";
+      if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+      return (b / 1048576).toFixed(1) + " MB";
+    }
+    function fileIco(name) {
+      const ext = (name.split(".").pop() || "").toLowerCase();
+      const base = (fill, label, labelFill) =>
+        `<svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="${fill}"/><path d="M14 2v6h6" fill="${labelFill || '#fff'}" opacity=".35"/><text x="12" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="${labelFill || '#fff'}">${label}</text></svg>`;
+      const zipIco = `<svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#f59e0b"/><path d="M14 2v6h6" fill="#fff" opacity=".35"/><rect x="10.5" y="4" width="2" height="2" fill="#fde68a"/><rect x="10.5" y="7" width="2" height="2" fill="#fde68a"/><rect x="10.5" y="10" width="2" height="2" fill="#fde68a"/><rect x="10.5" y="13" width="2" height="2" fill="#fde68a"/><rect x="9.5" y="15" width="4" height="4" rx="0.5" fill="#fde68a"/></svg>`;
+      const imgIco = `<svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;"><rect x="3" y="4" width="18" height="16" rx="2" fill="#06b6d4"/><circle cx="9" cy="10" r="1.8" fill="#fff"/><path d="M3 17l5-5 4 4 3-3 6 6v1a0 0 0 0 1 0 0H3z" fill="#fff" opacity=".9"/></svg>`;
+      const genericIco = `<svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#94a3b8"/><path d="M14 2v6h6" fill="#fff" opacity=".35"/></svg>`;
+      const map = {
+        pdf: base("#dc2626", "PDF"),
+        doc: base("#2563eb", "DOC"),
+        docx: base("#2563eb", "DOC"),
+        xls: base("#16a34a", "XLS"),
+        xlsx: base("#16a34a", "XLS"),
+        csv: base("#16a34a", "CSV"),
+        txt: base("#64748b", "TXT"),
+        zip: zipIco,
+        png: imgIco, jpg: imgIco, jpeg: imgIco, gif: imgIco, webp: imgIco,
+      };
+      return map[ext] || genericIco;
+    }
+    function renderFileList() {
+      const list = document.getElementById("file-list");
+      if (!selectedFiles.length) { list.innerHTML = ""; return; }
+      const items = selectedFiles.map((f, i) =>
+        `<div class="file-item">
+            <span>${fileIco(f.name)}</span>
+            <span class="file-item-name" title="${f.name}">${f.name}</span>
+            <span class="file-item-size">${fmtBytes(f.size)}</span>
+            <button type="button" class="file-item-rm" onclick="removeFile(${i})" aria-label="Remove">&times;</button>
+          </div>`
+      ).join("");
+      const notice = selectedFiles.length > 0
+        ? `<div class="zip-notice">&#128250; ${selectedFiles.length} file${selectedFiles.length !== 1 ? "s" : ""} will be bundled into a ZIP before upload.</div>`
+        : "";
+      list.innerHTML = items + notice;
+    }
+    /* ── KEYWORD → CATEGORY MAP ── */
+    const KW_MAP = [
+      { kws: ["aadhar", "aadhaar", "pan", "passport", "photo", "photograph", "birth", "dob", "national_id", "voter", "driving", "license", "identity"], cat: "IDENTITY_AND_PERSONAL_INFORMATION" },
+      { kws: ["marksheet", "degree", "certificate", "diploma", "btech", "mba", "msc", "bsc", "10th", "12th", "graduation", "post_grad", "professional", "course"], cat: "EDUCATIONAL_DOCUMENTS" },
+      { kws: ["offer_letter", "experience", "salary", "relieving", "appointment", "payslip", "employment", "form_16", "form16", "pf", "uan", "bank_statement"], cat: "PREVIOUS_EMPLOYMENT_DOCUMENTS" },
+      { kws: ["cheque", "passbook", "investment", "declaration", "financial", "account"], cat: "BANKING_AND_FINANCIAL_DETAILS" },
+      { kws: ["form_11", "esic", "tax", "statutory", "employer_pf", "provident"], cat: "TAX_AND_STATUTORY_COMPLIANCE" },
+      { kws: ["address", "contact", "emergency", "permanent", "current"], cat: "ADDRESS_AND_CONTACT_PROOF" },
+      { kws: ["bgv", "background", "references", "verification", "history", "previous_employer"], cat: "BACKGROUND_VERIFICATION" },
+    ];
+
+    function classifyFilename(name) {
+      const lname = name.toLowerCase().replace(/[\s\-().]/g, "_");
+      for (const { kws, cat } of KW_MAP) {
+        if (kws.some(k => lname.includes(k))) return cat;
+      }
+      return "Other";
+    }
+
+    function matchedDocType(cat, filename) {
+      const pool = CHECKLIST[cat];
+      if (!pool || !pool.length) return filename.replace(/\.[^.]+$/, "").replace(/_/g, " ");
+      const lname = filename.toLowerCase();
+      for (const d of pool) {
+        if (lname.includes(d.split(" ")[0].toLowerCase())) return d;
+      }
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function confChip(level) {
+      const cls = { High: "conf-high", Medium: "conf-med", Low: "conf-low" }[level] || "conf-low";
+      return `<span class="conf-chip ${cls}">${level}</span>`;
+    }
+
+    async function bundleFilesToZip(files) {
+      if (typeof JSZip === "undefined") throw new Error("JSZip library not loaded.");
+      const zip = new JSZip();
+      for (const f of files) zip.file(f.name, f);
+      const blob = await zip.generateAsync({
+        type: "blob",
+        compression: "DEFLATE",
+        compressionOptions: { level: 6 },
+      });
+      const ts = new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-");
+      return new File([blob], "documents_" + ts + ".zip", { type: "application/zip" });
+    }
+
+    /* ── API RESULT PARSER (handles multiple n8n response shapes) ── */
+    function parseApiResults(data) {
+      const raw =
+        Array.isArray(data) ? data :
+          Array.isArray(data?.results) ? data.results :
+            Array.isArray(data?.files) ? data.files :
+              Array.isArray(data?.documents) ? data.documents :
+                Array.isArray(data?.data) ? data.data : [];
+
+      return raw.map(item => ({
+        filename: item.filename || item.file || item.name || item.fileName || "Unknown",
+        category: item.category || item.class || item.label || item.type || "Other",
+        matched: item.matched_doc_type || item.docType || item.document_type
+          || item.matched || item.subType || "\u2014",
+        confidence: item.confidence || item.score || "Medium",
+      }));
+    }
+
+    /* ── n8n WORKFLOW CALL ── */
+    async function callN8nWorkflow(zipFile) {
+      const statusEl = document.getElementById("upload-status");
+      statusEl.className = "upload-status processing";
+      statusEl.innerHTML =
+        '<div style="width:15px;height:15px;border:2px solid rgba(30,64,175,0.3);border-top-color:#1e40af;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0;"></div>' +
+        '&nbsp;Sending to AI categorization pipeline\u2026';
+
+      const fd = new FormData();
+      fd.append("zipFile", zipFile, zipFile.name);
+
+      // Append user identity fields from session
+      const _nameParts = (__dcD?.name || "").trim().split(/\s+/);
+      fd.append("firstName", _nameParts[0] || "");
+      fd.append("lastName", _nameParts.slice(1).join(" ") || "");
+      fd.append("email", __dcD?.email || "");
+
+      const res = await fetch("https://n.247experts.in/webhook/853b7e45-b342-4003-a149-c80e04bceb55", {
+        method: "POST",
+        body: fd,
+      });
+
+      if (!res.ok) {
+        let msg = "Pipeline returned " + res.status;
+        try { const d = await res.json(); msg = d.message || d.error || msg; } catch (_) { }
+        statusEl.className = "upload-status error";
+        statusEl.innerHTML = "\u2715 Pipeline error: " + msg;
+        throw new Error(msg);
+      }
+
+      try {
+        const blob = await res.blob();
+        if (window.__categorizedZipUrl) URL.revokeObjectURL(window.__categorizedZipUrl);
+        window.__categorizedZipUrl = URL.createObjectURL(blob);
+      } catch (_) { }
+
+      statusEl.className = "upload-status";
+      statusEl.innerHTML = "";
+
+      return { emailed: true };
+    }
+
+    function downloadCategorizedZip() {
+      if (!window.__categorizedZipUrl) return;
+      const a = Object.assign(document.createElement("a"), {
+        href: window.__categorizedZipUrl,
+        download: "Categorized_Documents.zip",
+      });
+      document.body.appendChild(a); a.click();
+      setTimeout(() => document.body.removeChild(a), 500);
+    }
+
+    /* ── CLASSIFICATION RUNNER ── */
+    async function runClassification() {
+      if (!selectedFiles.length) return;
+      const btn = document.getElementById("upload-submit-btn");
+      const statusEl = document.getElementById("upload-status");
+      const progWrap = document.getElementById("prog-wrap");
+      const resultsWrap = document.getElementById("results-wrap");
+
+      btn.disabled = true;
+      statusEl.className = "upload-status";
+      resultsWrap.classList.remove("show");
+
+      // ── If a single ZIP was selected, send it as-is. Otherwise bundle loose files into a ZIP. ──
+      const isZipFile = f => /\.zip$/i.test(f.name) || f.type === "application/zip" || f.type === "application/x-zip-compressed";
+      let uploadFile = null;
+      if (selectedFiles.length === 1 && isZipFile(selectedFiles[0])) {
+        uploadFile = selectedFiles[0];
+        statusEl.className = "upload-status";
+        document.getElementById("step-lbl-1").textContent = "Reading ZIP Bundle";
+      } else {
+        statusEl.className = "upload-status processing";
+        statusEl.innerHTML = "\uD83D\uDDDC\uFE0F Bundling " + selectedFiles.length + " file" + (selectedFiles.length !== 1 ? "s" : "") + " into ZIP\u2026";
+        try {
+          uploadFile = await bundleFilesToZip(selectedFiles);
+          statusEl.className = "upload-status";
+          document.getElementById("step-lbl-1").textContent = "Reading ZIP Bundle";
+        } catch (e) {
+          statusEl.className = "upload-status error";
+          statusEl.innerHTML = "\u26A0\uFE0F Could not bundle files: " + (e.message || "Unknown error");
+          btn.disabled = false;
+          return;
+        }
+      }
+
+      // ── Fire API call IN PARALLEL with animation ──
+      const apiPromise = uploadFile
+        ? callN8nWorkflow(uploadFile).catch(err => ({ rows: null, _err: err }))
+        : Promise.resolve({ rows: null });
+
+      // ── 4-step animation ──
+      progWrap.classList.add("show");
+      document.getElementById("prog-bar-fill").style.width = "0%";
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById("step-ico-" + n).className = "prog-ico";
+        document.getElementById("step-lbl-" + n).className = "prog-lbl";
+      });
+
+      const deltas = [0, 1600, 3300, 5000];
+      const barWidths = ["25%", "50%", "75%", "100%"];
+      [1, 2, 3, 4].forEach((n, idx) => {
+        setTimeout(() => {
+          if (idx > 0) {
+            document.getElementById("step-ico-" + (n - 1)).className = "prog-ico done";
+            document.getElementById("step-lbl-" + (n - 1)).className = "prog-lbl done";
+          }
+          document.getElementById("step-ico-" + n).className = "prog-ico active";
+          document.getElementById("step-lbl-" + n).className = "prog-lbl active";
+          document.getElementById("prog-bar-fill").style.width = barWidths[idx];
+        }, deltas[idx]);
+      });
+
+      // ── After animation: wait for API, then show email confirmation ──
+      setTimeout(async () => {
+        document.getElementById("step-ico-4").className = "prog-ico done";
+        document.getElementById("step-lbl-4").className = "prog-lbl done";
+        await apiPromise;
+        const addrEl = document.getElementById("email-sent-addr");
+        if (addrEl) addrEl.textContent = __dcD?.email || "your email";
+        const dlBtn = document.getElementById("dl-categorized-btn");
+        if (dlBtn) dlBtn.style.display = window.__categorizedZipUrl ? "inline-block" : "none";
+        document.getElementById("results-wrap").classList.add("show");
+      }, 6600);
+    }
+
+    /* ── RESULTS: loading placeholder ── */
+    function showResultsLoading() {
+      const tbody = document.getElementById("results-tbody");
+      if (!tbody) return;
+      tbody.innerHTML =
+        `<tr><td colspan="4" style="text-align:center;padding:24px 10px;color:#64748b;">
+            <div style="display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;">
+              <div style="width:15px;height:15px;border:2px solid rgba(20,133,189,0.25);border-top-color:#1485bd;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0;"></div>
+              Loading classification results from AI pipeline\u2026
+            </div>
+          </td></tr>`;
+      document.getElementById("results-wrap").classList.add("show");
+    }
+
+    /* ── RESULTS: populated from API JSON ── */
+    function showResultsFromApi(rows) {
+      const tbody = document.getElementById("results-tbody");
+      if (!tbody) return;
+      if (!rows || !rows.length) { showResultsLocal(); return; }
+      tbody.innerHTML = rows.map(r => {
+        const cat = r.category || "Other";
+        const col = CAT_COLORS[cat] || CAT_COLORS["Other"];
+        const rawConf = String(r.confidence || "Medium");
+        const conf = rawConf.charAt(0).toUpperCase() + rawConf.slice(1).toLowerCase();
+        return `<tr>
+            <td>\ud83d\udcc4 ${r.filename}</td>
+            <td><span style="background:${col.bg};color:${col.text};font-size:10px;font-weight:700;border-radius:4px;padding:2px 8px;">${CAT_LABELS[cat] || cat}</span></td>
+            <td style="color:#64748b;">${r.matched}</td>
+            <td>${confChip(conf)}</td>
+          </tr>`;
+      }).join("");
+      document.getElementById("results-wrap").classList.add("show");
+    }
+
+    /* ── RESULTS: local keyword fallback ── */
+    function showResultsLocal() {
+      const tbody = document.getElementById("results-tbody");
+      if (!tbody) return;
+      const CONF = ["High", "High", "High", "Medium", "Medium", "Low"];
+      tbody.innerHTML = selectedFiles.map(f => {
+        const cat = classifyFilename(f.name);
+        const col = CAT_COLORS[cat] || CAT_COLORS["Other"];
+        const matched = matchedDocType(cat, f.name);
+        const conf = CONF[Math.floor(Math.random() * CONF.length)];
+        return `<tr>
+            <td>\ud83d\udcc4 ${f.name}</td>
+            <td><span style="background:${col.bg};color:${col.text};font-size:10px;font-weight:700;border-radius:4px;padding:2px 8px;">${CAT_LABELS[cat] || cat}</span></td>
+            <td style="color:#64748b;">${matched}</td>
+            <td>${confChip(conf)}</td>
+          </tr>`;
+      }).join("");
+      document.getElementById("results-wrap").classList.add("show");
+    }
+
+    function downloadResultsZip() {
+      const grouped = {};
+      (selectedFiles || []).forEach(f => {
+        const cat = classifyFilename(f.name);
+        if (!grouped[cat]) grouped[cat] = [];
+        grouped[cat].push(f.name);
+      });
+      const lines = [
+        "CATEGORISED DOCUMENT MANIFEST",
+        "Generated by Occams AI \u00b7 " + new Date().toLocaleString(),
+        "=".repeat(52),
+        ...Object.entries(grouped).flatMap(([cat, files]) => [
+          "",
+          "[" + cat.toUpperCase() + "]",
+          ...files.map((fn, i) => "  " + (i + 1) + ". " + fn),
+        ]),
+        "",
+        "=".repeat(52),
+        "Total files: " + (selectedFiles || []).length,
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement("a"), { href: url, download: "Categorised_Documents.txt" });
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(url); document.body.removeChild(a); }, 1000);
+    }
+
+    /* ── GENERATE UPLOAD LINK MODAL ── */
+    function openGenLinkModal() {
+      const m = document.getElementById("genlink-modal");
+      m.classList.add("open");
+      ["gl-name", "gl-email", "gl-company"].forEach(id => document.getElementById(id).value = "");
+      ["gl-err-name", "gl-err-email"].forEach(id => document.getElementById(id).textContent = "");
+      document.getElementById("genlink-result").classList.remove("show");
+      const cb = document.getElementById("copy-btn");
+      cb.innerHTML = "&#128203; Copy"; cb.classList.remove("copied");
+      // reset OTP section
+      __glData = null;
+      if (__glResendTimer) { clearInterval(__glResendTimer); __glResendTimer = null; }
+      document.getElementById("gl-otp-section").style.display = "none";
+      document.getElementById("gl-otp-err").textContent = "";
+      document.getElementById("gl-submit-btn").style.display = "";
+      ["gl-name", "gl-email", "gl-company"].forEach(id => {
+        const f = document.getElementById(id)?.closest(".modal-field");
+        if (f) f.style.display = "";
+      });
+      const desc = document.querySelector("#genlink-modal .modal-body > p");
+      if (desc) desc.style.display = "";
+      document.getElementById("gl-name").focus();
+    }
+    function closeGenLinkModal() { document.getElementById("genlink-modal").classList.remove("open"); }
+    function modalOverlayClick(e) { if (e.target === document.getElementById("genlink-modal")) closeGenLinkModal(); }
+    /* ── LEAD-LINKS API HELPERS ── */
+    async function leadLinksPost(name, email, companyName) {
+      const body = { name, email };
+      if (companyName) body.companyName = companyName;
+      const res = await fetch(LEAD_LINKS.baseUrl + "/lead-links", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": LEAD_LINKS.apiKey,
+        },
+        body: JSON.stringify(body),
+      });
+      let data = {};
+      try { data = await res.json(); } catch (_) { }
+      if (!res.ok) {
+        throw new Error(data.message || data.error || "Request failed (" + res.status + ")");
+      }
+      return data;
+    }
+
+    async function leadLinkSendGenerated(email, url) {
+      const res = await fetch(LEAD_LINKS.baseUrl + "/lead-links/send-generated-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-api-key": LEAD_LINKS.apiKey },
+        body: JSON.stringify({ email, url }),
+      });
+      let data = {};
+      try { data = await res.json(); } catch (_) { }
+      if (!res.ok) throw new Error(data.message || data.error || "Could not email the link (" + res.status + ")");
+      return data;
+    }
+
+    async function leadLinksGet(email) {
+      const res = await fetch(
+        LEAD_LINKS.baseUrl + "/lead-links?" + new URLSearchParams({ email }),
+        { headers: { "x-api-key": LEAD_LINKS.apiKey } }
+      );
+      let data = {};
+      try { data = await res.json(); } catch (_) { }
+      if (!res.ok) throw new Error(data.message || data.error || "Lookup failed");
+      return data;
+    }
+
+    function extractLeadLink(data) {
+      // Primary: data.data.linkUrl (confirmed response shape)
+      if (data?.data?.linkUrl) return data.data.linkUrl;
+      // Fallbacks for other shapes
+      if (data?.data?.link) return data.data.link;
+      if (data?.data?.url) return data.data.url;
+      if (data?.linkUrl) return data.linkUrl;
+      if (data?.link) return data.link;
+      if (data?.url) return data.url;
+      if (Array.isArray(data?.data) && data.data[0]?.linkUrl) return data.data[0].linkUrl;
+      if (Array.isArray(data?.data) && data.data[0]?.link) return data.data[0].link;
+      return null;
+    }
+
+    async function submitGenLink() {
+      const name = document.getElementById("gl-name").value.trim();
+      const email = document.getElementById("gl-email").value.trim();
+      const company = document.getElementById("gl-company").value.trim();
+
+      // clear previous errors
+      ["gl-err-name", "gl-err-email"].forEach(id => {
+        document.getElementById(id).textContent = "";
+      });
+      document.getElementById("gl-name").classList.remove("input-error");
+      document.getElementById("gl-email").classList.remove("input-error");
+
+      let ok = true;
+      if (!name) {
+        document.getElementById("gl-err-name").textContent = "Full name is required.";
+        document.getElementById("gl-name").classList.add("input-error");
+        ok = false;
+      }
+      if (!email || email.indexOf("@") < 1) {
+        document.getElementById("gl-err-email").textContent = "A valid email is required.";
+        document.getElementById("gl-email").classList.add("input-error");
+        ok = false;
+      } else if (email.lastIndexOf(".") < email.indexOf("@")) {
+        document.getElementById("gl-err-email").textContent = "A valid email is required.";
+        document.getElementById("gl-email").classList.add("input-error");
+        ok = false;
+      } else if (isProhibitedBoothEmail(email)) {
+        document.getElementById("gl-err-email").textContent = "This email is prohibited.";
+        document.getElementById("gl-email").classList.add("input-error");
+        ok = false;
+      }
+      if (!ok) return;
+
+      const btn = document.getElementById("gl-submit-btn");
+      btn.disabled = true; btn.classList.add("ld");
+
+      try {
+        const res = await leadLinksPost(name, email, company || undefined);
+
+        const expMin = res?.data?.expiresInMinutes ?? null;
+        let expiryStr = "24 hours";
+        if (typeof expMin === "number" && expMin > 0) {
+          const h = Math.floor(expMin / 60), m = expMin % 60;
+          expiryStr = h > 0
+            ? h + " hour" + (h !== 1 ? "s" : "") + (m > 0 ? " " + m + " min" : "")
+            : m + " min";
+        }
+
+        const link = UPLOAD_BASE_URL + "upload-docs.html?email=" + encodeURIComponent(email);
+        __glData = { email, link, expiryStr };
+
+        if (res?.data?.alreadyExists === false) {
+          // New lead — OTP gate first; link email is sent only after OTP verifies.
+          // If the email is already verified on the OTP service, skip OTP.
+          const sendRes = await apiPost("/otp/send", { channel: "email", email });
+          if (sendRes?.data?.alreadyVerified === true) {
+            try { await leadLinkSendGenerated(email, link); } catch (_) { }
+            showGenLinkResult(link, expiryStr);
+          } else {
+            showGenLinkOtpSection(email);
+          }
+        } else {
+          // Returning lead — email the link and show it immediately
+          try { await leadLinkSendGenerated(email, link); } catch (_) { }
+          showGenLinkResult(link, expiryStr);
+        }
+
+      } catch (e) {
+        document.getElementById("gl-err-email").textContent =
+          e.message || "Could not generate link. Please try again.";
+      } finally {
+        btn.disabled = false; btn.classList.remove("ld");
+      }
+    }
+    function copyGenLink() {
+      const text = document.getElementById("genlink-url-text").textContent;
+      if (!text) return;
+      const btn = document.getElementById("copy-btn");
+      const finish = () => { btn.innerHTML = "✓ Copied!"; btn.classList.add("copied"); setTimeout(() => { btn.innerHTML = "📋 Copy"; btn.classList.remove("copied"); }, 2200); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(finish).catch(finish); }
+      else {
+        const ta = Object.assign(document.createElement("textarea"), { value: text, style: "position:fixed;opacity:0" });
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); finish();
+      }
+    }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeGenLinkModal(); });
+
+    /* ── GENERATE UPLOAD LINK — OTP FLOW ── */
+    let __glData = null, __glResendTimer = null;
+
+    function glOtpCells() { return [...document.querySelectorAll("#gl-otp-row .otp-cell")]; }
+    function clearGlOtp() { glOtpCells().forEach(c => c.value = ""); glOtpCells()[0]?.focus(); }
+    function readGlOtp() { return glOtpCells().map(c => c.value.replace(/\D/g, "")).join(""); }
+    function wireGlOtp() {
+      const cells = glOtpCells();
+      cells.forEach((el, i) => {
+        el.addEventListener("input", e => {
+          const v = e.target.value.replace(/\D/g, "").slice(-1);
+          e.target.value = v;
+          if (v && i < cells.length - 1) cells[i + 1].focus();
+        });
+        el.addEventListener("keydown", e => {
+          if (e.key === "Backspace" && !el.value && i > 0) cells[i - 1].focus();
+        });
+      });
+      cells[0]?.addEventListener("paste", e => {
+        e.preventDefault();
+        const t = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
+        for (let j = 0; j < 6; j++) cells[j].value = t[j] || "";
+        cells[Math.min(t.length, 5)].focus();
+      });
+    }
+    function startGlResendTimer() {
+      const txt = document.getElementById("gl-resend-txt");
+      const btn = document.getElementById("gl-resend-btn");
+      if (__glResendTimer) clearInterval(__glResendTimer);
+      let n = 49;
+      txt.textContent = "Resend in " + n + "s  ";
+      btn.disabled = true;
+      __glResendTimer = setInterval(() => {
+        n--;
+        if (n <= 0) {
+          clearInterval(__glResendTimer); __glResendTimer = null;
+          txt.textContent = ""; btn.disabled = false; return;
+        }
+        txt.textContent = "Resend in " + n + "s  ";
+      }, 1000);
+    }
+    function showGenLinkOtpSection(email) {
+      document.getElementById("gl-otp-email-disp").textContent = maskEmail(email);
+      document.getElementById("gl-otp-section").style.display = "block";
+      document.getElementById("gl-otp-err").textContent = "";
+      document.getElementById("gl-submit-btn").style.display = "none";
+      // hide form fields
+      ["gl-name", "gl-email", "gl-company"].forEach(id => {
+        const f = document.getElementById(id)?.closest(".modal-field");
+        if (f) f.style.display = "none";
+      });
+      document.querySelector("#genlink-modal .modal-body > p")?.style && (document.querySelector("#genlink-modal .modal-body > p").style.display = "none");
+      wireGlOtp();
+      clearGlOtp();
+      startGlResendTimer();
+    }
+    function showGenLinkResult(link, expiryStr) {
+      document.getElementById("genlink-url-text").textContent = link;
+      document.getElementById("genlink-meta").innerHTML =
+        "<strong>⌛ Link valid for " + expiryStr + ".</strong> Open it in any browser to upload a ZIP or multiple files — the categorization workflow runs automatically in the backend.";
+      document.getElementById("genlink-result").classList.add("show");
+      document.getElementById("gl-otp-section").style.display = "none";
+    }
+    async function verifyGenLinkOtp() {
+      const code = readGlOtp();
+      if (code.length !== 6) {
+        document.getElementById("gl-otp-err").textContent = "Please enter the 6-digit OTP.";
+        glOtpCells()[0]?.focus(); return;
+      }
+      if (!__glData) { document.getElementById("gl-otp-err").textContent = "Session expired. Please start again."; return; }
+      const btn = document.getElementById("gl-otp-verify-btn");
+      btn.disabled = true; btn.classList.add("ld");
+      document.getElementById("gl-otp-err").textContent = "";
+      try {
+        await apiPost("/otp/verify-simple", { email: __glData.email, code });
+        try { await leadLinkSendGenerated(__glData.email, __glData.link); } catch (_) { }
+        showGenLinkResult(__glData.link, __glData.expiryStr);
+      } catch (e) {
+        document.getElementById("gl-otp-err").textContent = e.message || "Verification failed. Try again.";
+        clearGlOtp();
+      } finally {
+        btn.disabled = false; btn.classList.remove("ld");
+      }
+    }
+    async function resendGenLinkOtp() {
+      if (!__glData) return;
+      try {
+        await apiPost("/otp/resend", { email: __glData.email, channel: "email" });
+        clearGlOtp();
+        startGlResendTimer();
+      } catch (e) {
+        document.getElementById("gl-otp-err").textContent = e.message || "Could not resend OTP.";
+      }
+    }
+
+    async function verifyOtpDC() {
+      const code = readOtpDC();
+      if (code.length !== 6) {
+        alert("Please enter the 6-digit OTP.");
+        otpCellsDC()[0].focus();
+        return;
+      }
+      if (!__dcD) {
+        alert("Session expired. Please submit the form again.");
+        return;
+      }
+      const btn = document.getElementById("otp-verify-btn");
+      btn.disabled = true;
+      btn.classList.add("ld");
+      document.getElementById("otp-panel").style.display = "none";
+      document.getElementById("verify-panel").style.display = "block";
+      document.getElementById("vprog").setAttribute("data-step", "verify");
+      try {
+        await apiPost("/otp/verify-simple", {
+          email: __dcD.email,
+          phone: toE164Phone(__dcD.phone),
+          code: code,
+        });
+        try {
+          await apiPost("/leads/booth", {
+            ...boothPayload(__dcD),
+            verified_at: new Date().toISOString(),
+          });
+        } catch (errBooth) {
+          alert((errBooth && errBooth.message) || "OTP verified, but saving verification to the lead failed.");
+        }
+        finalizeDCFlow();
+      } catch (e) {
+        alert(e.message || "Verification failed");
+        document.getElementById("verify-panel").style.display = "none";
+        document.getElementById("otp-panel").style.display = "block";
+        document.getElementById("vprog").setAttribute("data-step", "otp");
+        clearOtpDC();
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("ld");
+      }
+    }
+    function setFieldError(inputId, message) {
+      const el = document.getElementById(inputId);
+      const err = document.getElementById("err-" + inputId);
+      if (el) el.classList.toggle("input-error", !!message);
+      if (err) err.textContent = message || "";
+    }
+    function clearFieldError(inputId) {
+      setFieldError(inputId, "");
+    }
+    function clearFormErrors(fieldIds) {
+      for (const id of fieldIds) clearFieldError(id);
+      const g = document.getElementById("err-global");
+      if (g) g.textContent = "";
+    }
+    function wireFormErrorClearing() {
+      document.querySelectorAll("#form-section input").forEach((inp) => {
+        if (!inp.id) return;
+        const id = inp.id;
+        const sync = () => {
+          clearFieldError(id);
+          if (inp.type === "email") applyLiveProhibitedEmailCheck(id);
+        };
+        inp.addEventListener("input", sync);
+        inp.addEventListener("change", sync);
+      });
+    }
+    const PROHIBITED_EMAIL_DOMAIN = "occamsadvisory.com";
+    function isProhibitedBoothEmail(email) {
+      const v = String(email || "").trim();
+      const at = v.lastIndexOf("@");
+      if (at < 1) return false;
+      const host = v.slice(at + 1).toLowerCase();
+      return (
+        host === PROHIBITED_EMAIL_DOMAIN ||
+        host.endsWith("." + PROHIBITED_EMAIL_DOMAIN)
+      );
+    }
+    function applyLiveProhibitedEmailCheck(inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const v = el.value.trim();
+      if (v.indexOf("@") < 1 || v.lastIndexOf(".") < v.indexOf("@")) return;
+      if (!isProhibitedBoothEmail(v)) return;
+      if (inputId === "gl-email") {
+        const err = document.getElementById("gl-err-email");
+        if (err) err.textContent = "This email is prohibited.";
+        el.classList.add("input-error");
+      } else {
+        setFieldError(inputId, "This email is prohibited.");
+      }
+    }
+    function val(fields) {
+      const ids = fields.map((r) => r[0]);
+      clearFormErrors(ids);
+      let firstBad = null, allOk = true;
+      for (const [id, lbl, type] of fields) {
+        const el = document.getElementById(id);
+        const v = el ? el.value.trim() : "";
+        let msg = "";
+        if (!v) msg = (lbl || "This field") + " is required.";
+        else if (type === "email") {
+          if (v.indexOf("@") < 1 || v.lastIndexOf(".") < v.indexOf("@"))
+            msg = "Please enter a valid email address.";
+          else if (isProhibitedBoothEmail(v))
+            msg = "This email is prohibited.";
+        } else if (type === "tel" && v.replace(/\D/g, "").length < 9)
+          msg = "Please enter a valid phone number.";
+        if (msg) {
+          setFieldError(id, msg);
+          allOk = false;
+          if (!firstBad && el) firstBad = el;
+        }
+      }
+      if (firstBad) firstBad.focus();
+      return allOk;
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSets();
+      renderChecklist();
+      wireCombinedPhone("dp", "1");
+      wireNameFieldsFirstLetter(["dn", "dl"]);
+      wireFormErrorClearing();
+      const glEmailEl = document.getElementById("gl-email");
+      if (glEmailEl) {
+        const syncGlEmail = () => {
+          document.getElementById("gl-err-email").textContent = "";
+          glEmailEl.classList.remove("input-error");
+          applyLiveProhibitedEmailCheck("gl-email");
+        };
+        glEmailEl.addEventListener("input", syncGlEmail);
+        glEmailEl.addEventListener("change", syncGlEmail);
+      }
+      wireOtpDC();
+      document.getElementById("resend-btn").addEventListener("click", async () => {
+        if (document.getElementById("resend-btn").disabled) return;
+        if (!__dcD) return;
+        try {
+          await apiPost("/otp/resend", {
+            channel: "both",
+            email: __dcD.email,
+            phone: toE164Phone(__dcD.phone),
+          });
+          clearOtpDC();
+          document.getElementById("resend-txt").style.display = "";
+          startResendDC();
+        } catch (e) {
+          alert(e.message || "Could not resend OTP");
+        }
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
+      const otpSec = document.getElementById("otp-section");
+      const otpPanel = document.getElementById("otp-panel");
+      if (
+        otpSec && otpSec.style.display !== "none" &&
+        e.target.closest && e.target.closest("#otp-section") &&
+        e.target.closest("#otp-row") &&
+        otpPanel && otpPanel.style.display !== "none"
+      ) {
+        e.preventDefault();
+        const vb = document.getElementById("otp-verify-btn");
+        if (vb && !vb.disabled) vb.click();
+        return;
+      }
+      const inputs = [...document.querySelectorAll("#form-section input:not([disabled])")];
+      const idx = inputs.indexOf(e.target);
+      if (idx < 0) return;
+      e.preventDefault();
+      if (idx < inputs.length - 1) {
+        inputs[idx + 1].focus();
+      } else {
+        const btn = document.querySelector("#form-section .sbtn");
+        if (btn && !btn.disabled) btn.click();
+      }
+    });
+    async function submitDC() {
+      const gEl = document.getElementById("err-global");
+      if (gEl) gEl.textContent = "";
+      capitalizeFirstLetterInField("dn");
+      capitalizeFirstLetterInField("dl");
+      if (
+        !val([
+          ["dn", "First name"],
+          ["dl", "Last name"],
+          ["dc", "Company name"],
+          ["de", "Email", "email"],
+          ["dp", "Phone number", "tel"],
+        ])
+      )
+        return;
+      applyCombinedPhoneFormat(document.getElementById("dp"), "1");
+      const phone = composeE164FromId("dp", "1");
+      if (!/^\+[1-9]\d{6,14}$/.test(phone)) {
+        setFieldError("dp", "Enter a valid international number (country code + national digits).");
+        document.getElementById("dp").focus();
+        return;
+      }
+      if (!SERVICE_HUB.apiKey) {
+        if (gEl) gEl.textContent = "Set SERVICE_HUB.apiKey in this page script to your service-hub API key.";
+        return;
+      }
+      const now = new Date();
+      const d = {
+        first_name: g("dn"),
+        last_name: g("dl"),
+        name: g("dn") + " " + g("dl"),
+        company: g("dc"),
+        email: g("de"),
+        phone: phone,
+        workflow: "document-categorization",
+        ts: now.toISOString(),
+      };
+      __dcD = { ...d };
+      setBtn("dbtn", true);
+      try {
+        await apiPost("/leads/booth", d);
+        const sendRes = await apiPost("/otp/send", {
+          channel: "both",
+          email: d.email,
+          phone: d.phone,
+        });
+        const otpMeta = otpSendResult(sendRes);
+        if (otpMeta.alreadyVerified) {
+          try {
+            await apiPost("/leads/booth", {
+              ...boothPayload(__dcD),
+              verified_at: new Date().toISOString(),
+            });
+          } catch (errBooth) {
+            alert((errBooth && errBooth.message) || "Could not save verified status to the lead.");
+          }
+          finalizeDCFlow({ alreadyVerified: true, message: otpMeta.message });
+          return;
+        }
+        openOtpGateDC(d.email, formatPhoneForDisplayFromId("dp") || phone);
+      } catch (e) {
+        alert(e.message || String(e));
+      } finally {
+        setBtn("dbtn", false);
+      }
+    }
+  </script>
+</body>
+
+</html>

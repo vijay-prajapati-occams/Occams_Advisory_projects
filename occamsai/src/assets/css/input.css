@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@layer base {
+    html {
+        font-family: 'poppins', sans-serif;
+    }
+}
+
+:root {
+    --peek: clamp(18px, 4vw, 56px);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #E4E4E7;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #EF6A24;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #EF6A24;
+}
+
+.linear-background {
+    background: linear-gradient(124.07deg, #EF6A24 19.79%, #F99D3C 88.53%);
+}
+
+.linear-background-as-book {
+    background: linear-gradient(96.75deg, #EAF5FF 1.22%, #FFE1D0 115.93%)
+}
+
+.linear-bg-text {
+    background: radial-gradient(111.96% 108.7% at 0% 0%, #F36B21 0%, #FFD5BE 100%)
+}
+
+.linear-bg:hover {
+    background: linear-gradient(124.07deg, #F99D3C 19.79%, #EF6A24 88.53%);
+}
+
+.radial-gradient-mix {
+    background: radial-gradient(84.61% 149.04% at 22.8% 65.37%, #0C84BC 0%, #1658A5 51.92%, #EF6A24 100%);
+}
+
+.linear-background-secondary {
+    background: linear-gradient(146.18deg, #0C84BC 10.48%, #1658A5 86.16%);
+}
+
+.orange-radial {
+    background: radial-gradient(97.86% 73.98% at 100% 26.02%, #FFDDCC 0%, #FBFBFB 100%)
+}
+
+.orange-radial-secondary {
+    background: radial-gradient(97.86% 73.98% at 100% 26.02%, #FFDDCC 0%, #FBFBFB 100%);
+}
+
+.light-blue-linear {
+    background: linear-gradient(116.6deg, #B0E1FF 8.96%, #FFFFFF 96.48%);
+}
+
+.light-blue-third {
+    background: linear-gradient(180deg, rgba(7, 136, 190, 0.08) 0%, rgba(243, 107, 33, 0) 100%);
+    background-color: #ffffff;
+}
+
+.light-blue-linear-secondary {
+    background: radial-gradient(91.5% 69.17% at 100% 69.17%, #CDEFFF 0%, #FBFBFB 100%)
+}
+
+.radial-gradient {
+    background: radial-gradient(70.74% 96.61% at 16.42% 23.92%, #CDEFFF 0%, #FBFBFB 100%)
+}
+
+.bg-primary {
+    background: linear-gradient(180deg, #f36b2114 0%, #0788be2b 50%, #ffffff26 100%);
+}
+
+.linear-text-gradient {
+    background: linear-gradient(146.18deg, #0C84BC 10.48%, #1658A5 86.16%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.the-noise-text {
+    /* background: linear-gradient(90deg, #FFFFFF 0%, #DDD6FF 50%, #F6CFFF 100%), */
+    background: linear-gradient(90deg, #F36B21 0%, #FFB48B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.linear-text-orange {
+    background: linear-gradient(124.07deg, #EF6A24 19.79%, #F99D3C 88.53%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.char {
+    transition: opacity .18s ease-out, color .18s ease-out;
+}
+
+.char-muted {
+    opacity: .25;
+}
+
+.char-active {
+    opacity: 1;
+}
+
+.leading-inherit {
+    line-height: normal;
+}
+
+.shadow-primary {
+    box-shadow: 0px 5px 10px 0px #F06B2533;
+}
+
+.shadow-secondary {
+    box-shadow: 0px 5px 10px 0px #1086BE33;
+}
+
+@keyframes expertPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 6px 25px #EF6A2480;
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 8px 40px #EF6A24cc;
+        transform: scale(1.05);
+    }
+}
+
+@media (min-width: 96rem) {
+    .container {
+        max-width: 85rem !important;
+    }
+}
+
+.nav-active {
+    border: 1px solid #F06B21;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 5px 10px 0px #F06B2533;
+    padding: 0px 16px;
+    border-radius: 5px;
+    color: #F06B21;
+}
+
+header a:not(.nav-active):not([href="contact"]):not(#logo-wrapper):hover {
+    color: #F06B21;
+}
+
+.blog-link {
+    color: #185bff;
+}
+
+.spacing {
+    padding: 40px 0px;
+}

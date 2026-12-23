@@ -1,0 +1,21 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Ellipse 1" cx="20" cy="20" r="18.5" fill="url(#paint0_linear_671_369)" stroke="#FFC6A7" stroke-width="3"/>
+<defs>
+<linearGradient id="paint0_linear_671_369" x1="20" y1="0" x2="20" y2="40" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F36B21"/>
+<stop offset="1" stop-color="#FFB188"/>
+</linearGradient>
+</defs>
+<g transform="translate(11,13)">
+<g id="Glyph">
+<path id="Vector" d="M6.61962 4.17159H11.3803L8.99997 0.00598257L6.61962 4.17159Z" fill="white"/>
+<path id="Vector_2" d="M12.7181 4.1716H17.999C17.98 4.13845 17.9586 4.10676 17.935 4.07679L15.0393 0.457279L12.7181 4.1716Z" fill="white"/>
+<path id="Vector_3" d="M12.0484 3.81198L14.4246 0.0101531C14.3865 0.00381 14.3479 0.000418585 14.3092 8.76452e-06H9.87012L12.0484 3.81198Z" fill="white"/>
+<path id="Vector_4" d="M6.4518 4.93005L8.99997 15.1226L11.5481 4.93005H6.4518Z" fill="white"/>
+<path id="Vector_5" d="M12.3299 4.93005L9.94551 14.4678L17.9221 5.04088C17.9513 5.00632 17.9774 4.96923 18 4.93005H12.3299Z" fill="white"/>
+<path id="Vector_6" d="M5.67005 4.93005H2.28882e-05C0.0226275 4.96917 0.0486766 5.00619 0.0778607 5.04069L8.05449 14.4678L5.67005 4.93005Z" fill="white"/>
+<path id="Vector_7" d="M5.9515 3.81198L8.12982 8.76452e-06H3.69069C3.65205 0.000199143 3.61347 0.00336868 3.57531 0.00948948L5.9515 3.81198Z" fill="white"/>
+<path id="Vector_8" d="M5.28188 4.1716L2.96069 0.457279L0.064568 4.07679C0.0409185 4.10676 0.0195277 4.13845 0.000572203 4.1716H5.28188Z" fill="white"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Ellipse 1" cx="20" cy="20" r="18.5" fill="url(#paint0_linear_671_369)" stroke="#FFC6A7" stroke-width="3"/>
+<defs>
+<linearGradient id="paint0_linear_671_369" x1="20" y1="0" x2="20" y2="40" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F36B21"/>
+<stop offset="1" stop-color="#FFB188"/>
+</linearGradient>
+</defs>
+<g transform="translate(10,23.91)">
+<g id="Group">
+<path id="Vector" d="M18.4188 1.39224L14.2415 0C13.1525 1.15298 11.6195 1.88726 10 1.88726C8.38054 1.88726 6.84753 1.15327 5.75851 0.00024438L1.58125 1.39248C0.712258 1.68296 0 2.67022 0 3.58648V6.08649H20.0001V3.58648C20.0001 2.67022 19.2888 1.68296 18.4188 1.39224Z" fill="white"/>
+</g>
+</g>
+<g transform="translate(13.33,14.17)">
+<g id="Group">
+<path id="Vector" d="M11.6668 0H1.66675C0.75049 0 0 0.750246 0 1.66675V4.16676C0 5.08302 0.75049 5.83327 1.66675 5.83327H11.6668C12.583 5.83327 13.3335 5.08302 13.3335 4.16651V1.66651C13.3335 0.750246 12.583 0 11.6668 0ZM3.3335 3.33326H1.66675V1.66651H3.3335V3.33326Z" fill="white"/>
+</g>
+</g>
+<g transform="translate(16.05,21.25)">
+<g id="Group">
+<path id="Vector" d="M0 0C0.564015 1.63252 2.217 2.88399 3.95201 2.88399C5.68703 2.88399 7.34001 1.63247 7.90402 0H0Z" fill="white"/>
+</g>
+</g>
+<g transform="translate(15.39,10)">
+<g id="Group">
+<path id="Vector" d="M4.61002 0C2.43726 0 0.731252 1.17827 0 2.91676H9.22005C8.48953 1.17827 6.78205 0 4.61002 0Z" fill="white"/>
+</g>
+</g>
+</svg>

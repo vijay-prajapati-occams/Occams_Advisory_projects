@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1984079787">
+<circle id="Ellipse 1" cx="20" cy="20" r="18.5" fill="url(#paint0_linear_671_370)" stroke="#FFC6A7" stroke-width="3"/>
+<g id="Group">
+<path id="Vector" d="M29.3409 13H22.6516C22.2878 13 21.9925 13.2903 21.9925 13.6487V14.9591C21.9925 15.3172 22.2878 15.6078 22.6516 15.6078H25.4772L19.6956 21.2978L17.2446 18.8854C16.7269 18.3763 15.8882 18.3763 15.3705 18.8854L9.19318 24.9661C8.93561 25.2192 8.93561 25.6302 9.19318 25.8833L10.1345 26.8102C10.3917 27.0633 10.8092 27.0633 11.0664 26.8102L16.3078 21.6514L18.7584 24.0639C19.276 24.5735 20.1149 24.5737 20.6324 24.0639L27.3504 17.4519V20.2329C27.3504 20.5909 27.6453 20.8816 28.0095 20.8816H29.3409C29.7051 20.8816 30 20.5909 30 20.2329V13.6487C30 13.2903 29.7051 13 29.3409 13Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_671_370" x1="20" y1="0" x2="20" y2="40" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F36B21"/>
+<stop offset="1" stop-color="#FFB188"/>
+</linearGradient>
+</defs>
+</svg>

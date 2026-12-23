@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme inline {
+    --font-sans: var(--font-inter);
+    --font-mono: var(--font-geist-mono);
+}
+
+:root {
+    --primary: #F47B39;
+    --white: #FFFFFF;
+}
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #E4E4E7;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #8a8988;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8a8988;
+}
+
+@media (min-width: 96rem) {
+    .container {
+        max-width: 85rem !important;
+    }
+}
+
+.linear-background {
+    background: radial-gradient(148.68% 141.51% at 87.23% 88.84%, #FFF1E9 0%, #FFD6C0 100%)
+}
+
+.shadow-primary {
+    box-shadow: 0px 1px 3px 0px #00000014,
+        0px 6px 12px 0px #0000001A;
+}
+
+
+.spacing {
+    padding-top: 70px
+}
+
+@media (max-width: 768px) {
+    .spacing {
+        padding-top: 50px;
+    }
+}
+
+/* Marquee Animation */
+.marquee {
+    animation: marquee 22s linear infinite;
+}
+
+.marquee-reverse {
+    animation: marquee-reverse 22s linear infinite;
+}
+
+.marquee-mask {
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 10%, rgb(0, 0, 0) 90%, rgba(0, 0, 0, 0) 100%)
+}
+
+.marquee:hover,
+.marquee-reverse:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marquee-reverse {
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+
+/* font guideline  */
+.text-large-title {
+  font-family: var(--font-inter);
+  font-weight: 600;
+  font-size: calc(40px + (70 - 40) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(48px + (85 - 48) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-h1 {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: calc(28px + (52 - 28) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(40px + (72 - 40) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-h1-bold {
+  font-family: var(--font-inter);
+  font-weight: 700;
+}
+
+.text-h2 {
+  font-family: var(--font-inter);
+  font-weight: 600;
+  font-size: calc(24px + (40 - 24) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(30px + (48 - 30) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-h3 {
+  font-family: var(--font-inter);
+  font-weight: 700;
+  font-size: calc(28px + (36 - 28) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(34px + (48 - 34) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-h4 {
+  font-family: var(--font-inter);
+  font-weight: 600;
+  font-size: calc(20px + (32 - 20) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(24px + (42 - 24) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-subheadline {
+  font-family: var(--font-inter);
+  font-weight: 300;
+  font-size: calc(16px + (22 - 16) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(22px + (30 - 22) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-subheadline-medium {
+  font-family: var(--font-inter);
+  font-weight: 500;
+}
+
+.text-caption-1 {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: calc(16px + (20 - 16) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(20px + (26 - 20) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-caption-2 {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: calc(14px + (16 - 14) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(22px + (26 - 22) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-nav {
+  font-family: var(--font-inter);
+  font-weight: 600;
+  font-size: calc(14px + (16 - 14) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-page-nav {
+  font-family: var(--font-inter);
+  font-weight: 300;
+  font-size: calc(14px + (18 - 14) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-body-1 {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: calc(16px + (20 - 16) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(34px + (54 - 34) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-body-2 {
+  font-family: var(--font-inter);
+  font-weight: 300;
+  font-size: calc(14px + (18 - 14) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(20px + (26 - 20) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-body-3 {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  font-size: calc(16px + (20 - 16) * ((100vw - 400px) / (1920 - 400)));
+  line-height: calc(20px + (54 - 20) * ((100vw - 400px) / (1920 - 400)));
+}
+
+.text-cta {
+  font-family: var(--font-inter);
+  font-weight: 600;
+  font-size: calc(14px + (18 - 14) * ((100vw - 400px) / (1920 - 400)));
+}

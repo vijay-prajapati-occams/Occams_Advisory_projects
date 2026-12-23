@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IEEPA Tariff Refund Calculator</title>
+  <link rel="icon" type="image/png" href="./assets/images/Fevicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/ieepa_refund_calculator.css">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript"></script>
+
+   <!-- Google Tag Manager -->
+   <script async src="https://www.googletagmanager.com/gtag/js?id=G-74XBQ0EY92"></script>
+   <script>
+       window.dataLayer = window.dataLayer || [];
+
+       function gtag() {
+           dataLayer.push(arguments);
+       }
+       gtag('js', new Date());
+
+       gtag('config', 'G-74XBQ0EY92');
+   </script>
+   <!-- End Google Tag Manager -->
+
+  <!-- Conversion tag -->
+  <script>
+    function gtagSendEvent(url) {
+      var callback = function () {
+        if (typeof url === 'string') {
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion_event_submit_lead_form', {
+        'event_callback': callback,
+        'event_timeout': 2000
+      });
+      return false;
+    }
+  </script>
+  <!-- End Conversion tag -->
+
+  <script>
+    const CALENDLY_URL = 'https://calendly.com/d/cx94-tzw-gn2/ieepa-refund-eligibility-consultation';
+
+    function openCalendly() {
+      document.getElementById('signup-modal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      return false;
+    }
+
+    function closeModal() {
+      document.getElementById('signup-modal').style.display = 'none';
+      document.body.style.overflow = '';
+      document.getElementById('signup-form-wrap').style.display = 'block';
+      document.getElementById('signup-success').style.display = 'none';
+      document.getElementById('signup-form').reset();
+      document.getElementById('signup-error').style.display = 'none';
+      // Clear the calendly iframe so it re-initialises fresh next time
+      document.getElementById('calendly-inline').innerHTML = '';
+      document.querySelector('.modal-box').classList.remove('calendly-open');
+    }
+
+    // Format phone input as (xxx) xxx-xxxx — runs on every input/paste
+    function formatPhoneInput(value) {
+      var digits = (value || '').replace(/\D/g, '');
+      if (digits.length > 10) digits = digits.slice(0, 10);
+      if (digits.length === 0) return '';
+      if (digits.length <= 3) return '(' + digits;
+      if (digits.length <= 6) return '(' + digits.slice(0, 3) + ') ' + digits.slice(3);
+      return '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6);
+    }
+
+    function applyPhoneFormat(inputEl) {
+      if (!inputEl) return;
+      var start = inputEl.selectionStart;
+      var oldVal = inputEl.value;
+      inputEl.value = formatPhoneInput(oldVal);
+      var newLen = inputEl.value.length;
+      var newStart = Math.min(start + (inputEl.value.length - oldVal.length), newLen);
+      if (newStart < 0) newStart = 0;
+      inputEl.setSelectionRange(newStart, newStart);
+    }
+
+    // Get pure numeric phone from formatted value (for API)
+    function getPhoneDigits(formatted) {
+      return (formatted || '').replace(/\D/g, '');
+    }
+
+    // Full name: allow only letters and spaces on input
+    function sanitizeFullName(value) {
+      return (value || '').replace(/[^a-zA-Z\s]/g, '');
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const btn = document.getElementById('signup-btn');
+      const err = document.getElementById('signup-error');
+      err.style.display = 'none';
+
+      const name = document.getElementById('f-name').value.trim();
+      const company = document.getElementById('f-company').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const phoneRaw = document.getElementById('f-phone').value.trim();
+
+      if (!name || !company || !email || !phoneRaw) {
+        err.textContent = 'Please fill in all fields.';
+        err.style.display = 'block';
+        return;
+      }
+      // Full name: at least 2 words, only alphabets, space allowed
+      var nameWords = name.split(/\s+/).filter(Boolean);
+      if (nameWords.length < 2) {
+        err.textContent = 'Please enter your full name (at least 2 words).';
+        err.style.display = 'block';
+        return;
+      }
+      if (!nameWords.every(function (w) { return /^[a-zA-Z]+$/.test(w); })) {
+        err.textContent = 'Full name may only contain letters and spaces.';
+        err.style.display = 'block';
+        return;
+      }
+      // Email validation: local@domain.tld, no spaces, valid structure
+      var emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(email)) {
+        err.textContent = 'Please enter a valid email address.';
+        err.style.display = 'block';
+        return;
+      }
+
+      var phoneDigits = getPhoneDigits(phoneRaw);
+      if (phoneDigits.length !== 10) {
+        err.textContent = 'Please enter a valid phone number in the format (xxx) xxx-xxxx.';
+        err.style.display = 'block';
+        return;
+      }
+
+      btn.innerHTML = 'Submitting…';
+      btn.disabled = true;
+
+      var payload = {
+        business_legal_name: company,
+        authorized_signatory_name: name,
+        authorized_signatory_email: email,
+        authorized_signatory_phone: phoneDigits,
+        product_name: '941',
+        lead_referral_type: 'self_sourced'
+      };
+
+      fetch('https://portal.occamsadvisory.com/portal/wp-json/v1/create_lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.text().then(function (text) {
+            var data = {};
+            try { if (text) data = JSON.parse(text); } catch (e) { }
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result.ok) {
+            gtagSendEvent(); // fire conversion on confirmed API success
+            document.getElementById('signup-form-wrap').style.display = 'none';
+            document.getElementById('signup-success').style.display = 'block';
+            document.getElementById('success-email').textContent = email;
+            document.querySelector('.modal-box').classList.add('calendly-open');
+            var container = document.getElementById('calendly-inline');
+            var params = new URLSearchParams({
+              embed_type: 'Inline',
+              hide_gdpr_banner: '1',
+              name: name,
+              email: email
+            });
+            var iframe = document.createElement('iframe');
+            iframe.src = CALENDLY_URL + '?' + params.toString();
+            iframe.width = '100%';
+            iframe.height = '630';
+            iframe.frameBorder = '0';
+            iframe.style.cssText = 'border:none;border-radius:8px;';
+            container.appendChild(iframe);
+          } else {
+            err.textContent = (result.data && result.data.message) ? result.data.message : 'Something went wrong. Please try again.';
+            err.style.display = 'block';
+          }
+        })
+        .catch(function () {
+          err.textContent = 'Unable to submit. Please check your connection and try again.';
+          err.style.display = 'block';
+        })
+        .finally(function () {
+          btn.innerHTML = 'Start Claim Process <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+          btn.disabled = false;
+        });
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <header>
+    <div class="nav-inner">
+      <a class="nav-logo" href="https://occams.ai" target="_blank">
+        <img src="assets/images/logo.svg" alt="IEEPA Tariff Refund Calculator">
+      </a>
+      <div class="nav-tabs">
+        <!-- <div class="nav-dropdown">
+          <button class="nav-tab dropdown-toggle">
+            About Us
+            <svg style="vertical-align: middle;" class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        
+          <div class="dropdown-menu">
+            <a href="https://occams.ai/who-we-are" target="_blank">Who We Are</a>
+            <a href="https://occams.ai/brand" target="_blank">Brand Story</a>
+            <a href="https://occams.ai/our-researchers" target="_blank">Researchers</a>
+          </div>
+        </div> -->
+        <button class="nav-tab" id="nav-upload" onclick="navTo('upload')"><span class="tab-full">Upload
+            Data</span></button>
+        <button class="nav-tab active" id="nav-calc" onclick="navTo('calc')"><span
+            class="tab-full">Calculator</span></button>
+        <button class="nav-tab" id="nav-catalog" onclick="navTo('catalog')"><span class="tab-full">Tariff
+            Catalog</span></button>
+        <button class="nav-tab" id="nav-guide" onclick="navTo('guide')"><span class="tab-full">Refund
+            Guide</span></button>
+      </div>
+      <button style="visibility:hidden;" class="nav-cta" onclick="navTo('upload')">New Analysis <svg width="14" height="14" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg></button>
+    </div>
+  </header>
+
+  <div class="page-bg">
+    <main>
+
+      <!-- ═══ UPLOAD ═══ -->
+      <div id="upload-screen">
+        <div class="hero">
+          <div class="eyebrow" style="justify-content:center"><span class="eyebrow-text">IEEPA Reciprocal Tariff
+              Recovery</span></div>
+          <h1>Calculate Your <span class="go">Tariff Refunds</span><br>with <span class="gb">Clarity</span></h1>
+          <p class="hero-sub">Upload your Entry Summary (ES-003) CSV from CBP's ACE portal to instantly estimate your
+            IEEPA tariff refund potential — filtered by HTS code and protest deadline status.</p>
+        </div>
+
+        <div class="alert-banner" style="margin-bottom: 20px;">
+          <span style="font-size:16px;flex-shrink:0;margin-top:1px">⚠️</span>
+          <span><strong>Feb 20, 2026:</strong> The Supreme Court ruled certain IEEPA ad valorem tariffs unlawful, and an Executive Order was signed terminating those ad valorem duties. Section 232 and Section 301 duties remain in effect. Refund eligibility is subject to PSC/protest deadlines and ongoing CBP guidance. This tool estimates potential amounts for planning purposes only. <a href="https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf" target="_blank" rel="noopener" style="color:var(--orange);font-weight:600;white-space:nowrap;">View SCOTUS Opinion ↗</a> &nbsp;·&nbsp; <a href="https://www.cbp.gov/trade/programs-administration/trade-remedies/IEEPA-FAQ" target="_blank" rel="noopener" style="color:var(--orange);font-weight:600;white-space:nowrap;">CBP FAQ ↗</a></span>
+        </div>
+
+        <div class="upload-card">
+          <div class="upload-card-header">
+            <div class="upload-card-header-left">
+              <div class="step-badge">1</div>
+              <span class="upload-card-title">Upload Your Entry Summary Data</span>
+            </div>
+            <span class="upload-card-sub">Step 1 of 1 &nbsp;·&nbsp; CSV format</span>
+          </div>
+
+          <div class="sample-strip">
+            <div class="s-text">
+              <strong>Not sure about the file format?</strong>
+              <span>Download the sample ES-003 CSV to see the expected column structure, then try it live.</span>
+            </div>
+            <div class="sample-strip-btns">
+              <button class="btn-ghost" onclick="downloadSample()">⬇ Download Sample CSV</button>
+              <button class="btn-outline" onclick="loadSampleData()">Try Sample Data →</button>
+            </div>
+          </div>
+
+          <div class="upload-card-body">
+            <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+              <div class="drop-icon-wrap">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </div>
+              <h3>Drag & Drop Your ES-003 Entry Summary</h3>
+              <p>Export your Entry Summary report from CBP's ACE portal, then upload it here<br>to instantly see your
+                IEEPA refund potential by entry and deadline status.</p>
+              <button class="btn-orange"
+                onclick="event.stopPropagation();document.getElementById('file-input').click()">Choose File</button>
+              <div class="drop-format">Drag & Drop supported · CSV only</div>
+              <input type="file" id="file-input" accept=".csv" onchange="handleFile(event)">
+            </div>
+            <div id="error-msg" class="error-msg"></div>
+          </div>
+
+        </div>
+
+
+
+        <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> This calculator provides an estimate only and is for
+          informational purposes. Results are based solely on the information entered and certain simplifying
+          assumptions. It is not a determination of eligibility, a guarantee of refund, or a binding calculation. Refund
+          rights, procedures, and amounts remain subject to government review, statutory requirements, filing deadlines,
+          and potential legal developments. Use of this calculator does not constitute legal or tax advice and does not
+          create an attorney-client relationship. You should consult qualified counsel regarding your specific
+          circumstances.</div>
+      </div>
+
+      <!-- ═══ LOADING ═══ -->
+      <div id="loading-screen">
+        <div class="spinner"></div>
+        <p class="loading-title">Analyzing your entries…</p>
+        <div class="loading-steps" id="loading-steps"></div>
+      </div>
+
+      <!-- ═══ RESULTS ═══ -->
+      <div id="results-screen">
+        <div class="results-topbar">
+          <div class="badge-live">
+            <div class="badge-dot"></div>Analysis Complete
+          </div>
+          <button class="btn-ghost" onclick="navTo('upload')">↑ New Analysis</button>
+        </div>
+        <div class="file-meta" id="file-meta"></div>
+
+        <div class="metric-hero">
+          <div class="metric-left">
+            <div class="metric-eyebrow">Potential Refund Value</div>
+            <div class="metric-value" id="total-refund">$0</div>
+            <div class="metric-chip">↑ <span id="recovery-rate">0%</span>of total duties paid</div>
+          </div>
+          <div class="metric-right" style="display:flex;flex-direction:column;align-items:flex-end;gap:16px;">
+            <div class="metric-note" id="qualifying-note"></div>
+            <a href="" onclick="return openCalendly()"
+              style="display:inline-flex;align-items:center;gap:8px;background:white;color:var(--orange);font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;padding:13px 24px;border-radius:5px;text-decoration:none;box-shadow:0 5px 20px rgba(0,0,0,0.2);transition:transform 0.2s,box-shadow 0.2s;white-space:nowrap;cursor:pointer;"
+              onmouseover="this.style.transform='scale(1.05)';this.style.boxShadow='0 8px 28px rgba(0,0,0,0.3)'"
+              onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 5px 20px rgba(0,0,0,0.2)'">
+              Claim Your Potential Refund
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Entered Value</div>
+            <div class="stat-value" id="total-value" style="margin-top:8px;margin-bottom:6px;">$0</div>
+            <div class="stat-sub" id="eligible-entries-sub"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Duties Paid</div>
+            <div class="stat-value" id="total-duties" style="margin-top:8px;margin-bottom:6px;">$0</div>
+            <div class="stat-sub">Across all tariff types</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Non-Refundable</div>
+            <div class="stat-value" id="non-refundable" style="margin-top:8px;margin-bottom:4px;">$0</div>
+            <div class="stat-sub" id="non-refundable-sub" style="line-height:1.6;">Base duties / expired entries</div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="eyebrow"><span class="eyebrow-text">Deadline Status</span>
+            <hr class="eyebrow-rule">
+          </div>
+          <div class="section-heading">Refund Eligibility by <span class="gb">Protest Window</span></div>
+          <p class="section-desc">Eligibility is determined by each entry's position in the CBP liquidation lifecycle.
+            Entries are estimated to liquidate ~314 days after the entry date. The protest window closes 180 days after
+            liquidation — entries past this point cannot be recovered through standard CBP procedures.</p>
+          <div id="deadline-bars"></div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background:linear-gradient(90deg,#0C84BC,#1658A5)"></div>PSC route —
+              unliquidated, file within 300 days of entry
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:var(--orange)"></div>Protest route — liquidated ≤180 days ago
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#E4E4E7"></div>Expired window — liquidated >180 days ago (not
+              recoverable)
+            </div>
+            <div class="legend-item" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);">
+              <span style="font-size:11px;color:var(--text-muted);line-height:1.5;"><strong style="color:var(--text-mid)">Status tags:</strong> &nbsp;<span class="s-psc" style="font-size:10px;">● PSC Open</span> = unliquidated, deadline not imminent &nbsp;·&nbsp; <span class="s-protest" style="font-size:10px;">⚡ PSC Urgent</span> = unliquidated but liquidation &lt;14 days away — file immediately &nbsp;·&nbsp; <span class="s-protest" style="font-size:10px;">● Protest Open</span> = liquidated, within 180-day protest window &nbsp;·&nbsp; <span class="s-expired" style="font-size:10px;">✕ Expired</span> = protest window closed</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="unknown-codes-section"></div>
+
+        <div class="section-card">
+          <div class="eyebrow"><span class="eyebrow-text">Entry Detail</span>
+            <hr class="eyebrow-rule">
+          </div>
+          <div class="section-heading">Highest Value <span class="gb">Refund Opportunities</span></div>
+          <div class="table-wrap" style="margin-top:20px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Entry Number</th>
+                  <th>Entry Date</th>
+                  <th>Est. Liquidation</th>
+                  <th>IEEPA Duty</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="top-entries"></tbody>
+            </table>
+          </div>
+          <p class="table-note" id="table-note"></p>
+        </div>
+
+        <div class="section-card">
+          <div class="eyebrow"><span class="eyebrow-text">Next Steps</span>
+            <hr class="eyebrow-rule">
+          </div>
+          <div class="section-heading">How to <span class="gb">Claim Your Refunds</span></div>
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-title">Verify Entry Status</div>
+              <div class="step-desc">Check liquidation status in CBP's ACE portal. PSCs must be filed within 300 days of
+                entry and 15 days before liquidation.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-title">File PSC or Protest</div>
+              <div class="step-desc">File a Post Summary Correction if unliquidated, or a 19 U.S.C. §1514 protest within
+                180 days of liquidation. Missing the 180-day deadline is an absolute bar.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-title">Await CBP Guidance</div>
+              <div class="step-desc">CBP is issuing formal refund procedures post-SCOTUS ruling. Monitor CSMS bulletins
+                at cbp.gov and consult a licensed customs broker.</div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="text-align:center;margin-top:32px;padding:32px;background:var(--bg-warm);border-radius:12px;border:1px solid #EF6A2420;">
+          <p style="font-size:14px;font-weight:300;color:var(--text-light);margin-bottom:18px;line-height:1.7;">Ready to
+            move forward? Book a free consultation with our customs specialists to begin your refund claim.</p>
+          <a href="" onclick="return openCalendly()" class="btn-orange"
+            style="font-size:15px;padding:15px 32px;cursor:pointer;">
+            Claim Your Potential Refund
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> This calculator provides an estimate only and is for
+          informational purposes. Results are based solely on the information entered and certain simplifying
+          assumptions. It is not a determination of eligibility, a guarantee of refund, or a binding calculation. Refund
+          rights, procedures, and amounts remain subject to government review, statutory requirements, filing deadlines,
+          and potential legal developments. Use of this calculator does not constitute legal or tax advice and does not
+          create an attorney-client relationship. You should consult qualified counsel regarding your specific
+          circumstances.</div>
+      </div>
+
+      <!-- ═══ CATALOG ═══ -->
+      <div id="catalog-screen">
+        <div class="catalog-intro">
+          <div class="eyebrow" style="justify-content:center;margin-bottom:8px"><span class="eyebrow-text">Reference
+              Guide</span></div>
+          <h1>IEEPA <span class="go">Tariff Catalog</span></h1>
+          <p>Chapter 99 HTSUS codes related to IEEPA reciprocal tariffs, sourced directly from CBP CSMS bulletins.</p>
+        </div>
+
+        <div class="section-card">
+          <div class="eyebrow"><span class="eyebrow-text">Tariff-Imposing Codes</span>
+            <hr class="eyebrow-rule">
+          </div>
+          <div class="section-heading" style="margin-bottom:20px">Potentially <span class="gb">Refundable</span> <span style="font-size:12px;font-weight:400;color:var(--text-muted);">— subject to filing deadlines and CBP review</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>HTS Code</th>
+                  <th>Rate</th>
+                  <th>Description</th>
+                  <th>Effective</th>
+                  <th>Source</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="td-entry">9903.01.25</td>
+                  <td class="td-amount">10%</td>
+                  <td class="td-normal">Universal reciprocal tariff — all countries (baseline)</td>
+                  <td class="td-normal">Apr 5, 2025</td>
+                  <td class="td-normal">CSMS #64649265</td>
+                  <td><span class="tag-r">Refundable</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.43–.62</td>
+                  <td class="td-amount">Varies</td>
+                  <td class="td-normal">Country-specific elevated rates (20 countries)</td>
+                  <td class="td-normal">Apr 9, 2025</td>
+                  <td class="td-normal">CSMS #64680374</td>
+                  <td><span class="tag-r">Refundable</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.63</td>
+                  <td class="td-amount">34% <span style="font-size:10px;color:var(--text-muted);font-weight:400;">(suspended)</span></td>
+                  <td class="td-normal">China-specific rate — announced 34% but superseded by 9903.01.25 (10%) in practice; 9903.01.63 still appears on some entry summaries</td>
+                  <td class="td-normal">Apr 9, 2025</td>
+                  <td class="td-normal">CSMS #64680374</td>
+                  <td><span class="tag-r">Refundable</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.64–.76</td>
+                  <td class="td-amount">Varies</td>
+                  <td class="td-normal">Additional country-specific reciprocal rates</td>
+                  <td class="td-normal">Apr 9, 2025</td>
+                  <td class="td-normal">CSMS #64680374</td>
+                  <td><span class="tag-r">Refundable</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.02.02–.71</td>
+                  <td class="td-amount">Varies</td>
+                  <td class="td-normal">Per-country rates under new Executive Order (70 country codes)</td>
+                  <td class="td-normal">Aug 7, 2025</td>
+                  <td class="td-normal">CSMS #65829726</td>
+                  <td><span class="tag-r">Refundable</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.20 &amp; .24</td>
+                  <td class="td-amount">10%</td>
+                  <td class="td-normal">IEEPA Fentanyl duties on China (two tranches)</td>
+                  <td class="td-normal">Feb 4 &amp; Mar 4, 2025</td>
+                  <td class="td-normal">EO 14195</td>
+                  <td><span class="tag-r">Refundable*</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.02.01</td>
+                  <td class="td-amount">40%</td>
+                  <td class="td-normal">Transshipment evasion penalty rate</td>
+                  <td class="td-normal">Aug 7, 2025</td>
+                  <td class="td-normal">CSMS #65829726</td>
+                  <td><span class="tag-e">Case-by-case</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:12px;padding:10px 14px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;font-size:12px;color:#92400E;"><strong>* Fentanyl duties (9903.01.20 &amp; .24)</strong> — imposed under separate Executive Orders (EO 14195 / EO 14200), not the Liberation Day tariffs. Their refundability under the SCOTUS ruling is <strong>not confirmed</strong> and is pending further CBP guidance. Do not include these in your refund estimate without consulting a customs broker.</div>
+        </div>
+
+        <div class="section-card">
+          <div class="eyebrow"><span class="eyebrow-text">Exemption Codes</span>
+            <hr class="eyebrow-rule">
+          </div>
+          <div class="section-heading" style="margin-bottom:20px">NOT Refundable — <span class="gb">Exempt, Expired, or Ineligible</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>HTS Code</th>
+                  <th>Description</th>
+                  <th>Notes</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="td-entry">9903.01.26</td>
+                  <td class="td-normal">Canada — USMCA qualified goods</td>
+                  <td class="td-normal">Duty-free at border</td>
+                  <td><span class="tag-e">Exempt</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.27</td>
+                  <td class="td-normal">Mexico — USMCA qualified goods</td>
+                  <td class="td-normal">Duty-free at border</td>
+                  <td><span class="tag-e">Exempt</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.28</td>
+                  <td class="td-normal">In-transit exception (loaded pre-Apr 5)</td>
+                  <td class="td-normal">Expired Jun 16, 2025</td>
+                  <td><span class="tag-e">Expired</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.29</td>
+                  <td class="td-normal">Column 2 countries (Belarus, Cuba, NK, Russia)</td>
+                  <td class="td-normal">Higher Column 2 rates apply</td>
+                  <td><span class="tag-e">Exempt</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.30</td>
+                  <td class="td-normal">Humanitarian donations (food, clothing, medicine)</td>
+                  <td class="td-normal">Duty-free</td>
+                  <td><span class="tag-e">Exempt</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.31</td>
+                  <td class="td-normal">Informational materials (publications, media)</td>
+                  <td class="td-normal">Duty-free</td>
+                  <td><span class="tag-e">Exempt</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.32</td>
+                  <td class="td-normal">Annex II exclusions (pharma, semis, copper, lumber)</td>
+                  <td class="td-normal">Expanded Apr 11 & Nov 2025</td>
+                  <td><span class="tag-e">Exempt</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.33</td>
+                  <td class="td-normal">Section 232 products (steel, aluminum, autos)</td>
+                  <td class="td-normal">Subject to Sec 232 duties instead</td>
+                  <td><span class="tag-e">Exempt</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.01.34</td>
+                  <td class="td-normal">US-origin content portion (≥20% US value)</td>
+                  <td class="td-normal">Only non-US content taxed</td>
+                  <td><span class="tag-e">Exempt</span></td>
+                </tr>
+                <tr>
+                  <td class="td-entry">9903.02.78</td>
+                  <td class="td-normal">Agricultural exclusions (Nov 2025 expansion)</td>
+                  <td class="td-normal">237 HTS categories</td>
+                  <td><span class="tag-e">Exempt</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="eyebrow"><span class="eyebrow-text">Sources</span>
+            <hr class="eyebrow-rule">
+          </div>
+          <div class="section-heading" style="margin-bottom:20px">Key CBP <span class="gb">Guidance</span></div>
+          <div class="csms-list">
+            <div class="csms-item">
+              <div>
+                <a class="csms-code" href="https://content.govdelivery.com/accounts/USCBP/bulletins/3e4e249" target="_blank" rel="noopener" style="color:var(--blue-dark);text-decoration:none;">CSMS #64649265 ↗</a>
+                <div class="csms-desc">Reciprocal Tariffs, April 5, 2025 Effective Date — baseline 10% universal rate</div>
+              </div>
+            </div>
+            <div class="csms-item">
+              <div>
+                <a class="csms-code" href="https://content.govdelivery.com/accounts/USCBP/bulletins/3e5389e" target="_blank" rel="noopener" style="color:var(--blue-dark);text-decoration:none;">CSMS #64680374 ↗</a>
+                <div class="csms-desc">Reciprocal Tariffs, April 9, 2025 — country-specific elevated rates</div>
+              </div>
+            </div>
+            <div class="csms-item">
+              <div>
+                <a class="csms-code" href="https://content.govdelivery.com/accounts/USCBP/bulletins/3aafc9f" target="_blank" rel="noopener" style="color:var(--blue-dark);text-decoration:none;">CSMS #65829726 ↗</a>
+                <div class="csms-desc">Reciprocal Tariff Updates Effective August 7, 2025 — new per-country 9903.02.xx codes</div>
+              </div>
+            </div>
+            <div class="csms-item">
+              <div>
+                <a class="csms-code" href="https://www.cbp.gov/trade/programs-administration/trade-remedies/IEEPA-FAQ" target="_blank" rel="noopener" style="color:var(--blue-dark);text-decoration:none;">CBP IEEPA FAQ ↗</a>
+                <div class="csms-desc">cbp.gov — Frequently Asked Questions on IEEPA reciprocal tariffs, ongoing updates</div>
+              </div>
+            </div>
+            <div class="csms-item">
+              <div>
+                <a class="csms-code" href="https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf" target="_blank" rel="noopener" style="color:var(--blue-dark);text-decoration:none;">SCOTUS — Feb 20, 2026 ↗</a>
+                <div class="csms-desc">Learning Resources v. Trump — IEEPA tariffs ruled unlawful 6–3. EO terminating them signed same day.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guide -->
+
+      <div id="guide-screen">
+
+        <!-- ── Panel hero (always visible) ─────────────────── -->
+        <div class="hero">
+          <div class="eyebrow" style="justify-content:center">
+            <span class="eyebrow-text">IEEPA Refund Recovery</span>
+          </div>
+          <h1>
+            <span class="go">Refund</span> <span class="gb">Handbook</span>
+          </h1>
+          <p class="hero-sub">Everything you need — from legal background to filing your claim. Select a topic from the
+            menu to get started.</p>
+        </div>
+
+        <div class="alert-banner" style="margin-bottom: 0;">
+          <span style="font-size:16px;flex-shrink:0;margin-top:1px">⚖️</span>
+          <span><strong>Feb 20, 2026 — SCOTUS Ruling:</strong> IEEPA tariffs ruled unlawful. Refunds require proactive
+            PSC or protest filing — CBP will not issue refunds automatically. Deadlines are strict and
+            non-extendable.</span>
+        </div>
+        <div class="important-notes">
+          <span><strong>Important:</strong> A favorable ruling does not guarantee a refund. Refund eligibility depends
+            on timely filings, procedural compliance, and final court outcomes. Government agencies may contest or delay
+            refunds.</span>
+        </div>
+
+        <!-- ── Two-col layout ───────────────────────────────── -->
+        <div class="guide-layout">
+
+          <!-- SIDEBAR -->
+          <nav class="guide-sidebar">
+            <span class="sidebar-label">Topics</span>
+
+            <button class="sidebar-tab active" onclick="showTab('background')">
+              <span class="sidebar-num">01</span> Legal Background
+            </button>
+            <button class="sidebar-tab" onclick="showTab('eligibility')">
+              <span class="sidebar-num">02</span> Eligibility Checklist
+            </button>
+            <button class="sidebar-tab" onclick="showTab('deadlines')">
+              <span class="sidebar-num">03</span> Critical Deadlines
+            </button>
+
+            <div class="sidebar-divider"></div>
+
+            <button class="sidebar-tab" onclick="showTab('ace')">
+              <span class="sidebar-num">04</span> Pulling Your ES-003
+            </button>
+            <button class="sidebar-tab" onclick="showTab('routes')">
+              <span class="sidebar-num">05</span> Current Filing Routes
+            </button>
+            <!-- <button class="sidebar-tab" onclick="showTab('broker')">
+              <span class="sidebar-num">06</span> Working With a Broker
+            </button> -->
+
+            <div class="sidebar-divider"></div>
+
+            <button class="sidebar-tab" onclick="showTab('after')">
+              <span class="sidebar-num">06</span> After You File
+            </button>
+            <button class="sidebar-tab" onclick="showTab('glossary')">
+              <span class="sidebar-num">07</span> Glossary
+            </button>
+          </nav>
+
+          <!-- CONTENT PANELS -->
+          <div class="guide-content">
+
+            <!-- ══ 01 LEGAL BACKGROUND ══ -->
+            <div class="tab-panel active" id="panel-background">
+              <div class="panel-eyebrow"><span class="panel-num">01</span><span
+                  class="panel-eyebrow-text">Context</span></div>
+              <div class="panel-title">Legal <span class="go">Background</span></div>
+              <p class="panel-desc">Why the IEEPA refund opportunity exists, what changed legally, and which tariffs may be refundable.</p>
+
+              <div class="section-card" style="margin-bottom:16px;">
+                <div class="section-heading">What Are IEEPA Tariffs?</div>
+                <div class="section-desc">The International Emergency Economic Powers Act (IEEPA) granted the President
+                  authority to impose tariffs during a declared national emergency. Starting April 2025, broad
+                  "reciprocal" tariffs were imposed on imports from ~90 countries — ranging from 10% to over 100%
+                  depending on country of origin.</div>
+
+                <div class="timeline">
+                  <div class="timeline-item">
+                    <div class="timeline-dot orange"></div>
+                    <div class="timeline-content">
+                      <div class="timeline-date">April 2, 2025</div>
+                      <div class="timeline-title">Executive Order — "Liberation Day"</div>
+                      <div class="timeline-desc">Reciprocal IEEPA tariffs imposed on imports from ~90 countries. Chapter
+                        99 supplemental HTS codes (9903.xx.xx) added to entry summaries to identify the IEEPA component.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-dot blue"></div>
+                    <div class="timeline-content">
+                      <div class="timeline-date">April – December 2025</div>
+                      <div class="timeline-title">Duties Collected by CBP</div>
+                      <div class="timeline-desc">CBP collects IEEPA duties at the border. Importers pay — without
+                        knowing the legal basis would later be struck down.</div>
+                    </div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-dot orange"></div>
+                    <div class="timeline-content">
+                      <div class="timeline-date">Late 2025</div>
+                      <div class="timeline-title">Legal Challenges at CIT</div>
+                      <div class="timeline-desc">Multiple importers file suit at the Court of International Trade,
+                        arguing IEEPA does not grant tariff authority — a power reserved for Congress.</div>
+                    </div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-dot green"></div>
+                    <div class="timeline-content">
+                      <div class="timeline-date">February 20, 2026</div>
+                      <div class="timeline-title">SCOTUS Rules IEEPA Tariffs Unlawful ✓</div>
+                      <div class="timeline-desc">The Supreme Court indicated that the IEEPA does not grant tariff
+                        authority, while decisions regarding potential tariff refunds remain with the lower courts.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-card " style="background:var(--bg-card-blue);margin-bottom:16px;">
+                <div class="section-heading">Which Tariffs May Qualify for a Refund?</div>
+                <div class="section-auto" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;">
+                  <div class="refund-status-card refundable">
+                    <div class="rs-header">✅ Potentially Refundable</div>
+                    <ul class="rs-list">
+                      <li>Reciprocal tariffs (9903.01.25, .43–.76)</li>
+                      <li>Baseline 10% universal tariff (9903.01.25)</li>
+                      <li>China-specific IEEPA (9903.02.02–.71)</li>
+                      <li>Early IEEPA fentanyl codes (9903.01.20 &amp; .24)</li>
+                    </ul>
+                  </div>
+                  <div class="refund-status-card not-refundable">
+                    <div class="rs-header">❌ Not Refundable</div>
+                    <ul class="rs-list">
+                      <li>Section 301 China tariffs (9903.88.xx)</li>
+                      <li>Section 232 steel &amp; aluminum (9903.80.xx)</li>
+                      <li>Base MFN / standard duties</li>
+                      <li>USMCA / Canada / Mexico goods</li>
+                      <li>Entries outside all filing windows</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="tip-box tip-orange" style="margin-bottom:0;">
+                  <span class="tip-icon">💡</span>
+                  <span><strong>Fentanyl-related tariffs</strong> (separate Executive Order) are pending CBP guidance —
+                    their
+                    refundability is not yet confirmed. The calculator flags these separately.</span>
+                </div>
+              </div>
+
+              <div class="panel-nav">
+                <button class="panel-nav-btn ghost" disabled style="opacity:0.3;cursor:default;">← Previous</button>
+                <button class="panel-nav-btn primary" onclick="showTab('eligibility')">Eligibility Checklist →</button>
+              </div>
+            </div>
+
+            <!-- ══ 02 ELIGIBILITY ══ -->
+            <div class="tab-panel" id="panel-eligibility">
+              <div class="panel-eyebrow"><span class="panel-num">02</span><span
+                  class="panel-eyebrow-text">Qualification</span></div>
+              <div class="panel-title">Eligibility <span class="go">Checklist</span></div>
+              <p class="panel-desc">Work through each criterion. You need to satisfy all of them to have a potentially recoverable refund claim. Click each item to mark it.</p>
+
+              <div class="section-card" style="margin-bottom:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                  <span style="font-size:13px;font-weight:600;color:var(--text-dark);">Eligibility Criteria</span>
+                  <span id="checklist-progress" style="font-size:12px;font-weight:600;color:var(--text-muted);background:var(--bg-subtle);padding:3px 10px;border-radius:20px;">0 / 6 checked</span>
+                </div>
+                <div class="checklist" id="eligibility-checklist">
+                  <div class="check-item">
+                    <div class="check-box" onclick="toggleCheck(this)"><span class="check-mark">✓</span></div>
+                    <div class="check-content">
+                      <div class="check-title">You were the Importer of Record (IOR)</div>
+                      <div class="check-desc">Refunds go to whoever paid the duty. If you purchased DDP from a foreign
+                        supplier, they may be the IOR — not you.</div>
+                    </div>
+                  </div>
+                  <div class="check-item">
+                    <div class="check-box" onclick="toggleCheck(this)"><span class="check-mark">✓</span></div>
+                    <div class="check-content">
+                      <div class="check-title">Goods entered between April 2, 2025 and February 20, 2026</div>
+                      <div class="check-desc">IEEPA tariffs first applied April 2, 2025; the SCOTUS ruling took effect February 20, 2026. Entries outside the April 2, 2025 – February 20, 2026 window have no IEEPA duty component to refund.</div>
+                    </div>
+                  </div>
+                  <div class="check-item">
+                    <div class="check-box" onclick="toggleCheck(this)"><span class="check-mark">✓</span></div>
+                    <div class="check-content">
+                      <div class="check-title">Entry contains a refundable Chapter 99 HTS code</div>
+                      <div class="check-desc">Your entry summary must include a 9903.xx.xx supplemental code in the
+                        refundable range. Run your ES-003 through the calculator to verify instantly.</div>
+                    </div>
+                  </div>
+                  <div class="check-item">
+                    <div class="check-box" onclick="toggleCheck(this)"><span class="check-mark">✓</span></div>
+                    <div class="check-content">
+                      <div class="check-title">Goods were not USMCA-origin (Canada or Mexico)</div>
+                      <div class="check-desc">USMCA-qualifying goods were exempt from IEEPA tariffs — if they didn't pay
+                        IEEPA duties, there's nothing to refund.</div>
+                    </div>
+                  </div>
+                  <div class="check-item">
+                    <div class="check-box" onclick="toggleCheck(this)"><span class="check-mark">✓</span></div>
+                    <div class="check-content">
+                      <div class="check-title">At least one entry is within an active filing window</div>
+                      <div class="check-desc">Either PSC (300 days from entry) or Protest (180 days from liquidation)
+                        must still be open. See the Deadlines section for details.</div>
+                    </div>
+                  </div>
+                  <div class="check-item">
+                    <div class="check-box" onclick="toggleCheck(this)"><span class="check-mark">✓</span></div>
+                    <div class="check-content">
+                      <div class="check-title">You have access to your entry summary data</div>
+                      <div class="check-desc">You'll need your ES-003 export from ACE or equivalent from your broker.
+                        See Section 04 for the step-by-step export guide.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tip-box tip-green" style="margin-top:20px;margin-bottom:0;">
+                  <span class="tip-icon">🧮</span>
+                  <span><strong>Not sure?</strong> Upload your ES-003 to the <a
+                      href="https://occams.ai/ieepa-tariff-refund-calculator/"
+                      style="color:#166534;font-weight:600;">Refund Calculator</a> — it checks every entry automatically
+                    and shows you exactly what qualifies.</span>
+                </div>
+              </div>
+
+              <div class="panel-nav">
+                <button class="panel-nav-btn" onclick="showTab('background')">← Legal Background</button>
+                <button class="panel-nav-btn primary" onclick="showTab('deadlines')">Critical Deadlines →</button>
+              </div>
+            </div>
+
+            <!-- ══ 03 DEADLINES ══ -->
+            <div class="tab-panel" id="panel-deadlines">
+              <div class="panel-eyebrow"><span class="panel-num">03</span><span
+                  class="panel-eyebrow-text">Time-Sensitive</span></div>
+              <div class="panel-title">Critical <span class="go">Deadlines</span></div>
+              <p class="panel-desc">Two separate legal windows exist for recovering IEEPA duties. Which applies to each
+                entry depends on whether CBP has liquidated it yet.</p>
+
+              <div class="tip-box tip-red" style="margin:0px 0px 16px 0px;">
+                <span class="tip-icon">⚠️</span>
+                <span><strong>CBP will not refund automatically.</strong> No automatic refund program has been
+                  announced. You must proactively file a PSC or protest. Every day of delay closes more entries
+                  permanently.</span>
+              </div>
+
+              <div class="section-card" style="margin-bottom:16px;">
+                <div class="deadline-strip" style="margin-top:0;">
+                  <div class="deadline-card psc">
+                    <div class="deadline-type">Route A — Post Summary Correction</div>
+                    <div class="deadline-title">Entry Not Yet Liquidated</div>
+                    <div class="deadline-desc">Electronic amendment through ACE. Fast, low-cost, no attorney required.
+                    </div>
+                    <div class="deadline-window">300 days from entry date</div>
+                  </div>
+                  <div class="deadline-card protest">
+                    <div class="deadline-type">Route B — Protest (19 U.S.C. §1514)</div>
+                    <div class="deadline-title">Entry Already Liquidated</div>
+                    <div class="deadline-desc">Formal Form 19 protest. Requires licensed broker or attorney.</div>
+                    <div class="deadline-window">180 days from liquidation — absolute bar</div>
+                  </div>
+                </div>
+
+                <div class="section-heading" style="margin-top:24px;font-size:15px;margin-bottom:12px;">How to Calculate
+                  Your Deadlines</div>
+
+                <div class="deadline-calc-box">
+                  <div class="dcb-title">For any entry — compute all three dates <span style="font-size:11px;font-weight:400;color:rgba(255,255,255,0.75);">(always use today's date as your reference — status changes daily)</span></div>
+                  <div class="dcb-grid">
+                    <div class="dcb-item blue">
+                      <div class="dcb-label">Est. Liquidation Date</div>
+                      <div class="dcb-formula">Entry Date + 314 days</div>
+                      <div class="dcb-note">Verify the actual date in ACE — CBP may vary</div>
+                    </div>
+                    <div class="dcb-item orange">
+                      <div class="dcb-label">PSC Deadline</div>
+                      <div class="dcb-formula">Entry Date + 300 days<br><span style="font-size:11px;opacity:0.8">AND ≥15
+                          days before liquidation</span></div>
+                      <div class="dcb-note">Whichever date comes first</div>
+                    </div>
+                    <div class="dcb-item red">
+                      <div class="dcb-label">Protest Deadline</div>
+                      <div class="dcb-formula">Liquidation Date + 180 days</div>
+                      <div class="dcb-note">Statutory absolute bar — zero exceptions</div>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+
+              <div class="panel-nav">
+                <button class="panel-nav-btn" onclick="showTab('eligibility')">← Eligibility Checklist</button>
+                <button class="panel-nav-btn primary" onclick="showTab('ace')">Pulling Your ES-003 →</button>
+              </div>
+            </div>
+
+            <!-- ══ 04 ACE EXPORT ══ -->
+            <div class="tab-panel" id="panel-ace">
+              <div class="panel-eyebrow"><span class="panel-num">04</span><span class="panel-eyebrow-text">Data
+                  Export</span></div>
+              <div class="panel-title">Pulling Your <span class="go">ES-003</span></div>
+              <p class="panel-desc">Step-by-step guide to exporting the right report from CBP's ACE Secure Data Portal.
+                Takes 5–10 minutes.</p>
+
+              <div class="section-card" style="margin-bottom:16px;">
+                <div class="section-auto"
+                  style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;">
+                  <div class="prereq-card">
+                    <div style="font-size:20px;margin-bottom:6px;">🔐</div>
+                    <div class="prereq-title">ACE Login</div>
+                    <div class="prereq-desc">CBP portal credentials. Ask your Trade Account Owner if you don't have access.</div>
+                  </div>
+                  <div class="prereq-card">
+                    <div style="font-size:20px;margin-bottom:6px;">📅</div>
+                    <div class="prereq-title">Date Range</div>
+                    <div class="prereq-desc">April 2025 to today — covers all IEEPA-period entries.</div>
+                  </div>
+                  <div class="prereq-card">
+                    <div style="font-size:20px;margin-bottom:6px;">🏢</div>
+                    <div class="prereq-title">IOR Number</div>
+                    <div class="prereq-desc">Your IRS/EIN as Importer of Record to filter your entries.</div>
+                  </div>
+                </div>
+
+                <div class="tip-box tip-orange" style="margin-bottom:20px;">
+                  <span class="tip-icon">💡</span>
+                  <span><strong>Using a broker?</strong> They can pull this in minutes — forward this guide and ask for
+                    ES-003 in CSV format, April 2025 to today.</span>
+                </div>
+
+                <div class="ace-steps">
+                  <div class="ace-step">
+                    <div class="ace-step-num">1</div>
+                    <div class="ace-step-body">
+                      <div class="ace-step-title">Log into ACE Secure Data Portal</div>
+                      <div class="ace-step-desc">Go to <code><a href="https://ace.cbp.gov/" target="_blank" style="color: var(--blue-dark);text-decoration: none;">ace.cbp.gov</a> </code>. Complete MFA. Confirm
+                        you're in the <strong>Importer</strong> view — your company name should appear in the top nav.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ace-step">
+                    <div class="ace-step-num">2</div>
+                    <div class="ace-step-body">
+                      <div class="ace-step-title">Navigate to Trade → Reports</div>
+                      <div class="ace-step-desc">Click <strong>Trade</strong> in the top nav → <strong>Reports</strong>
+                        → <strong>Standard Reports → Entry Summary</strong>.</div>
+                    </div>
+                  </div>
+                  <div class="ace-step">
+                    <div class="ace-step-num">3</div>
+                    <div class="ace-step-body">
+                      <div class="ace-step-title">Find and Open ES-003</div>
+                      <div class="ace-step-desc">Search <code>ES-003</code>. Select <strong>ES-003 — Entry
+                          Summary</strong> (not ES-001, which is header-only). Don't click Run yet.</div>
+                    </div>
+                  </div>
+                  <div class="ace-step">
+                    <div class="ace-step-num">4</div>
+                    <div class="ace-step-body">
+                      <div class="ace-step-title">Set Date Range: 04/01/2025 → Today</div>
+                      <div class="ace-step-desc">Entry Date From: <code>04/01/2025</code>. Entry Date To: today. Enter
+                        your IOR (IRS/EIN) in the Importer of Record field.</div>
+                    </div>
+                  </div>
+                  <div class="ace-step">
+                    <div class="ace-step-num">5</div>
+                    <div class="ace-step-body">
+                      <div class="ace-step-title">Confirm These 5 Required Columns</div>
+                      <div class="ace-step-desc">
+                        <code>Entry Summary Number</code> &nbsp;·&nbsp; <code>Entry Date</code> &nbsp;·&nbsp;
+                        <code>HTS Number - Full</code> &nbsp;·&nbsp; <code>Line Tariff Duty Amount</code> &nbsp;·&nbsp;
+                        <code>Line Tariff Goods Value Amount</code>
+                        <br><span style="color:var(--text-muted);font-size:12px;">Extra columns are fine. Missing ones
+                          cause errors.</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ace-step">
+                    <div class="ace-step-num">6</div>
+                    <div class="ace-step-body">
+                      <div class="ace-step-title">Run Report → Export as CSV</div>
+                      <div class="ace-step-desc">Click <strong>Run Report</strong> → <strong>Export → CSV</strong>. Save
+                        the file. <strong>Do not open in Excel first</strong> — it strips leading zeros from HTS codes.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ace-step" style="border-bottom:none;">
+                    <div class="ace-step-num" style="background:var(--grad-orange);">7</div>
+                    <div class="ace-step-body">
+                      <div class="ace-step-title">Upload to the Refund Calculator</div>
+                      <div class="ace-step-desc">Drag-and-drop your CSV onto the <a
+                          href="https://occams.ai/ieepa-tariff-refund-calculator/"
+                          style="color:var(--orange);font-weight:600;">calculator upload screen</a>. Your estimate
+                        appears in seconds. Data never leaves your browser.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-nav">
+                <button class="panel-nav-btn" onclick="showTab('deadlines')">← Critical Deadlines</button>
+                <button class="panel-nav-btn primary" onclick="showTab('routes')">Filing Routes →</button>
+              </div>
+            </div>
+
+            <!-- ══ 05 FILING ROUTES ══ -->
+            <div class="tab-panel" id="panel-routes">
+              <div class="panel-eyebrow"><span class="panel-num">05</span><span class="panel-eyebrow-text">Recovery
+                  Paths</span></div>
+              <div class="panel-title">Current Filing <span class="go">Routes</span></div>
+              <p class="panel-desc">Three mechanisms exist to recover IEEPA duties — which applies depends on your entry's liquidation status and how much time has passed. However, given the Supreme Court’s unprecedented decision invalidating the IEEPA tariffs, the route to any potential recovery may be non-standard and will depend on further government guidance and case developments.</p>
+
+              <div class="section-card" style="margin-bottom:16px;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--grad-blue);flex-shrink:0;">
+                  </div>
+                  <div class="section-heading" style="margin:0;">Route 1 — Post Summary Correction (PSC)</div>
+                  <span
+                    style="margin-left:auto;font-size:11px;font-weight:700;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;border-radius:6px;padding:3px 10px;">Fastest
+                    &amp; Cheapest</span>
+                </div>
+
+                <div class="section-auto"
+                  style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;">
+                  <div class="route-stat">
+                    <div class="route-stat-val" style="color:var(--blue-dark);">300 days</div>
+                    <div class="route-stat-label">From entry date</div>
+                  </div>
+                  <div class="route-stat">
+                    <div class="route-stat-val" style="color:#22C55E;">4–8 wks</div>
+                    <div class="route-stat-label">CBP processing</div>
+                  </div>
+                  <div class="route-stat">
+                    <div class="route-stat-val" style="color:var(--orange);">Low cost</div>
+                    <div class="route-stat-label">Broker fee only</div>
+                  </div>
+                </div>
+                <p style="font-size:13px;font-weight:300;color:var(--text-light);line-height:1.7;margin-bottom:14px;">An
+                  electronic amendment to the original entry removing the IEEPA HTS code, filed through ACE. CBP reviews
+                  and issues a refund via ACH. No attorney required — your existing broker can handle this.</p>
+                <div class="process-steps">
+                  <div class="ps-item">
+                    <div class="ps-icon blue">📋</div>
+                    <div class="ps-text"><strong>Identify qualifying entries</strong>Use the calculator to find all
+                      entries within the PSC window.</div>
+                  </div>
+                  <div class="ps-arrow">→</div>
+                  <div class="ps-item">
+                    <div class="ps-icon blue">🏢</div>
+                    <div class="ps-text"><strong>Engage broker</strong>Provide entry numbers, HTS codes, and duty
+                      amounts.</div>
+                  </div>
+                  <div class="ps-arrow">→</div>
+                  <div class="ps-item">
+                    <div class="ps-icon blue">💻</div>
+                    <div class="ps-text"><strong>Broker files in ACE</strong>Amended entry removes the IEEPA line.</div>
+                  </div>
+                  <div class="ps-arrow">→</div>
+                  <div class="ps-item">
+                    <div class="ps-icon blue">💰</div>
+                    <div class="ps-text"><strong>CBP refunds</strong>Typically 4–8 weeks.</div>
+                  </div>
+                </div>
+
+                <p style="font-size:13px;font-weight:300;color:var(--text-light);line-height:1.7;margin-bottom:14px;background: var(--bg-page);border: 1px solid var(--border);border-radius: 10px;padding: 14px;">Occams Advisory and our legal and customs brokerage partners can guide you through the process.</p>
+              </div>
+
+              <div class="section-card" style="margin-bottom:16px;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--grad-orange);flex-shrink:0;">
+                  </div>
+                  <div class="section-heading" style="margin:0;">Route 2 — Protest (19 U.S.C. §1514)</div>
+                  <span
+                    style="margin-left:auto;font-size:11px;font-weight:700;background:var(--bg-warm);color:var(--orange);border:1px solid #EF6A2440;border-radius:6px;padding:3px 10px;">Liquidated
+                    Entries</span>
+                </div>
+
+                <div class="section-auto"
+                  style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;">
+                  <div class="route-stat">
+                    <div class="route-stat-val" style="color:var(--orange);">180 days</div>
+                    <div class="route-stat-label">From liquidation — no extensions</div>
+                  </div>
+                  <div class="route-stat">
+                    <div class="route-stat-val" style="color:#22C55E;">3–6 mo</div>
+                    <div class="route-stat-label">CBP processing</div>
+                  </div>
+                  <div class="route-stat">
+                    <div class="route-stat-val" style="color:var(--orange);">Moderate</div>
+                    <div class="route-stat-label">Broker or attorney</div>
+                  </div>
+                </div>
+                <p style="font-size:13px;font-weight:300;color:var(--text-light);line-height:1.7;margin-bottom:14px;">
+                  Once CBP liquidates an entry, file Form 19 at the CBP port that handled the original entry. The
+                  180-day statutory deadline is absolute — no exceptions exist under any circumstances.</p>
+                <div class="tip-box tip-orange" style="margin-bottom:0;">
+                  <span class="tip-icon">⚠️</span>
+                  <span><strong>Verify the actual liquidation date in ACE</strong> — the 180-day clock runs from the
+                    real date, not an estimate. Missing it by one day extinguishes your claim permanently.</span>
+                </div>
+              </div>
+
+              <div class="section-card" style="background:#FEF2F2;border-color:#FECACA;margin-bottom:16px;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--red);flex-shrink:0;"></div>
+                  <div class="section-heading" style="margin:0;color:#991B1B;">Route 3 — CIT Litigation</div>
+                  <span
+                    style="margin-left:auto;font-size:11px;font-weight:700;background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;border-radius:6px;padding:3px 10px;">Last
+                    Resort</span>
+                </div>
+                <p style="font-size:13px;font-weight:300;color:#991B1B;line-height:1.7;margin-bottom:10px;">Only when
+                  both PSC and protest windows have closed. Requires filing at the U.S. Court of International Trade
+                  under 28 U.S.C. §1581. Trade attorney required. Litigation can be expensive, and the process may take
+                  several years to resolve. Any recovery is subject to final court decisions and procedural
+                  requirements.</p>
+                <div class="tip-box tip-red" style="margin-bottom:0;">
+                  <span class="tip-icon">⚖️</span>
+                  <span>Filing an imperfect PSC or protest immediately is almost always better than letting windows
+                    expire and ending up here.</span>
+                </div>
+              </div>
+
+              <div class="panel-nav">
+                <button class="panel-nav-btn" onclick="showTab('ace')">← Pulling Your ES-003</button>
+                <button class="panel-nav-btn primary" onclick="showTab('after')">After You File →</button>
+              </div>
+            </div>
+
+            <!-- ══ 06 BROKER ══ -->
+            <!-- <div class="tab-panel" id="panel-broker">
+              <div class="panel-eyebrow"><span class="panel-num">06</span><span class="panel-eyebrow-text">Professional
+                  Help</span></div>
+              <div class="panel-title">Working With a <span class="go">Broker</span></div>
+              <p class="panel-desc">Who you need, what to ask before engaging, and exactly what to hand over to get
+                filings moving fast.</p>
+
+              <div class="section-card" style="margin-bottom:16px;">
+                <div class="section-heading" style="margin-bottom:14px;">Broker vs. Attorney — Which Do You Need?</div>
+                <div class="section-auto" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+                  <div class="who-card">
+                    <div class="who-header blue">🏢 Customs Broker (CHB)</div>
+                    <div class="who-desc">Licensed professional who handles CBP filings. Can file both PSC amendments
+                      and Form 19 protests on your behalf.</div>
+                    <div class="who-when"><strong>Best for:</strong> PSC filings, standard protests, if you have an
+                      existing broker relationship</div>
+                    <div class="who-cost">~$50–$200 per entry or flat rate for bulk</div>
+                  </div>
+                  <div class="who-card">
+                    <div class="who-header orange">⚖️ Trade Attorney</div>
+                    <div class="who-desc">Customs and international trade lawyer. Handles complex protests, denied
+                      protest appeals, and CIT litigation.</div>
+                    <div class="who-when"><strong>Best for:</strong> Large refund amounts, denied protests, CIT
+                      litigation, complex classification disputes</div>
+                    <div class="who-cost">$300–$600/hr or 15–30% contingency</div>
+                  </div>
+                </div>
+
+                <div class="section-heading" style="font-size:15px;margin-bottom:12px;">5 Questions to Ask Before
+                  Engaging</div>
+                <div class="qa-list">
+                  <div class="qa-item">
+                    <div class="qa-q">Have you filed IEEPA-related PSCs or protests before?</div>
+                    <div class="qa-a">Experience with the specific IEEPA HTS codes and CSMS bulletins (#64649265,
+                      #64680374, #65829726) means fewer errors and faster processing.</div>
+                  </div>
+                  <div class="qa-item">
+                    <div class="qa-q">What is your fee structure — per entry, flat rate, or contingency?</div>
+                    <div class="qa-a">For small refunds, contingency (pay only on recovery) may be better. For large
+                      refunds, flat fee often works out cheaper. Get it in writing before any filing.</div>
+                  </div>
+                  <div class="qa-item">
+                    <div class="qa-q">Can you verify actual liquidation dates in ACE before filing?</div>
+                    <div class="qa-a">Critical. The 180-day protest clock runs from the real liquidation date. A broker
+                      with ACE access can pull exact dates — don't rely on estimates.</div>
+                  </div>
+                  <div class="qa-item">
+                    <div class="qa-q">What happens if CBP denies the protest?</div>
+                    <div class="qa-a">Denied protests can be escalated to Request for Further Review (RFR) and then CIT.
+                      Understand whether your broker handles this escalation path and at what cost.</div>
+                  </div>
+                  <div class="qa-item">
+                    <div class="qa-q">How many entries can you process per week?</div>
+                    <div class="qa-a">If dozens of entries are approaching deadlines simultaneously, confirm capacity
+                      before engaging. Volume throughput matters as much as expertise.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-card" style="background:var(--bg-card-blue);margin-bottom:16px;">
+                <div class="section-heading">What to Hand Over on Day One</div>
+                <div class="section-auto" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+                  <div class="provide-item">
+                    <span style="font-size:18px;">📄</span>
+                    <div>
+                      <div style="font-size:13px;font-weight:700;color:var(--text-dark);">ES-003 CSV export</div>
+                      <div style="font-size:12px;font-weight:300;color:var(--text-light);">Or the calculator output
+                        showing qualifying entries</div>
+                    </div>
+                  </div>
+                  <div class="provide-item">
+                    <span style="font-size:18px;">🔢</span>
+                    <div>
+                      <div style="font-size:13px;font-weight:700;color:var(--text-dark);">Entry summary numbers</div>
+                      <div style="font-size:12px;font-weight:300;color:var(--text-light);">All entries with IEEPA duty
+                        amounts — the calculator outputs these</div>
+                    </div>
+                  </div>
+                  <div class="provide-item">
+                    <span style="font-size:18px;">🏢</span>
+                    <div>
+                      <div style="font-size:13px;font-weight:700;color:var(--text-dark);">Power of Attorney</div>
+                      <div style="font-size:12px;font-weight:300;color:var(--text-light);">Signed by authorized officer
+                        authorizing broker to file on your behalf</div>
+                    </div>
+                  </div>
+                  <div class="provide-item">
+                    <span style="font-size:18px;">📬</span>
+                    <div>
+                      <div style="font-size:13px;font-weight:700;color:var(--text-dark);">ACH payment instructions</div>
+                      <div style="font-size:12px;font-weight:300;color:var(--text-light);">Bank account for CBP refund
+                        deposit — must match the IOR on record</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-nav">
+                <button class="panel-nav-btn" onclick="showTab('routes')">← Filing Routes</button>
+                <button class="panel-nav-btn primary" onclick="showTab('after')">After You File →</button>
+              </div>
+            </div> -->
+
+            <!-- ══ 07 AFTER FILING ══ -->
+            <div class="tab-panel" id="panel-after">
+              <div class="panel-eyebrow"><span class="panel-num">06</span><span class="panel-eyebrow-text">What to
+                  Expect</span></div>
+              <div class="panel-title">After You <span class="go">File</span></div>
+              <p class="panel-desc">Timelines for PSC and protest outcomes, and the most common reasons CBP denies
+                claims — so you can avoid them.</p>
+
+              <div class="section-card" style="margin-bottom:16px;">
+                <div class="section-heading" style="margin-bottom:16px;">PSC Timeline</div>
+                <div class="after-timeline">
+                  <div class="at-item">
+                    <div class="at-dot blue"></div>
+                    <div>
+                      <div class="at-when">Day 1</div>
+                      <div class="at-title">PSC Submitted in ACE</div>
+                      <div class="at-desc">Broker files the amended entry. You receive a PSC submission number — keep it
+                        for tracking.</div>
+                    </div>
+                  </div>
+                  <div class="at-item">
+                    <div class="at-dot blue"></div>
+                    <div>
+                      <div class="at-when">Days 1–5</div>
+                      <div class="at-title">Automated Validation</div>
+                      <div class="at-desc">ACE runs automated checks. Simple PSCs may be approved at this stage with no
+                        human review.</div>
+                    </div>
+                  </div>
+                  <div class="at-item">
+                    <div class="at-dot blue"></div>
+                    <div>
+                      <div class="at-when">Weeks 2–8</div>
+                      <div class="at-title">CBP Officer Review (if flagged)</div>
+                      <div class="at-desc">CBP may issue a CF-28 (Request for Information). Respond promptly — delays
+                        here extend your timeline.</div>
+                    </div>
+                  </div>
+                  <div class="at-item" style="padding-bottom:0;">
+                    <div class="at-dot green"></div>
+                    <div>
+                      <div class="at-when">Weeks 4–12</div>
+                      <div class="at-title">Refund Issued via ACH</div>
+                      <div class="at-desc">Given expected IEEPA filing volume, processing may be slower than normal.
+                        Track status in ACE.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="section-heading" style="margin-top:24px;margin-bottom:16px;">Protest Timeline</div>
+                <div class="after-timeline">
+                  <div class="at-item">
+                    <div class="at-dot orange"></div>
+                    <div>
+                      <div class="at-when">Day 1</div>
+                      <div class="at-title">Form 19 Filed at CBP Port</div>
+                      <div class="at-desc">Protest submitted. 180-day window preserved from this date. You receive a
+                        protest number.</div>
+                    </div>
+                  </div>
+                  <div class="at-item">
+                    <div class="at-dot orange"></div>
+                    <div>
+                      <div class="at-when">Months 1–6</div>
+                      <div class="at-title">CBP Review Period</div>
+                      <div class="at-desc">CBP has up to 2 years to decide, but straightforward IEEPA protests are
+                        expected to move faster given the clear SCOTUS ruling.</div>
+                    </div>
+                  </div>
+                  <div class="at-item" style="padding-bottom:0;">
+                    <div class="at-dot green"></div>
+                    <div>
+                      <div class="at-when">Decision</div>
+                      <div class="at-title">Allowed or Denied</div>
+                      <div class="at-desc">Allowed → refund via ACH. Denied → 180 days to file at CIT. A denial is not
+                        final — it starts the litigation track if the amount warrants it.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-card" style="margin-bottom:16px;">
+                <div class="section-heading">Top Reasons CBP Denies Claims</div>
+                <div class="deny-list" style="margin-top:8px;">
+                  <div class="deny-item"><span class="deny-tag">Timing</span>
+                    <div class="deny-text">Filed after the PSC or protest deadline — the most common and most
+                      preventable reason.</div>
+                  </div>
+                  <div class="deny-item"><span class="deny-tag">Wrong HTS</span>
+                    <div class="deny-text">HTS code cited is not in CBP's published refundable IEEPA code list.
+                      Cross-reference CSMS bulletins before filing.</div>
+                  </div>
+                  <div class="deny-item"><span class="deny-tag">Wrong IOR</span>
+                    <div class="deny-text">Filer is not the Importer of Record on the original entry. CBP only refunds
+                      the party that paid.</div>
+                  </div>
+                  <div class="deny-item"><span class="deny-tag">Amount Mismatch</span>
+                    <div class="deny-text">Claimed amount doesn't match CBP records. Verify against the original
+                      CBP-7501 form, not your internal records.</div>
+                  </div>
+                  <div class="deny-item"><span class="deny-tag">Already Liquidated</span>
+                    <div class="deny-text">PSC filed after CBP liquidated the entry. If this happens, a protest must be
+                      filed instead.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-nav">
+                <button class="panel-nav-btn" onclick="showTab('routes')">← Current Filing Routes</button>
+                <button class="panel-nav-btn primary" onclick="showTab('glossary')">Glossary →</button>
+              </div>
+            </div>
+
+            <!-- ══ 08 GLOSSARY ══ -->
+            <div class="tab-panel" id="panel-glossary">
+              <div class="panel-eyebrow"><span class="panel-num">07</span><span
+                  class="panel-eyebrow-text">Reference</span></div>
+              <div class="panel-title">Key Terms <span class="go">Explained</span></div>
+              <p class="panel-desc">Plain English definitions for the terminology you'll encounter throughout the refund
+                process.</p>
+
+              <div class="section-card" style="margin-bottom:16px;">
+                <div class="glossary-grid">
+                  <div class="gloss-item"><span class="gloss-term">ACE</span><span class="gloss-def">Automated
+                      Commercial Environment — CBP's web portal for all trade filings, reports, and duty
+                      payments.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">CBP</span><span class="gloss-def">U.S. Customs and
+                      Border Protection — the agency that collects duties and processes refund claims.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">CEE</span><span class="gloss-def">Center of
+                      Excellence and Expertise — CBP's processing centers that review PSCs and protests.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">CHB</span><span class="gloss-def">Customs House
+                      Broker — licensed professional who files CBP entries and amendments on your behalf.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">CIT</span><span class="gloss-def">Court of
+                      International Trade — federal court hearing trade lawsuits, including denied protest
+                      appeals.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">CSMS</span><span class="gloss-def">CBP System
+                      Messaging Service — official bulletins announcing HTS code lists and procedural guidance.</span>
+                  </div>
+                  <div class="gloss-item"><span class="gloss-term">ES-003</span><span class="gloss-def">Entry Summary
+                      Report (line-level) — the ACE report containing every import line item, HTS code, and duty
+                      amount.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">HTS Code</span><span class="gloss-def">Harmonized
+                      Tariff Schedule code — 10-digit number classifying goods for tariff purposes. IEEPA uses
+                      supplemental Chapter 99 codes.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">IEEPA</span><span class="gloss-def">International
+                      Emergency Economic Powers Act — the statute used to impose the tariffs now ruled unlawful by
+                      SCOTUS.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">IOR</span><span class="gloss-def">Importer of Record
+                      — the legal entity responsible for the entry. Only the IOR can receive a duty refund.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">Liquidation</span><span class="gloss-def">CBP's final
+                      accounting of duties on an entry. Typically ~314 days after entry date. Triggers the 180-day
+                      protest window.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">MFN Duty</span><span class="gloss-def">Most Favored
+                      Nation duty — the standard base tariff rate, unaffected by the SCOTUS ruling.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">POA</span><span class="gloss-def">Power of Attorney —
+                      authorizes a broker to file on your behalf. Must be signed by an authorized company
+                      officer.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">Protest</span><span class="gloss-def">Formal
+                      challenge to CBP's liquidation decision, filed on Form 19 within 180 days under 19 U.S.C.
+                      §1514.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">PSC</span><span class="gloss-def">Post Summary
+                      Correction — electronic amendment to an unliquidated entry filed through ACE. Fastest refund
+                      path.</span></div>
+                  <div class="gloss-item"><span class="gloss-term">TAO</span><span class="gloss-def">Trade Account Owner
+                      — primary ACE account administrator at your company, manages user access.</span></div>
+                </div>
+              </div>
+
+              <!-- Final CTA -->
+              <div class="guide-cta">
+                <div class="guide-cta-inner">
+                  <div
+                    style="font-size:12px;font-weight:600;opacity:0.7;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">
+                    Ready to Get Started?</div>
+                  <h2>Calculate Your Refund Estimate</h2>
+                  <p>Upload your ES-003 CSV and see your potential recovery broken down by entry and deadline status —
+                    free, instant, and completely private.</p>
+                  <div class="guide-cta-btns">
+                    <a href="https://occams.ai/ieepa-tariff-refund-calculator/" class="cta-btn-primary">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                      </svg>
+                      Open the Calculator
+                    </a>
+                    <a href="javascript:void(0)" class="cta-btn-secondary" onclick="openCalendly()">
+                      Talk to a Specialist
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-nav" style="border-top:none;padding-top:16px;">
+                <button class="panel-nav-btn" onclick="showTab('after')">← After You File</button>
+                <button class="panel-nav-btn ghost" disabled style="opacity:0.3;cursor:default;">Next →</button>
+              </div>
+            </div>
+
+          </div><!-- /guide-content -->
+        </div><!-- /guide-layout -->
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // HTS CODE GROUPS
+    const HTS_CODE_GROUPS = [
+      { test: h => normMatch(h, '990301', [25]) }, { test: h => normRange(h, '990301', 43, 62) },
+      { test: h => normMatch(h, '990301', [63]) }, { test: h => normRange(h, '990301', 64, 76) },
+      { test: h => normRange(h, '990302', 2, 71) }, { test: h => normMatch(h, '990301', [20, 24]) },
+      { test: h => normMatch(h, '990302', [1]) },
+    ];
+    const EXEMPT_RANGES = [{ prefix: '990301', lo: 26, hi: 34 }, { prefix: '990302', lo: 78, hi: 79 }];
+    function norm(r) { return r.toString().replace(/[\.\s\-]/g, ''); }
+    function normMatch(r, p, vals) { const n = norm(r); if (!n.startsWith(p)) return false; return vals.includes(parseInt(n.slice(p.length), 10)); }
+    function normRange(r, p, lo, hi) { const n = norm(r); if (!n.startsWith(p)) return false; const v = parseInt(n.slice(p.length), 10); return !isNaN(v) && v >= lo && v <= hi; }
+    function isCh99(r) { return norm(r).startsWith('9903'); }
+    function isExempt(r) { return EXEMPT_RANGES.some(x => normRange(r, x.prefix, x.lo, x.hi)); }
+    function isRefundable(r) { return !isExempt(r) && HTS_CODE_GROUPS.some(g => g.test(r)); }
+
+    // DEADLINE
+    const TODAY = new Date(), LIQUIDATION_DAYS = 314, PSC_CUTOFF_DAYS = 300, PROTEST_DAYS = 180;
+    function parseEntryDate(raw) {
+      if (!raw) return null;
+      var s = raw.trim();
+      var d;
+      // MM/DD/YYYY or MM-DD-YYYY (US standard — expected from ACE exports)
+      var us = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+      if (us) { d = new Date(parseInt(us[3]), parseInt(us[1]) - 1, parseInt(us[2])); return isNaN(d.getTime()) ? null : d; }
+      // YYYY/MM/DD or YYYY-MM-DD (ISO / legacy ACE)
+      var iso = s.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+      if (iso) { d = new Date(parseInt(iso[1]), parseInt(iso[2]) - 1, parseInt(iso[3])); return isNaN(d.getTime()) ? null : d; }
+      return null;
+    }
+
+    function daysDiff(d1, d2) { return Math.floor((d2 - d1) / 86400000); }
+    function getEntryStatus(rawDate) {
+      const d = parseEntryDate(rawDate); if (!d) return 'unknown';
+      const daysOld = daysDiff(d, TODAY);
+      const estLiq = new Date(d.getTime() + LIQUIDATION_DAYS * 86400000);
+      const daysToLiq = daysDiff(TODAY, estLiq);
+      if (daysToLiq > 0) return daysOld <= PSC_CUTOFF_DAYS ? 'psc' : 'psc_tight';
+      return -daysToLiq <= PROTEST_DAYS ? 'protest' : 'expired';
+    }
+
+    // CSV
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      const headers = splitLine(lines[0].replace(/^\uFEFF/, '')).map(h => h.replace(/^"|"$/g, '').trim());
+      return lines.slice(1).filter(l => l.trim()).map(l => { const cols = splitLine(l); const row = {}; headers.forEach((h, i) => row[h] = (cols[i] || '').replace(/^"|"$/g, '').trim()); return row; });
+    }
+    function splitLine(line) { const c = []; let cur = '', q = false; for (const ch of line) { if (ch === '"') q = !q; else if (ch === ',' && !q) { c.push(cur); cur = ''; } else cur += ch; } c.push(cur); return c; }
+    function money(s) { return parseFloat((s || '0').replace(/[",\s\$]/g, '')) || 0; }
+    function fmt(n) { const a = Math.abs(n); if (a >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M'; if (a >= 1e3) return '$' + (n / 1e3).toFixed(2) + 'K'; return '$' + n.toFixed(2); }
+    function fmtFull(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+    // CALCULATE
+    function calculate(rows) {
+      const entries = {}; const unknownCh99 = new Set(); let unknownDutyTotal = 0;
+      for (const row of rows) {
+        const num = (row['Entry Summary Number'] || row['Entry Number'] || '').trim(); if (!num) continue;
+        if (!entries[num]) entries[num] = { num, rawDate: row['Entry Date'] || '', lines: [] };
+        entries[num].lines.push(row);
+      }
+      let totVal = 0, totDuty = 0, totBase = 0, totRefundPSC = 0, totRefundProtest = 0, totRefundExpired = 0;
+      let countPSC = 0, countProtest = 0, countExpired = 0, countUnknown = 0;
+      const entryRes = [];
+      for (const [num, entry] of Object.entries(entries)) {
+        let eVal = 0, eDuty = 0, eIEEPA = 0, eBase = 0, hasR = false;
+        for (const row of entry.lines) {
+          const hts = (row['HTS Number - Full'] || row['HTS Number'] || '').trim();
+          const gv = money(row['Line Tariff Goods Value Amount']);
+          const da = money(row['Line Tariff Duty Amount']);
+          if (!isCh99(hts)) { eVal += gv; eBase += da; eDuty += da; }
+          else { eDuty += da; if (isExempt(hts)) { eBase += da; } else if (isRefundable(hts)) { eIEEPA += da; hasR = true; } else { eBase += da; if (da > 0) { unknownCh99.add(norm(hts)); unknownDutyTotal += da; } } }
+        }
+        const status = getEntryStatus(entry.rawDate);
+        const ed = parseEntryDate(entry.rawDate);
+        const estLiq = ed ? new Date(ed.getTime() + LIQUIDATION_DAYS * 86400000) : null;
+        totVal += eVal; totDuty += eDuty; totBase += eBase;
+        if (hasR) {
+          if (status === 'psc' || status === 'psc_tight') { totRefundPSC += eIEEPA; countPSC++; }
+          else if (status === 'protest') { totRefundProtest += eIEEPA; countProtest++; }
+          else if (status === 'expired') { totRefundExpired += eIEEPA; countExpired++; }
+          else { totRefundPSC += eIEEPA; countUnknown++; }
+        }
+        const fmtEd = ed ? (String(ed.getMonth()+1).padStart(2,'0')+'/'+String(ed.getDate()).padStart(2,'0')+'/'+ed.getFullYear()) : entry.rawDate;
+
+entryRes.push({ num, entryDate: fmtEd, estLiqDate: estLiq ? (String(estLiq.getMonth()+1).padStart(2,'0') + '/' + String(estLiq.getDate()).padStart(2,'0') + '/' + estLiq.getFullYear()) : '—', dutiesPaid: eDuty, ieepaDuty: eIEEPA, customsValue: eVal, status, recoverable: hasR && status !== 'expired' });
+      }
+      const totRefundable = totRefundPSC + totRefundProtest;
+      entryRes.sort((a, b) => b.ieepaDuty - a.ieepaDuty);
+      return { totVal, totDuty, totBase, totRefundable, totRefundPSC, totRefundProtest, totRefundExpired, countPSC, countProtest, countExpired, countUnknown, totalEntries: Object.keys(entries).length, totalRows: rows.length, entryRes, recoveryRate: totDuty > 0 ? (totRefundable / totDuty * 100) : 0, unknownCh99: [...unknownCh99], unknownDutyTotal };
+    }
+
+    // NAV
+    const ALL_SCREENS = ['upload-screen', 'loading-screen', 'results-screen', 'catalog-screen', 'guide-screen'];
+    const NAV_MAP = { upload: 'nav-upload', calc: 'nav-calc', catalog: 'nav-catalog', guide: 'nav-guide' };
+    let _calculationInProgress = false;
+    let _showResultsCalled = false; // true after showResults() has run (sample or upload)
+    function navTo(tab) {
+      ALL_SCREENS.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+      Object.values(NAV_MAP).forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('active'); });
+      window.scrollTo(0, 0);
+      if (tab === 'upload') {
+        _showResultsCalled = false; // reset so Calculator shows upload-screen next time
+        if (!_calculationInProgress) { const rs = document.getElementById('results-screen'); } //if (rs) rs.innerHTML = '';
+        const fi = document.getElementById('file-input'); if (fi) fi.value = '';
+        const em = document.getElementById('error-msg'); if (em) em.style.display = 'none';
+        document.getElementById('upload-screen').style.display = 'block';
+        document.getElementById('nav-upload').classList.add('active');
+      } else if (tab === 'calc') {
+        if (_showResultsCalled) {
+          document.getElementById('results-screen').style.display = 'block';
+        } else {
+          document.getElementById('upload-screen').style.display = 'block';
+        }
+        document.getElementById('nav-calc').classList.add('active');
+      } else if (tab === 'catalog') {
+        document.getElementById('catalog-screen').style.display = 'block';
+        document.getElementById('nav-catalog').classList.add('active');
+      } else if (tab === 'guide') {
+        document.getElementById('guide-screen').style.display = 'block';
+        document.getElementById('nav-guide').classList.add('active');
+      }
+    }
+
+    // FILE
+    function handleFile(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => { try { const rows = parseCSV(ev.target.result); if (!rows.length) throw new Error('No data rows'); showLoading(file.name, () => showResults(calculate(rows), file.name)); } catch (err) { showError('Could not parse file: ' + err.message); } };
+      r.readAsText(file);
+    }
+    function showError(msg) { _calculationInProgress = false; navTo('upload'); const el = document.getElementById('error-msg'); el.textContent = msg; el.style.display = 'block'; }
+
+    function showLoading(fn, cb) {
+      _calculationInProgress = true;
+      requestAnimationFrame(function () {
+        ALL_SCREENS.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+        document.getElementById('loading-screen').style.display = 'block';
+        Object.values(NAV_MAP).forEach(id => document.getElementById(id).classList.remove('active'));
+        document.getElementById('nav-calc').classList.add('active');
+        const steps = ['→ Parsing CSV entry summary data…', '→ Identifying Chapter 99 HTS codes…', '→ Filtering exemption codes (9903.01.26–.34)…', '→ Matching tariff-imposing codes…', '→ Applying PSC / protest deadline logic…', '✓ Analysis complete'];
+        const c = document.getElementById('loading-steps'); c.innerHTML = '';
+        steps.forEach((s, i) => { const el = document.createElement('div'); el.className = 'loading-step' + (i === steps.length - 1 ? ' done' : ''); el.textContent = s; el.style.animationDelay = (i * 260) + 'ms'; c.appendChild(el); });
+        setTimeout(function () { requestAnimationFrame(function () { cb(); }); }, steps.length * 260 + 300);
+      });
+    }
+
+    function showResults(R, fn) {
+      requestAnimationFrame(function () {
+        ALL_SCREENS.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+        document.getElementById('results-screen').style.display = 'block';
+        Object.values(NAV_MAP).forEach(id => document.getElementById(id).classList.remove('active'));
+        document.getElementById('nav-calc').classList.add('active');
+        requestAnimationFrame(function () {
+          const totalEligCount = R.countPSC + R.countProtest + R.countUnknown;
+          const calcDate = new Date().toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'});
+          document.getElementById('file-meta').innerHTML = `<span>📄 ${fn}</span><span>🗓 ${R.totalRows} rows · ${R.totalEntries} entries</span><span>✅ ${totalEligCount} within refund window</span>${R.countExpired > 0 ? `<span style="color:var(--red)">⚠️ ${R.countExpired} expired</span>` : ''}<span style="margin-left:auto;color:var(--text-muted);font-size:11px;">Calculated as of ${calcDate}</span>`;
+          document.getElementById('total-refund').textContent = fmt(R.totRefundable);
+          document.getElementById('recovery-rate').textContent = R.recoveryRate.toFixed(1) + '%';
+          document.getElementById('qualifying-note').innerHTML = `<strong>${totalEligCount}</strong> entries within an active refund window.${R.countExpired > 0 ? ' <strong>' + R.countExpired + ' entries</strong> excluded — protest deadline passed.' : ''}`;
+          document.getElementById('total-value').textContent = fmt(R.totVal);
+          document.getElementById('eligible-entries-sub').textContent = totalEligCount + ' within active window';
+          document.getElementById('total-duties').textContent = fmt(R.totDuty);
+          document.getElementById('non-refundable').textContent = fmt(R.totBase + R.totRefundExpired);
+          document.getElementById('non-refundable-sub').innerHTML = `<span style="color:var(--text-muted);font-size:11px;">Base / MFN duties: <strong>${fmt(R.totBase)}</strong></span><br><span style="color:var(--red);font-size:11px;">Expired window: <strong>${fmt(R.totRefundExpired)}</strong></span>`;
+
+          const allIEEPA = R.totRefundable + R.totRefundExpired; const maxV = Math.max(allIEEPA, R.totBase, 1);
+          const bars = [
+            { label: `PSC route (${R.countPSC} entries)`, val: R.totRefundPSC, bg: 'linear-gradient(90deg,#0C84BC,#1658A5)' },
+            { label: `Protest route (${R.countProtest} entries)`, val: R.totRefundProtest, bg: 'linear-gradient(90deg,#EF6A24,#F99D3C)' },
+            { label: `Expired window (${R.countExpired} entries)`, val: R.totRefundExpired, bg: '#D1D5DB' },
+            { label: 'Base / non-IEEPA duties', val: R.totBase, bg: '#E4E4E7' },
+          ].filter(b => b.val > 0);
+          document.getElementById('deadline-bars').innerHTML = bars.map(b => `<div class="bar-row"><div class="bar-lbl">${b.label}</div><div class="bar-track"><div class="bar-fill" data-pct="${b.val / maxV * 100}" style="width:0%;background:${b.bg}"><span class="bar-amt">${fmt(b.val)}</span></div></div></div>`).join('');
+          setTimeout(() => document.querySelectorAll('.bar-fill').forEach(b => { b.style.width = b.dataset.pct + '%'; if (parseFloat(b.dataset.pct) < 18) b.classList.add('bar-narrow'); }), 100);
+
+          const us = document.getElementById('unknown-codes-section');
+          us.innerHTML = R.unknownCh99.length ? `<div class="warn-card"><h4>⚠️ Unrecognized Chapter 99 Codes — ${fmtFull(R.unknownDutyTotal)} Excluded</h4><p>These codes appear in your data with non-zero duties but don't match any known IEEPA code. They may be Section 301 (9903.88.xx) or Section 232 (9903.80.xx) duties. A total of <strong>${fmtFull(R.unknownDutyTotal)}</strong> in duties from these codes has been excluded from your refund estimate.</p><div class="code-tags">${R.unknownCh99.map(c => `<span class="code-tag">${c}</span>`).join('')}</div></div>` : '';
+
+          function badge(s) {
+            if (s === 'psc') return `<span class="s-psc">● PSC Open</span>`;
+            if (s === 'psc_tight') return `<span class="s-protest">⚡ PSC Urgent</span>`;
+            if (s === 'protest') return `<span class="s-protest">● Protest Open</span>`;
+            if (s === 'expired') return `<span class="s-expired">✕ Expired</span>`;
+            return `<span class="s-unknown">? Date Unknown</span>`;
+          }
+          const sorted = [...R.entryRes.filter(e => e.ieepaDuty > 0)].sort((a, b) => (b.recoverable - a.recoverable) || (b.ieepaDuty - a.ieepaDuty));
+          const top10 = sorted.slice(0, 10);
+          const recoverableTotal = sorted.filter(e => e.recoverable).reduce((s, e) => s + e.ieepaDuty, 0);
+          document.getElementById('top-entries').innerHTML = top10.map(e => `<tr style="${e.status === 'expired' ? 'opacity:0.5' : ''}"><td><span class="td-entry">${e.num}</span></td><td class="td-normal">${e.entryDate || '—'}</td><td class="td-normal">${e.estLiqDate}</td><td><span class="${e.recoverable ? 'td-amount' : 'td-normal'}">${fmtFull(e.ieepaDuty)}</span></td><td>${badge(e.status)}</td></tr>`).join('');
+          document.getElementById('table-note').textContent = `Showing top 10 of ${sorted.length} entries with IEEPA duties · ${R.countExpired} excluded (expired window) · ${fmt(recoverableTotal)} recoverable total`;
+          _showResultsCalled = true;
+          _calculationInProgress = false;
+        });
+      });
+    }
+
+    // SAMPLE DATA
+    const SAMPLE = `Entry Summary Number,Entry Date,HTS Number - Full,Entry Summary Line Number,Tariff Ordinal Number,Line Tariff Goods Value Amount,Line Tariff Duty Amount
+BOS43371742,04/27/2025,8517120000,1,1,143048.21,14304.82
+BOS43371742,04/27/2025,99030269,1,2,0.00,14304.82
+BOS54080729,11/29/2025,9403200010,1,1,54618.47,1365.46
+BOS54080729,11/29/2025,99030870,1,2,0.00,13654.62
+BOS59187159,08/08/2025,8528710000,1,1,29247.14,0.00
+BOS59187159,08/08/2025,99030269,1,2,0.00,2924.71
+BOS59187159,08/08/2025,8414599040,2,1,148433.74,14843.37
+BOS59187159,08/08/2025,99030270,2,2,0.00,29686.75
+BOS59187159,08/08/2025,9403609060,3,1,83206.93,4160.35
+BOS59187159,08/08/2025,99030860,3,2,0.00,20801.73
+BOS60753959,01/04/2026,8507600020,1,1,1669.55,166.96
+BOS60753959,01/04/2026,99030860,1,2,0.00,417.39
+CHQ12475951,06/05/2025,6110201020,1,1,61258.90,4594.42
+CHQ12475951,06/05/2025,99030270,1,2,0.00,12251.78
+CHQ12475951,06/05/2025,8528710000,2,1,85001.43,4250.07
+CHQ12475951,06/05/2025,99030860,2,2,0.00,21250.36
+CHQ25485116,02/26/2025,8471300000,1,1,50366.70,1259.17
+CHQ25485116,02/26/2025,99030880,1,2,0.00,7555.00
+CHQ25485116,02/26/2025,8471300000,2,1,78228.09,7822.81
+CHQ25485116,02/26/2025,99030880,2,2,0.00,11734.21
+CHQ29218598,12/29/2025,7318159090,1,1,17177.05,1288.28
+CHQ29218598,12/29/2025,99030270,1,2,0.00,3435.41
+CHQ70030423,01/11/2026,8544421000,1,1,53374.96,5337.50
+CHQ70030423,01/11/2026,99030890,1,2,0.00,5337.50
+DET10544474,05/06/2025,8507600020,1,1,136937.86,6846.89
+DET10544474,05/06/2025,99030890,1,2,0.00,13693.79
+DET25252060,04/23/2025,8418210000,1,1,24417.31,1831.30
+DET25252060,04/23/2025,99030870,1,2,0.00,6104.33
+HOU19837382,08/22/2025,8414599040,1,1,139014.45,10426.08
+HOU19837382,08/22/2025,99030860,1,2,0.00,34753.61
+HOU35929743,05/05/2025,8483409090,1,1,4205.56,210.28
+HOU35929743,05/05/2025,99030890,1,2,0.00,420.56
+HOU78971517,03/03/2025,8450110000,1,1,98191.60,0.00
+HOU78971517,03/03/2025,99030269,1,2,0.00,9819.16
+JFK16044515,04/20/2025,8483409090,1,1,19553.11,977.66
+JFK16044515,04/20/2025,99030860,1,2,0.00,4888.28
+JFK54469128,09/08/2025,6203421020,1,1,139372.57,3484.31
+JFK54469128,09/08/2025,99030880,1,2,0.00,20905.89
+JFK89301033,08/31/2025,6203421020,1,1,14601.71,1095.13
+JFK89301033,08/31/2025,99030860,1,2,0.00,3650.43
+LAX11562877,11/19/2025,8544421000,1,1,11452.48,286.31
+LAX11562877,11/19/2025,99030870,1,2,0.00,2863.12
+LAX14196104,04/16/2025,9403609060,1,1,15823.03,1582.30
+LAX14196104,04/16/2025,99030269,1,2,0.00,1582.30
+LAX14196104,04/16/2025,3926909989,2,1,76050.62,0.00
+LAX14196104,04/16/2025,99030870,2,2,0.00,19012.65
+LAX24370267,11/03/2025,6302310010,1,1,19301.20,1447.59
+LAX24370267,11/03/2025,99030870,1,2,0.00,4825.30
+LAX74553246,10/01/2025,8507600020,1,1,38086.41,3808.64
+LAX74553246,10/01/2025,99030890,1,2,0.00,3808.64
+LAX82907705,07/14/2025,8483409090,1,1,91128.22,9112.82
+LAX82907705,07/14/2025,99030269,1,2,0.00,9112.82
+MIA13528969,12/02/2025,3926909989,1,1,1575.03,0.00
+MIA13528969,12/02/2025,99030270,1,2,0.00,315.01
+MIA19384833,07/15/2025,9403200010,1,1,40527.26,1013.18
+MIA19384833,07/15/2025,99030870,1,2,0.00,10131.82
+MIA19384833,07/15/2025,8517120000,2,1,67567.73,5067.58
+MIA19384833,07/15/2025,99030270,2,2,0.00,13513.55
+MIA19384833,07/15/2025,8473301000,3,1,87087.45,8708.75
+MIA19384833,07/15/2025,99030269,3,2,0.00,8708.75
+MIA19384833,07/15/2025,9403200010,4,1,130888.93,9816.67
+MIA19384833,07/15/2025,99030270,4,2,0.00,26177.79
+MIA19590740,10/19/2025,8507600020,1,1,24036.19,2403.62
+MIA19590740,10/19/2025,99030269,1,2,0.00,2403.62
+MIA45672817,12/30/2025,8479899890,1,1,21859.30,546.48
+MIA45672817,12/30/2025,99030270,1,2,0.00,4371.86
+MIA45672817,12/30/2025,8414599040,2,1,100512.18,2512.80
+MIA45672817,12/30/2025,99030870,2,2,0.00,25128.04
+MIA45672817,12/30/2025,9403200010,3,1,18423.05,1842.31
+MIA45672817,12/30/2025,99030270,3,2,0.00,3684.61
+MIA54379230,11/05/2025,8544421000,1,1,145980.81,10948.56
+MIA54379230,11/05/2025,99030269,1,2,0.00,14598.08
+MIA56741831,06/26/2025,8482102040,1,1,96401.52,7230.11
+MIA56741831,06/26/2025,99030880,1,2,0.00,14460.23
+MIA69604533,01/29/2026,8450110000,1,1,97381.29,9738.13
+MIA69604533,01/29/2026,99030880,1,2,0.00,14607.19
+MIA69604533,01/29/2026,8501520000,2,1,36298.12,907.45
+MIA69604533,01/29/2026,99030870,2,2,0.00,9074.53
+ORD32222525,06/09/2025,8482102040,1,1,43105.61,3232.92
+ORD32222525,06/09/2025,99030890,1,2,0.00,4310.56
+ORD37108957,09/10/2025,8517120000,1,1,1945.62,0.00
+ORD37108957,09/10/2025,99030880,1,2,0.00,291.84
+ORD76939795,10/26/2025,8479899890,1,1,18590.13,464.75
+ORD76939795,10/26/2025,99030269,1,2,0.00,1859.01
+ORD76939795,10/26/2025,6110201020,2,1,87298.17,4364.91
+ORD76939795,10/26/2025,99030269,2,2,0.00,8729.82
+ORD87616113,03/14/2025,8479899890,1,1,121299.33,12129.93
+ORD87616113,03/14/2025,99030269,1,2,0.00,12129.93
+ORD87616113,03/14/2025,8414599040,2,1,76058.65,3802.93
+ORD87616113,03/14/2025,99030890,2,2,0.00,7605.86
+SEA58551241,03/27/2025,9403200010,1,1,42057.05,2102.85
+SEA58551241,03/27/2025,99030270,1,2,0.00,8411.41
+SEA58551241,03/27/2025,8450110000,2,1,97002.37,7275.18
+SEA58551241,03/27/2025,99030860,2,2,0.00,24250.59
+SEA80383743,06/26/2025,8471300000,1,1,113941.70,2848.54
+SEA80383743,06/26/2025,99030880,1,2,0.00,17091.25
+SEA80383743,06/26/2025,8544421000,2,1,14365.50,0.00
+SEA80383743,06/26/2025,99030860,2,2,0.00,3591.38
+SEA87226065,05/31/2025,3926909989,1,1,4037.83,100.95
+SEA87226065,05/31/2025,99030861,1,2,0.00,1413.24`;
+
+
+    function loadSampleData() { const rows = parseCSV(SAMPLE); showLoading('ES003_IEEPA_Sample.csv', () => showResults(calculate(rows), 'ES003_IEEPA_Sample.csv')); }
+    function downloadSample() { const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(SAMPLE); a.download = 'ES003_IEEPA_Sample.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+
+    // DRAG & DROP — run after DOM is ready so drop-zone exists
+    function initDropZone() {
+      const dz = document.getElementById('drop-zone');
+      if (!dz) return;
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragging'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragging'));
+      dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragging'); const f = e.dataTransfer.files[0]; if (f && f.name.toLowerCase().endsWith('.csv')) handleFile({ target: { files: [f] } }); else showError('Please upload a CSV file.'); });
+    }
+
+    // Phone input: attach when DOM ready (modal is after this script)
+    function initPhoneFormat() {
+      var phoneEl = document.getElementById('f-phone');
+      if (!phoneEl) return;
+      function formatPhoneField() { applyPhoneFormat(phoneEl); }
+      phoneEl.addEventListener('input', formatPhoneField);
+      phoneEl.addEventListener('paste', function () { setTimeout(formatPhoneField, 0); });
+      phoneEl.addEventListener('blur', formatPhoneField);
+      // Only allow digits and navigation/editing keys
+      phoneEl.addEventListener('keydown', function (e) {
+        var key = e.key;
+        if (key === 'Backspace' || key === 'Delete' || key === 'Tab' || key === 'ArrowLeft' || key === 'ArrowRight' || key === 'Home' || key === 'End') return;
+        if (e.ctrlKey || e.metaKey) return;
+        if (!/\d/.test(key)) e.preventDefault();
+      });
+    }
+
+    // Full name: only letters and spaces on input
+    function initFullNameInput() {
+      var nameEl = document.getElementById('f-name');
+      if (!nameEl) return;
+      nameEl.addEventListener('input', function () {
+        var start = this.selectionStart;
+        this.value = sanitizeFullName(this.value);
+        this.setSelectionRange(Math.min(start, this.value.length), Math.min(start, this.value.length));
+      });
+      nameEl.addEventListener('paste', function () {
+        var el = this;
+        setTimeout(function () {
+          el.value = sanitizeFullName(el.value);
+        }, 0);
+      });
+      nameEl.addEventListener('keydown', function (e) {
+        var key = e.key;
+        if (key.length === 1 && !/^[a-zA-Z\s]$/.test(key) && !e.ctrlKey && !e.metaKey) e.preventDefault();
+      });
+    }
+
+    function initFormInputs() {
+      initPhoneFormat();
+      initFullNameInput();
+    }
+    function onDOMReady() {
+      initFormInputs();
+      initDropZone();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', onDOMReady);
+    } else {
+      onDOMReady();
+    }
+  </script>
+
+  <script>
+    // ── Tab switching ──────────────────────────────────────────────────────────
+    const TABS = ['background', 'eligibility', 'deadlines', 'ace', 'routes', 'broker', 'after', 'glossary'];
+
+    function showTab(id) {
+      // Update panels
+      TABS.forEach(t => {
+        const panel = document.getElementById('panel-' + t);
+        if (panel) panel.classList.toggle('active', t === id);
+      });
+      // Update sidebar buttons
+      document.querySelectorAll('.sidebar-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('onclick').includes("'" + id + "'"));
+      });
+      // Scroll content pane to top
+      const content = document.querySelector('.guide-content');
+      if (content) content.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Checklist toggle
+    function toggleCheck(box) {
+      box.classList.toggle('checked');
+      const cl = document.getElementById('eligibility-checklist');
+      if (cl) {
+        const total = cl.querySelectorAll('.check-box').length;
+        const checked = cl.querySelectorAll('.check-box.checked').length;
+        const prog = document.getElementById('checklist-progress');
+        if (prog) {
+          prog.textContent = checked + ' / ' + total + ' checked';
+          prog.style.color = checked === total ? 'var(--green)' : 'var(--text-muted)';
+          prog.style.background = checked === total ? 'var(--bg-green)' : 'var(--bg-subtle)';
+        }
+      }
+    }
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // Calculator tab active hi rahe
+      document.getElementById('nav-calc').classList.add('active');
+
+      // Default view = upload screen
+      document.getElementById('upload-screen').style.display = 'block';
+
+      // Results ko sirf hide karo (delete nahi)
+      const rs = document.getElementById('results-screen');
+      if (rs) rs.style.display = 'none';
+
+      // Baaki screens hide
+      ['loading-screen', 'catalog-screen', 'guide-screen'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+
+    });
+  </script>
+
+  <!-- ══════════ SIGNUP MODAL ══════════ -->
+  <div id="signup-modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+
+      <!-- HEADER -->
+      <div class="modal-header">
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+        <div class="modal-title">Claim Your Potential Refund</div>
+        <div class="modal-sub">Tell us about yourself to start your claim process — takes 30 seconds.</div>
+      </div>
+
+      <!-- FORM STATE -->
+      <div id="signup-form-wrap" class="modal-body">
+        <div id="signup-error" class="signup-error"></div>
+        <form id="signup-form" onsubmit="handleSignup(event)" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="f-name">Full Name <span style="color:var(--orange);">*</span></label>
+              <input class="form-input" id="f-name" type="text" placeholder="Jane Smith" autocomplete="name">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="f-company">Company Name <span style="color:var(--orange);">*</span></label>
+              <input class="form-input" id="f-company" type="text" placeholder="Acme Corp" autocomplete="organization">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="f-email">Email Address <span style="color:var(--orange);">*</span></label>
+              <input class="form-input" id="f-email" type="email" placeholder="jane@acme.com" autocomplete="email">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="f-phone">Phone Number <span style="color:var(--orange);">*</span></label>
+              <input class="form-input" id="f-phone" type="tel" placeholder="(555) 000-0000" autocomplete="tel"
+                maxlength="14" inputmode="numeric" title="Format: (xxx) xxx-xxxx">
+            </div>
+          </div>
+          <button type="submit" class="signup-btn" id="signup-btn">
+            Start Claim Process
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </form>
+        <p
+          style="font-size:11px;font-weight:300;color:var(--text-muted);text-align:center;margin-top:16px;line-height:1.6;">
+          Your information is kept confidential and will only be used to prepare for your consultation.</p>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div id="signup-success">
+        <div class="success-icon">✅</div>
+        <div class="success-title">You're all set!</div>
+        <p class="success-sub">Thanks for submitting your details. We'll be in touch at <strong id="success-email"></strong>. Go ahead and pick a time that works best for you below.</p>
+        <div class="success-divider">
+          <hr>
+          <span>Schedule Your Call</span>
+          <hr>
+        </div>
+        <div id="calendly-inline"></div>
+        <p style="font-size:11px;font-weight:400;color:var(--text-muted);text-align:center;margin-top:14px;line-height:1.6;">
+          Can't book right now? No problem — a specialist will reach out to you directly within 1 business day.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+
+</html>

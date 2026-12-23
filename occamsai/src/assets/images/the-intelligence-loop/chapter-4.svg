@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1984079792">
+<circle id="Ellipse 1" cx="20" cy="20" r="18.5" fill="url(#paint0_linear_671_319)" stroke="#FFC6A7" stroke-width="3"/>
+<g id="XMLID_455_">
+<path id="XMLID_457_" d="M13.9968 22.6228L20.0824 24.744L25.9113 22.9506L30 24.3758L20.1053 27.4201L9.93104 23.8737L13.9968 22.6228Z" fill="white"/>
+<path id="XMLID_462_" d="M13.9968 18.7081L20.0824 20.8293L25.9114 19.0359L30 20.4611L20.1053 23.5054L9.93104 19.959L13.9968 18.7081Z" fill="white"/>
+<path id="XMLID_468_" d="M20.1053 19.5908L9.93104 16.0443L19.8258 13L30 16.5465L20.1053 19.5908Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_671_319" x1="20" y1="0" x2="20" y2="40" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F36B21"/>
+<stop offset="1" stop-color="#FFB188"/>
+</linearGradient>
+</defs>
+</svg>

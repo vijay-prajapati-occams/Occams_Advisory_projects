@@ -1,0 +1,17 @@
+<svg width="506" height="1033" viewBox="0 0 506 1033" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_5306_477" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="39" width="505" height="911">
+<rect x="1.14062" y="39.1689" width="504" height="910" fill="#333333"/>
+</mask>
+<g mask="url(#mask0_5306_477)">
+<g filter="url(#filter0_f_5306_477)">
+<circle cx="341.25" cy="341.25" r="341.25" transform="matrix(-1 0 0 1 857.5 175)" stroke="#F37A39" stroke-opacity="0.1" stroke-width="150"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_5306_477" x="0" y="0" width="1032.5" height="1032.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur_5306_477"/>
+</filter>
+</defs>
+</svg>

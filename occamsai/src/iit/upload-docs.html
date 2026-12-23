@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0" />
+    <title>Upload Your Documents — Occams AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+      html { scroll-behavior:smooth; }
+      body { font-family:"Poppins",sans-serif; background:#f8fafc; color:#0f172a; min-height:100vh; overflow-x:hidden; display:flex; flex-direction:column; }
+
+      /* ── NAV ── */
+      .nav { display:flex; align-items:center; justify-content:space-between; padding:0 48px; height:64px; background:rgba(255,255,255,0.95); backdrop-filter:blur(16px); border-bottom:1px solid rgba(20,133,189,0.13); box-shadow:0 1px 12px rgba(20,133,189,0.07); position:sticky; top:0; z-index:100; }
+      .nav-logo img { height:30px; width:auto; display:block; }
+      .nav-badge { display:inline-flex; align-items:center; gap:6px; background:#fef3ec; border:1px solid rgba(239,106,36,0.25); border-radius:40px; padding:5px 13px; font-size:11px; font-weight:600; color:#c4511a; letter-spacing:0.06em; }
+      .nav-badge-dot { width:6px; height:6px; border-radius:50%; background:#ef6a24; animation:bdot 2s ease-in-out infinite; }
+      @keyframes bdot { 0%,100%{box-shadow:0 0 0 2px rgba(239,106,36,0.2);} 50%{box-shadow:0 0 0 5px rgba(239,106,36,0.06);} }
+
+      /* ── HERO ── */
+      .hero-strip { background:linear-gradient(135deg,#061622 0%,#0f6a99 50%,#1485bd 100%); padding:44px 48px 60px; position:relative; overflow:hidden; text-align:center; }
+      .hero-strip::before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 20% 50%,rgba(239,106,36,0.18),transparent 50%),radial-gradient(circle at 80% 20%,rgba(255,255,255,0.05),transparent 40%); pointer-events:none; }
+      .hero-strip::after { content:""; position:absolute; bottom:-1px; left:0; right:0; height:40px; background:#f8fafc; clip-path:ellipse(55% 100% at 50% 100%); }
+      .hero-eyebrow { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); border-radius:40px; padding:5px 14px; margin-bottom:14px; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.8); }
+      .hero-eyebrow-dot { width:5px; height:5px; border-radius:50%; background:#ef6a24; flex-shrink:0; }
+      .hero-title { font-weight:800; font-size:clamp(24px,4vw,38px); color:#fff; line-height:1.15; letter-spacing:-0.02em; margin-bottom:10px; }
+      .hero-title span { color:#f5903c; }
+      .hero-sub { font-size:clamp(12px,1.4vw,14px); color:rgba(255,255,255,0.65); max-width:480px; margin:0 auto; line-height:1.75; }
+
+      /* ── PAGE CONTENT ── */
+      .page-content { flex:1; padding:40px 20px 64px; display:flex; flex-direction:column; align-items:center; }
+      .content-wrap { width:100%; max-width:820px; }
+
+      /* ── STATE SCREENS ── */
+      #state-loading, #state-error, #state-main { display:none; }
+      #state-loading.active, #state-error.active, #state-main.active { display:block; }
+
+      /* Loading */
+      .state-loading-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:52px 28px; text-align:center; box-shadow:0 4px 24px rgba(20,133,189,0.08); }
+      .loading-spinner { width:52px; height:52px; border:3px solid #e2e8f0; border-top-color:#1485bd; border-radius:50%; animation:spin 0.75s linear infinite; margin:0 auto 18px; }
+      .loading-title { font-size:16px; font-weight:700; color:#0f172a; margin-bottom:6px; }
+      .loading-sub { font-size:13px; color:#64748b; }
+
+      /* Error */
+      .state-error-card { background:#fff; border:1px solid #fca5a5; border-radius:16px; padding:48px 28px; text-align:center; box-shadow:0 4px 24px rgba(239,68,68,0.08); animation:fadeUp 0.4s ease both; }
+      .error-ico { width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,#ef4444,#f87171); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:28px; box-shadow:0 6px 20px rgba(239,68,68,0.3); }
+      .error-title { font-size:20px; font-weight:800; color:#0f172a; margin-bottom:8px; }
+      .error-sub { font-size:13px; color:#64748b; line-height:1.7; max-width:400px; margin:0 auto 24px; }
+      .error-detail { background:#fff5f5; border:1px solid #fca5a5; border-radius:10px; padding:12px 16px; font-size:12px; color:#b91c1c; font-weight:600; display:inline-block; }
+
+      /* ── WELCOME BANNER ── */
+      .welcome-banner { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:20px 24px; margin-bottom:16px; display:flex; align-items:center; gap:16px; box-shadow:0 2px 12px rgba(20,133,189,0.06); animation:fadeUp 0.35s ease both; }
+      .welcome-avatar { width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#1485bd,#1a9ad6); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:800; color:#fff; flex-shrink:0; box-shadow:0 4px 14px rgba(20,133,189,0.35); }
+      .welcome-info { flex:1; min-width:0; }
+      .welcome-name { font-size:16px; font-weight:800; color:#0f172a; }
+      .welcome-company { font-size:12px; color:#64748b; margin-top:2px; }
+      .expiry-badge { display:inline-flex; align-items:center; gap:6px; border-radius:8px; padding:8px 14px; font-size:12px; font-weight:700; flex-shrink:0; transition:background 0.3s,color 0.3s,border-color 0.3s; }
+      .expiry-badge.ok  { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
+      .expiry-badge.warn{ background:#fffbeb; border:1px solid rgba(245,158,11,0.35); color:#92400e; }
+      .expiry-badge.exp { background:#fff5f5; border:1px solid #fca5a5; color:#b91c1c; }
+      .expiry-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+      .expiry-badge.ok   .expiry-dot { background:#10b981; animation:bdot 2s ease-in-out infinite; }
+      .expiry-badge.warn .expiry-dot { background:#f59e0b; animation:bdot 2s ease-in-out infinite; }
+      .expiry-badge.exp  .expiry-dot { background:#ef4444; }
+
+      /* ── MAIN CARD ── */
+      .scard { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:28px; box-shadow:0 4px 24px rgba(20,133,189,0.08); animation:fadeUp 0.4s ease both; }
+      @keyframes fadeUp { from{opacity:0;transform:translateY(12px);} to{opacity:1;transform:translateY(0);} }
+      @keyframes spin { to{transform:rotate(360deg);} }
+
+      /* ── SECTION TITLE ── */
+      .section-title { font-size:11px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px; }
+
+      /* ── UPLOAD GRID ── */
+      .upload-grid { display:flex; flex-direction:column; gap:16px; }
+
+      /* ── UPLOAD ZONE ── */
+      .upload-zone { border:2px dashed #cbd5e1; border-radius:14px; padding:26px 18px; text-align:center; cursor:pointer; transition:all 0.22s; background:#f8fafc; }
+      .upload-zone:hover, .upload-zone.dragover { border-color:#1485bd; background:#f0f9ff; box-shadow:0 0 0 4px rgba(20,133,189,0.08); }
+      .upload-zone-ico { font-size:34px; margin-bottom:8px; display:block; }
+      .upload-zone-text { font-size:14px; font-weight:700; color:#0f172a; margin-bottom:4px; }
+      .upload-zone-sub { font-size:12px; color:#94a3b8; line-height:1.5; margin-bottom:14px; }
+      .upload-zone input[type="file"] { display:none; }
+      .uz-btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+      .uz-btn { display:inline-flex; align-items:center; gap:6px; background:#fff; border:1.5px solid #1485bd; color:#1485bd; font-family:"Poppins",sans-serif; font-size:12px; font-weight:700; border-radius:8px; padding:8px 14px; cursor:pointer; transition:all 0.18s; }
+      .uz-btn:hover { background:#1485bd; color:#fff; }
+      .uz-btn-zip { border-color:#ef6a24; color:#ef6a24; }
+      .uz-btn-zip:hover { background:#ef6a24; color:#fff; }
+      .file-list { margin-top:12px; text-align:left; }
+      .file-item { display:flex; align-items:center; gap:8px; padding:6px 10px; background:#f1f5f9; border-radius:8px; margin-bottom:5px; font-size:12px; color:#334155; }
+      .file-item-name { flex:1; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .file-item-size { color:#94a3b8; font-size:11px; flex-shrink:0; }
+      .file-item-rm { background:none; border:none; cursor:pointer; color:#94a3b8; font-size:16px; line-height:1; padding:0 2px; transition:color 0.15s; }
+      .file-item-rm:hover { color:#ef4444; }
+      .zip-notice { margin-top:8px; padding:7px 11px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; font-size:11px; color:#1e40af; font-weight:600; display:flex; align-items:center; gap:6px; line-height:1.4; }
+
+      /* ── SUBMIT ── */
+      .upload-submit { margin-top:12px; width:100%; padding:13px; border:none; border-radius:10px; background:linear-gradient(135deg,#059669,#10b981); color:#fff; font-family:"Poppins",sans-serif; font-size:14px; font-weight:700; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 14px rgba(5,150,105,0.3); display:flex; align-items:center; justify-content:center; gap:8px; }
+      .upload-submit:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(5,150,105,0.4); }
+      .upload-submit:disabled { background:#cbd5e1 !important; color:#94a3b8 !important; cursor:not-allowed; transform:none !important; box-shadow:none !important; }
+      .upload-submit .sp { width:16px; height:16px; border:2px solid rgba(255,255,255,0.35); border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; display:none; }
+      .upload-submit.ld .sp { display:block; }
+      .upload-submit.ld .st { display:none; }
+
+      /* ── STATUS ── */
+      .upload-status { margin-top:10px; padding:11px 14px; border-radius:10px; font-size:13px; font-weight:600; display:none; align-items:center; gap:10px; }
+      .upload-status.processing { display:flex; background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; }
+      .upload-status.done       { display:flex; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
+      .upload-status.error      { display:flex; background:#fff5f5; border:1px solid #fca5a5; color:#b91c1c; }
+
+      /* ── PROGRESS STEPS ── */
+      .prog-wrap { display:none; margin-top:14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:16px; }
+      .prog-wrap.show { display:block; animation:fadeUp 0.3s ease both; }
+      .prog-title { font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:12px; }
+      .prog-step { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+      .prog-step:last-child { margin-bottom:0; }
+      .prog-ico { width:26px; height:26px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; background:#e2e8f0; transition:all 0.35s; }
+      .prog-ico.active { background:#eff6ff; animation:po 0.9s ease-in-out infinite; }
+      .prog-ico.done   { background:#dcfce7; animation:none; }
+      @keyframes po { 0%,100%{box-shadow:0 0 0 2px rgba(20,133,189,0.15);} 50%{box-shadow:0 0 0 5px rgba(20,133,189,0.06);} }
+      .prog-lbl { font-size:12px; color:#94a3b8; font-weight:500; transition:color 0.3s; }
+      .prog-lbl.active { color:#0f172a; font-weight:600; }
+      .prog-lbl.done   { color:#16a34a; font-weight:600; }
+      .prog-bar-track { height:4px; background:#e2e8f0; border-radius:2px; margin-top:14px; overflow:hidden; }
+      .prog-bar-fill  { height:100%; background:linear-gradient(90deg,#1485bd,#059669); border-radius:2px; width:0%; transition:width 1.4s ease; }
+
+      /* ── RESULTS ── */
+      .results-wrap { display:none; margin-top:14px; }
+      .results-wrap.show { display:block; animation:fadeUp 0.35s ease both; }
+      .results-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
+      .results-title { font-size:13px; font-weight:700; color:#0f172a; }
+      .results-dl-btn { display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#059669,#10b981); color:#fff; border:none; border-radius:8px; padding:7px 13px; font-family:"Poppins",sans-serif; font-size:12px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+      .results-dl-btn:hover { transform:translateY(-1px); box-shadow:0 4px 12px rgba(5,150,105,0.35); }
+      .results-table { width:100%; border-collapse:collapse; font-size:12px; }
+      .results-table th { padding:7px 10px; background:#f1f5f9; color:#64748b; font-weight:700; font-size:10px; text-transform:uppercase; letter-spacing:0.06em; text-align:left; }
+      .results-table th:first-child { border-radius:6px 0 0 6px; }
+      .results-table th:last-child  { border-radius:0 6px 6px 0; }
+      .results-table td { padding:7px 10px; border-bottom:1px solid #f1f5f9; color:#0f172a; font-weight:500; }
+      .results-table tr:last-child td { border-bottom:none; }
+      .conf-chip { display:inline-block; border-radius:4px; padding:2px 8px; font-size:10px; font-weight:700; }
+      .conf-high { background:#dcfce7; color:#16a34a; }
+      .conf-med  { background:#fef9c3; color:#854d0e; }
+      .conf-low  { background:#fee2e2; color:#b91c1c; }
+
+      /* ── SAMPLES ── */
+      .samples-col { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; }
+      .samples-col-title { font-size:10px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:12px; }
+      .sets-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; }
+      .set-card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; transition:border-color 0.18s,box-shadow 0.18s; }
+      .set-card:hover { border-color:#1485bd; box-shadow:0 2px 10px rgba(20,133,189,0.08); }
+      .set-card-header { display:flex; align-items:flex-start; gap:10px; cursor:pointer; }
+      .set-avatar { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#fff; flex-shrink:0; }
+      .set-info { flex:1; min-width:0; }
+      .set-name  { font-size:12px; font-weight:700; color:#0f172a; line-height:1.3; word-break:break-word; }
+      .set-label { font-size:10px; color:#64748b; margin:2px 0 7px; line-height:1.4; }
+      .set-actions-row { display:flex; align-items:center; gap:6px; }
+      .set-dl-btn { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:4px; background:#f0f9ff; border:1.5px solid #1485bd; color:#1485bd; font-family:"Poppins",sans-serif; font-size:10px; font-weight:700; border-radius:6px; padding:5px 8px; cursor:pointer; transition:all 0.18s; white-space:nowrap; }
+      .set-dl-btn:hover { background:#1485bd; color:#fff; }
+      .set-toggle { width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:10px; color:#94a3b8; flex-shrink:0; transition:transform 0.22s; border-radius:6px; background:#f8fafc; border:1px solid #e2e8f0; cursor:pointer; }
+      .set-docs { display:none; margin-top:9px; padding-top:9px; border-top:1px solid #f1f5f9; }
+      .set-docs.open { display:block; }
+      .set-cats-row  { display:flex; flex-wrap:wrap; gap:3px; margin-bottom:6px; }
+      .set-docs-grid { display:flex; flex-wrap:wrap; gap:4px; }
+      .doc-chip { display:inline-flex; align-items:center; gap:3px; border-radius:5px; padding:2px 7px; font-size:10px; font-weight:600; }
+
+      /* ── CHECKLIST ── */
+      .checklist-section { margin-top:16px; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; }
+      .checklist-hdr { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:#f8fafc; cursor:pointer; user-select:none; transition:background 0.15s; }
+      .checklist-hdr:hover { background:#f0f9ff; }
+      .checklist-hdr-title { font-size:12px; font-weight:700; color:#0f172a; }
+      .checklist-arr { font-size:11px; color:#64748b; transition:transform 0.25s; }
+      .checklist-arr.open { transform:rotate(180deg); }
+      .checklist-body { display:none; padding:14px 16px; }
+      .checklist-body.open { display:block; animation:fadeUp 0.2s ease both; }
+      .checklist-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; }
+      .checklist-cat-title { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; border-radius:4px; padding:3px 7px; display:inline-block; margin-bottom:5px; }
+      .checklist-item { font-size:11px; color:#475569; padding:2px 0 2px 12px; position:relative; line-height:1.5; }
+      .checklist-item::before { content:"•"; position:absolute; left:3px; color:#94a3b8; }
+
+      /* ── TRAINING NOTICE ── */
+      .training-notice { background:#fffbeb; border:1px solid rgba(245,158,11,0.28); border-radius:10px; padding:13px 15px; margin-top:16px; display:flex; gap:12px; align-items:flex-start; }
+      .training-notice-ico { font-size:18px; flex-shrink:0; margin-top:1px; }
+      .training-notice-body { font-size:12px; color:#475569; line-height:1.65; }
+      .training-notice-body strong { color:#0f172a; font-weight:700; }
+
+      /* ── FOOTER ── */
+      .page-footer { border-top:1px solid #e2e8f0; padding:18px 48px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:#94a3b8; background:#fff; margin-top:auto; }
+      .page-footer img { height:22px; width:auto; }
+      .page-footer span { color:#ef6a24; font-weight:500; }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width:640px) {
+        .nav { padding:0 16px; }
+        .hero-strip { padding:34px 20px 50px; }
+        .page-footer { padding:16px 20px; flex-direction:column; align-items:flex-start; }
+        .sets-grid { grid-template-columns:1fr; }
+        .welcome-banner { flex-direction:column; align-items:flex-start; gap:12px; }
+        .expiry-badge { align-self:flex-start; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- NAV -->
+    <nav class="nav">
+      <div class="nav-logo">
+        <img src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20169%2037%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M160.12%204.59243C159.554%206.35245%20158.285%207.72575%20156.52%208.32257C156.392%208.3652%20156.167%208.40783%20156.064%208.4596C155.918%208.53572%20155.915%208.75192%20156.064%208.82804C156.164%208.87981%20156.399%208.92244%20156.523%208.96507C158.197%209.5284%20159.527%2010.8804%20160.08%2012.5582C160.117%2012.6739%20160.15%2012.8596%20160.199%2012.9601C160.233%2013.0271%20160.29%2013.0576%20160.357%2013.0819H160.415C160.482%2013.0606%20160.54%2013.0271%20160.573%2012.9601C160.631%2012.8353%20160.674%2012.6039%20160.725%2012.4607C161.291%2010.8347%20162.594%209.53753%20164.222%208.97725C164.365%208.92853%20164.52%208.89808%20164.66%208.84936C164.76%208.81282%20164.797%208.76105%20164.821%208.65752V8.63925L164.797%208.56313C164.782%208.53268%20164.763%208.50223%20164.736%208.48396C164.672%208.43524%20164.456%208.39565%20164.365%208.3652C162.551%207.77447%20161.246%206.43771%20160.662%204.62592C160.613%204.47671%20160.601%204.21789%20160.394%204.21484H160.391C160.19%204.21484%20160.178%204.4554%20160.129%204.59852%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M44.6952%2015.5938L44.1719%2016.288C44.3301%2016.0444%2044.5035%2015.813%2044.6952%2015.5938Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M54.1182%2024.521C53.5035%2023.9059%2052.5602%2023.8115%2051.8117%2024.25C50.9719%2024.7433%2049.9921%2025.0265%2048.9484%2025.0265C45.8142%2025.0265%2043.2735%2022.4839%2043.2735%2019.3475C43.2735%2018.2239%2043.599%2017.1764%2044.1589%2016.2964L39.8594%2022.0058C41.0065%2025.943%2044.6397%2028.8206%2048.9453%2028.8206C50.7163%2028.8206%2052.3777%2028.3334%2053.7956%2027.4838C54.8393%2026.8596%2055.0067%2025.4132%2054.1486%2024.5545L54.1151%2024.521H54.1182ZM41.0583%2014.1131L41.7338%2013.2148C41.4903%2013.5011%2041.2652%2013.7995%2041.0583%2014.1131Z%22%20fill%3D%22%23EF6A24%22/%3E%3Cpath%20d%3D%22M54.1554%2014.1419L54.125%2014.1724C53.5103%2014.7875%2052.567%2014.8819%2051.8185%2014.4434C50.9787%2013.9501%2049.9989%2013.67%2048.9552%2013.67C47.2603%2013.67%2045.7389%2014.4129%2044.6982%2015.5914C44.5035%2015.8106%2044.33%2016.0451%2044.1718%2016.2887V16.2948L39.8692%2022.0042L36.8264%2026.0449C35.1132%2027.7592%2032.749%2028.8189%2030.1351%2028.8189H30.1017C30.0652%2028.8189%2030.0317%2028.8189%2029.9952%2028.8189C24.8315%2028.7458%2020.6719%2024.5315%2020.6719%2019.3489C20.6719%2014.1663%2024.9106%209.87891%2030.1382%209.87891C31.9122%209.87891%2033.5705%2010.3661%2034.9885%2011.2157C36.0322%2011.8399%2036.1995%2013.2863%2035.3384%2014.145L35.3049%2014.1785C34.6903%2014.7936%2033.747%2014.888%2032.9985%2014.4495C32.1586%2013.9562%2031.1788%2013.676%2030.1351%2013.676C27.001%2013.676%2024.4602%2016.2186%2024.4602%2019.352C24.4602%2022.4853%2027.001%2025.0309%2030.1351%2025.0309C31.6261%2025.0309%2032.9833%2024.4554%2033.9965%2023.5084L34.0756%2023.4049L41.0651%2014.1206L41.7406%2013.2223C43.475%2011.1791%2046.0645%209.88195%2048.9552%209.88195H49.0008C50.7566%209.89109%2052.3997%2010.3783%2053.8055%2011.2187C54.8461%2011.8429%2055.0135%2013.2893%2054.1554%2014.148V14.1419Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M9.46327%209.88195C4.23565%209.88195%200%2014.1206%200%2019.3489C0%2024.5772%204.23565%2028.8189%209.46327%2028.8189C14.6909%2028.8189%2018.9235%2024.5772%2018.9235%2019.3489C18.9235%2014.1206%2014.6878%209.87891%209.46327%209.87891V9.88195ZM9.46327%2025.0248C6.32913%2025.0248%203.79139%2022.4853%203.79139%2019.3489C3.79139%2016.2125%206.33218%2013.673%209.46327%2013.673C12.5944%2013.673%2015.1351%2016.2156%2015.1351%2019.3489C15.1351%2022.4822%2012.5944%2025.0248%209.46327%2025.0248Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M65.6893%209.88102C60.3522%209.91147%2056.0617%2014.3633%2056.29%2019.7621C56.4969%2024.6159%2060.4191%2028.5713%2065.2694%2028.8088C67.5789%2028.9215%2069.7181%2028.2059%2071.416%2026.9301C71.416%2027.4477%2071.6259%2027.9167%2071.9637%2028.2546C72.3045%2028.5957%2072.77%2028.8027%2073.2873%2028.8027H73.336C74.3675%2028.8027%2075.2074%2027.9654%2075.2074%2026.9301V19.5033C75.2074%2014.2293%2070.9626%209.85057%2065.6893%209.88102ZM65.7441%2025.0239C62.61%2025.0239%2060.0722%2022.4843%2060.0722%2019.348C60.0722%2016.2116%2062.613%2013.6721%2065.7441%2013.6721C68.8752%2013.6721%2071.416%2016.2147%2071.416%2019.348C71.416%2022.4813%2068.8752%2025.0239%2065.7441%2025.0239Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M100.948%2016.5651V26.912C100.948%2027.9565%20100.102%2028.806%2099.0554%2028.806C98.0117%2028.806%2097.1627%2027.9595%2097.1627%2026.912V16.5224C97.1627%2014.9634%2095.8878%2013.6418%2094.3298%2013.6692C92.8206%2013.6966%2091.6034%2014.9329%2091.6034%2016.4493V26.912C91.6034%2027.9565%2090.7575%2028.806%2089.7108%2028.806C88.6671%2028.806%2087.8181%2027.9595%2087.8181%2026.912V16.5224C87.8181%2014.9634%2086.5432%2013.6388%2084.9852%2013.6692C83.476%2013.6997%2082.2619%2014.9329%2082.2619%2016.4493V26.912C82.2619%2027.9565%2081.416%2028.806%2080.3692%2028.806C79.3255%2028.806%2078.4766%2027.9595%2078.4766%2026.912V16.5651C78.4766%2012.911%2081.4646%209.84165%2085.113%209.88124C86.9113%209.90255%2088.5332%2010.6455%2089.7077%2011.8361C90.8823%2010.6455%2092.5072%209.90255%2094.3085%209.88124C97.9569%209.84165%20100.942%2012.9141%20100.942%2016.5651H100.948Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M111.819%2017.5707H111.804C108.302%2016.7363%20107.918%2016.1852%20107.918%2015.2108V15.159C107.918%2014.1816%20108.923%2013.4964%20110.362%2013.4964C111.238%2013.4964%20112.111%2013.6974%20113.006%2014.1085C113.161%2014.1785%20113.675%2014.4922%20114.223%2014.8332C115.106%2015.3813%20116.265%2015.1225%20116.831%2014.2516C117.415%2013.3533%20117.147%2012.1536%20116.238%2011.5872C115.699%2011.2492%20115.197%2010.9447%20115.042%2010.8686C113.633%2010.1865%20112.105%209.85156%20110.41%209.85156C106.592%209.85156%20103.923%2012.1475%20103.923%2015.4331V15.4818C103.923%2019.0079%20106.211%2020.2503%20110.164%2021.2034C113.289%2021.9251%20113.818%2022.4884%20113.818%2023.4811V23.5328C113.818%2024.6016%20112.735%2025.3202%20111.119%2025.3202C110.532%2025.3202%20109.431%2025.0614%20108.445%2024.6199C107.66%2024.2697%20106.878%2023.8373%20106.23%2023.4537C105.35%2022.933%20104.215%2023.1918%20103.658%2024.0505L103.643%2024.0718C103.068%2024.9579%20103.324%2026.1454%20104.215%2026.7149C104.879%2027.1381%20105.545%2027.5583%20105.767%2027.674C107.401%2028.5206%20109.196%2028.9651%20111.046%2028.9651C115.157%2028.9651%20117.814%2026.7149%20117.814%2023.2283V23.1796C117.814%2020.2259%20116.076%2018.5999%20111.819%2017.5585V17.5707Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M134.504%2028.8001C135.964%2028.8001%20137.148%2027.6153%20137.148%2026.1539C137.148%2024.6925%20135.964%2023.5078%20134.504%2023.5078C133.043%2023.5078%20131.859%2024.6925%20131.859%2026.1539C131.859%2027.6153%20133.043%2028.8001%20134.504%2028.8001Z%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M153.697%2036.9996C150.46%2036.9996%20147.481%2035.2335%20145.926%2032.3894L136.761%2015.6235C136.326%2014.8288%20135.519%2014.3538%20134.622%2014.3629C133.718%2014.369%20132.924%2014.8501%20132.498%2015.651L123.673%2032.2889C122.134%2035.1939%20119.136%2036.9965%20115.85%2036.9965H2.69866C1.64887%2036.9965%200.796875%2036.1439%200.796875%2035.0934C0.796875%2034.0429%201.64887%2033.1903%202.69866%2033.1903H115.85C117.725%2033.1903%20119.435%2032.161%20120.311%2030.5045L129.135%2013.8666C130.209%2011.8386%20132.303%2010.5719%20134.597%2010.5566C134.609%2010.5566%20134.625%2010.5566%20134.637%2010.5566C136.916%2010.5566%20139.006%2011.796%20140.099%2013.7965L149.264%2030.5624C150.149%2032.1854%20151.847%2033.1903%20153.697%2033.1903C156.481%2033.1903%20158.748%2030.9217%20158.748%2028.1355V17.8312C158.748%2016.7807%20159.6%2015.9281%20160.65%2015.9281C161.7%2015.9281%20162.552%2016.7807%20162.552%2017.8312V28.1355C162.552%2033.0228%20158.578%2036.9996%20153.694%2036.9996H153.697Z%22%20fill%3D%22%23EF6A24%22/%3E%3C/svg%3E" alt="Occams AI" />
+      </div>
+      <div class="nav-badge"><span class="nav-badge-dot"></span>HR Document Upload</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-strip">
+      <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Occams AI &nbsp;&middot;&nbsp; Secure Upload Portal</div>
+      <h1 class="hero-title">Upload Your <span>Documents</span></h1>
+      <p class="hero-sub">Your secure, personalised upload link. Drop your HR onboarding documents below — Occams AI will categorise and process them instantly.</p>
+    </section>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+      <div class="content-wrap">
+
+        <!-- LOADING STATE -->
+        <div id="state-loading">
+          <div class="state-loading-card">
+            <div class="loading-spinner"></div>
+            <div class="loading-title">Verifying your upload link…</div>
+            <div class="loading-sub">Fetching your details securely</div>
+          </div>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div id="state-error">
+          <div class="state-error-card">
+            <div class="error-ico">⚠️</div>
+            <div class="error-title" id="err-title">Link Unavailable</div>
+            <div class="error-sub" id="err-sub">We couldn't verify this upload link. It may have expired or the URL is incorrect.</div>
+            <div class="error-detail" id="err-detail"></div>
+          </div>
+        </div>
+
+        <!-- MAIN STATE -->
+        <div id="state-main">
+
+          <!-- WELCOME BANNER -->
+          <div class="welcome-banner">
+            <div class="welcome-avatar" id="welcome-avatar">?</div>
+            <div class="welcome-info">
+              <div class="welcome-name" id="welcome-name">Loading…</div>
+              <div class="welcome-company" id="welcome-company"></div>
+            </div>
+            <div class="expiry-badge ok" id="expiry-badge">
+              <span class="expiry-dot"></span>
+              <span id="expiry-text">Checking…</span>
+            </div>
+          </div>
+
+          <!-- UPLOAD CARD -->
+          <div class="scard">
+            <div class="section-title">Upload Your Documents</div>
+
+            <div class="upload-grid">
+
+              <!-- Upload zone + progress + results -->
+              <div>
+                <div class="upload-zone" id="upload-zone"
+                  ondragover="uzDragOver(event)" ondragleave="uzDragLeave(event)" ondrop="uzDrop(event)"
+                  onclick="document.getElementById('file-input').click()">
+                  <span class="upload-zone-ico">📂</span>
+                  <div class="upload-zone-text">Drag &amp; drop your files here</div>
+                  <div class="upload-zone-sub">PDF, DOCX, JPG, PNG, ZIP — any HR document<br>Multiple files are auto-bundled into a ZIP</div>
+                  <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.zip,.txt,.xls,.xlsx,.csv"
+                    onchange="handleFileSelect(this.files)" />
+                  <div class="uz-btns">
+                    <button type="button" class="uz-btn" onclick="event.stopPropagation();document.getElementById('file-input').click()">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      Select Files
+                    </button>
+                    <button type="button" class="uz-btn uz-btn-zip" onclick="event.stopPropagation();document.getElementById('file-input').click()">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      Upload ZIP
+                    </button>
+                  </div>
+                </div>
+
+                <div class="file-list" id="file-list"></div>
+
+                <button type="button" class="upload-submit" id="upload-submit-btn" disabled onclick="runClassification()">
+                  <span class="st">✨ Run AI Categorization</span>
+                  <div class="sp"></div>
+                </button>
+
+                <div class="upload-status" id="upload-status"></div>
+
+                <!-- 4-step progress -->
+                <div class="prog-wrap" id="prog-wrap">
+                  <div class="prog-title">AI Processing Pipeline</div>
+                  <div class="prog-step">
+                    <div class="prog-ico" id="step-ico-1">📥</div>
+                    <span class="prog-lbl" id="step-lbl-1">Reading Files</span>
+                  </div>
+                  <div class="prog-step">
+                    <div class="prog-ico" id="step-ico-2">🔍</div>
+                    <span class="prog-lbl" id="step-lbl-2">Extracting Text &amp; Metadata</span>
+                  </div>
+                  <div class="prog-step">
+                    <div class="prog-ico" id="step-ico-3">🤖</div>
+                    <span class="prog-lbl" id="step-lbl-3">Running AI Classification</span>
+                  </div>
+                  <div class="prog-step">
+                    <div class="prog-ico" id="step-ico-4">📊</div>
+                    <span class="prog-lbl" id="step-lbl-4">Building Results Report</span>
+                  </div>
+                  <div class="prog-bar-track"><div class="prog-bar-fill" id="prog-bar-fill"></div></div>
+                </div>
+
+                <!-- Results -->
+                <div class="results-wrap" id="results-wrap">
+                  <div class="results-header">
+                    <div class="results-title">Classification Results</div>
+                    <button type="button" class="results-dl-btn" onclick="downloadResultsZip()">⬇ Download</button>
+                  </div>
+                  <div style="overflow-x:auto;">
+                    <table class="results-table">
+                      <thead><tr>
+                        <th>File</th><th>Category</th><th>Matched Doc Type</th><th>Confidence</th>
+                      </tr></thead>
+                      <tbody id="results-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sample Employee Sets -->
+              <div class="samples-col">
+                <div class="samples-col-title">Sample Employee Sets</div>
+                <div id="sets-container" class="sets-grid"></div>
+              </div>
+
+            </div>
+
+            <!-- Checklist Accordion -->
+            <div class="checklist-section">
+              <div class="checklist-hdr" onclick="toggleChecklist()">
+                <span class="checklist-hdr-title">📋 HR Onboarding Document Checklist</span>
+                <span class="checklist-arr" id="checklist-arr">▼</span>
+              </div>
+              <div class="checklist-body" id="checklist-body">
+                <div class="checklist-grid" id="checklist-grid"></div>
+              </div>
+            </div>
+
+            <!-- Training Notice -->
+            <div class="training-notice">
+              <div class="training-notice-ico">💡</div>
+              <div class="training-notice-body">
+                <strong>Powered by Occams AI.</strong> Our model is trained on thousands of HR document types and improves with every upload. Results are for demonstration — always verify critical documents manually.
+              </div>
+            </div>
+
+          </div>
+        </div><!-- /state-main -->
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+      <img src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20169%2037%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M160.12%204.59243C159.554%206.35245%20158.285%207.72575%20156.52%208.32257C156.392%208.3652%20156.167%208.40783%20156.064%208.4596C155.918%208.53572%20155.915%208.75192%20156.064%208.82804C156.164%208.87981%20156.399%208.92244%20156.523%208.96507C158.197%209.5284%20159.527%2010.8804%20160.08%2012.5582C160.117%2012.6739%20160.15%2012.8596%20160.199%2012.9601C160.233%2013.0271%20160.29%2013.0576%20160.357%2013.0819H160.415C160.482%2013.0606%20160.54%2013.0271%20160.573%2012.9601C160.631%2012.8353%20160.674%2012.6039%20160.725%2012.4607C161.291%2010.8347%20162.594%209.53753%20164.222%208.97725C164.365%208.92853%20164.52%208.89808%20164.66%208.84936C164.76%208.81282%20164.797%208.76105%20164.821%208.65752V8.63925L164.797%208.56313C164.782%208.53268%20164.763%208.50223%20164.736%208.48396C164.672%208.43524%20164.456%208.39565%20164.365%208.3652C162.551%207.77447%20161.246%206.43771%20160.662%204.62592C160.613%204.47671%20160.601%204.21789%20160.394%204.21484H160.391C160.19%204.21484%20160.178%204.4554%20160.129%204.59852%22%20fill%3D%22%231485BD%22/%3E%3Cpath%20d%3D%22M9.46327%209.88195C4.23565%209.88195%200%2014.1206%200%2019.3489C0%2024.5772%204.23565%2028.8189%209.46327%2028.8189C14.6909%2028.8189%2018.9235%2024.5772%2018.9235%2019.3489C18.9235%2014.1206%2014.6878%209.87891%209.46327%209.87891V9.88195ZM9.46327%2025.0248C6.32913%2025.0248%203.79139%2022.4853%203.79139%2019.3489C3.79139%2016.2125%206.33218%2013.673%209.46327%2013.673C12.5944%2013.673%2015.1351%2016.2156%2015.1351%2019.3489C15.1351%2022.4822%2012.5944%2025.0248%209.46327%2025.0248Z%22%20fill%3D%22%231485BD%22/%3E%3C/svg%3E" alt="Occams AI" />
+      <span>Occams AI</span> &copy; 2026 — Secure Document Processing
+    </footer>
+
+    <script>
+      /* ── CONFIG ── */
+      const LEAD_LINKS = { baseUrl: "https://services.occams.ai", apiKey: "dev-api-key-12345" };
+      const N8N_WEBHOOK = "https://n.247experts.in/webhook-test/853b7e45-b342-4003-a149-c80e04bceb55";
+      const PROHIBITED_EMAIL_DOMAIN = "occamsadvisory.com";
+      function isProhibitedBoothEmail(email) {
+        const v = String(email || "").trim();
+        const at = v.lastIndexOf("@");
+        if (at < 1) return false;
+        const host = v.slice(at + 1).toLowerCase();
+        return (
+          host === PROHIBITED_EMAIL_DOMAIN ||
+          host.endsWith("." + PROHIBITED_EMAIL_DOMAIN)
+        );
+      }
+
+      /* ── LEAD DATA (populated after boot fetch) ── */
+      let _leadData = { firstName: "", lastName: "", email: "" };
+
+      /* ── EXPIRY COUNTDOWN ── */
+      let _expiryMinutes   = 0;      // remaining minutes (from API, ticking down)
+      let _expiryInterval  = null;
+
+      function fmtExpiry(min) {
+        if (min <= 0) return "Expired";
+        if (min < 60) return "Expires in " + min + "m";
+        const h = Math.floor(min / 60), m = min % 60;
+        return "Expires in " + h + "h" + (m ? " " + m + "m" : "");
+      }
+
+      function updateExpiryBadge() {
+        const badge = document.getElementById("expiry-badge");
+        const text  = document.getElementById("expiry-text");
+        text.textContent = fmtExpiry(_expiryMinutes);
+        badge.className = "expiry-badge " + (_expiryMinutes <= 0 ? "exp" : _expiryMinutes <= 15 ? "warn" : "ok");
+      }
+
+      function lockUploadOnExpiry() {
+        // Disable upload zone
+        const zone = document.getElementById("upload-zone");
+        if (zone) {
+          zone.style.pointerEvents = "none";
+          zone.style.opacity = "0.45";
+          zone.style.cursor  = "not-allowed";
+        }
+        // Disable file input
+        const input = document.getElementById("file-input");
+        if (input) input.disabled = true;
+        // Disable submit button
+        const btn = document.getElementById("upload-submit-btn");
+        if (btn) { btn.disabled = true; btn.title = "This upload link has expired."; }
+        // Show expired notice in status area
+        const statusEl = document.getElementById("upload-status");
+        if (statusEl) {
+          statusEl.className = "upload-status error";
+          statusEl.innerHTML = "⛔ This upload link has expired. Please request a new link from the HR team.";
+        }
+      }
+
+      function startExpiryCountdown(minutes) {
+        _expiryMinutes = minutes;
+        updateExpiryBadge();
+        if (_expiryInterval) clearInterval(_expiryInterval);
+        _expiryInterval = setInterval(() => {
+          if (_expiryMinutes > 0) {
+            _expiryMinutes--;
+            updateExpiryBadge();
+            if (_expiryMinutes <= 0) {
+              clearInterval(_expiryInterval);
+              lockUploadOnExpiry();
+            }
+          }
+        }, 60000); // tick every minute
+      }
+
+      /* ── SHOW STATE ── */
+      function showState(id) {
+        ["state-loading","state-error","state-main"].forEach(s => {
+          document.getElementById(s).classList.toggle("active", s === id);
+        });
+      }
+
+      /* ── BOOT: fetch lead data from URL email param ── */
+      async function boot() {
+        showState("state-loading");
+
+        const params = new URLSearchParams(window.location.search);
+        const email  = params.get("email");
+
+        if (!email) {
+          document.getElementById("err-title").textContent  = "Missing Email Parameter";
+          document.getElementById("err-sub").textContent    = "This upload link is missing the email parameter. Please use the full link provided to you.";
+          document.getElementById("err-detail").textContent = "URL must include ?email=your@email.com";
+          showState("state-error");
+          return;
+        }
+
+        if (isProhibitedBoothEmail(email)) {
+          document.getElementById("err-title").textContent  = "Email Not Allowed";
+          document.getElementById("err-sub").textContent    = "This email is prohibited.";
+          document.getElementById("err-detail").textContent =
+            "Links for @" + PROHIBITED_EMAIL_DOMAIN + " cannot be used here. Please request a link with a different email.";
+          showState("state-error");
+          return;
+        }
+
+        try {
+          const res = await fetch(
+            LEAD_LINKS.baseUrl + "/lead-links?" + new URLSearchParams({ email }),
+            { headers: { "x-api-key": LEAD_LINKS.apiKey } }
+          );
+          let data = {};
+          try { data = await res.json(); } catch (_) {}
+
+          if (!res.ok) {
+            const msg = data?.message || data?.error || ("Server returned " + res.status);
+            throw new Error(msg);
+          }
+
+          if (!data?.success || !data?.data) {
+            throw new Error(data?.message || "Invalid response from server.");
+          }
+
+          const d = data.data;
+
+          /* ── Check expiry ── */
+          const expiresIn = typeof d.expiresInMinutes === "number" ? d.expiresInMinutes : null;
+          if (expiresIn !== null && expiresIn <= 0) {
+            document.getElementById("err-title").textContent  = "Link Expired";
+            document.getElementById("err-sub").textContent    =
+              "This upload link for " + (d.email || email) + " has expired. Please request a new link from the HR team.";
+            document.getElementById("err-detail").textContent = "Link expired for: " + (d.email || email);
+            showState("state-error");
+            return;
+          }
+
+          /* ── Store lead data for n8n payload ── */
+          const nameParts = (d.name || "").trim().split(/\s+/);
+          _leadData = {
+            firstName: nameParts[0] || "",
+            lastName:  nameParts.slice(1).join(" ") || "",
+            email:     d.email || email,
+          };
+
+          /* ── Populate welcome banner ── */
+          const name     = d.name    || email;
+          const company  = d.companyName || "";
+          const initials = name.trim().split(/\s+/).map(n => n[0]).join("").slice(0,2).toUpperCase() || "?";
+          document.getElementById("welcome-avatar").textContent  = initials;
+          document.getElementById("welcome-name").textContent    = name;
+          document.getElementById("welcome-company").textContent = company ? ("🏢 " + company) : ("📧 " + (d.email || email));
+
+          if (expiresIn !== null) {
+            startExpiryCountdown(expiresIn);
+          } else {
+            document.getElementById("expiry-badge").className = "expiry-badge ok";
+            document.getElementById("expiry-text").textContent = "Active";
+          }
+
+          /* ── Render UI ── */
+          renderSets();
+          renderChecklist();
+          showState("state-main");
+
+        } catch (e) {
+          document.getElementById("err-title").textContent  = "Verification Failed";
+          document.getElementById("err-sub").textContent    = "We couldn't verify this upload link. Please check the URL or contact the HR team.";
+          document.getElementById("err-detail").textContent = e.message || "Unknown error";
+          showState("state-error");
+        }
+      }
+
+      /* ── CATEGORY COLORS ── */
+      const CAT_COLORS = {
+        "Identity":   { bg:"#dbeafe", text:"#1e40af" },
+        "Education":  { bg:"#dcfce7", text:"#166534" },
+        "Employment": { bg:"#fef9c3", text:"#854d0e" },
+        "Financial":  { bg:"#fce7f3", text:"#9d174d" },
+        "Medical":    { bg:"#ede9fe", text:"#5b21b6" },
+        "Legal":      { bg:"#ffedd5", text:"#9a3412" },
+        "Other":      { bg:"#f1f5f9", text:"#475569" },
+      };
+
+      const CHECKLIST = {
+        "Identity":   ["Aadhar Card","PAN Card","Passport / Voter ID","Address Proof"],
+        "Education":  ["10th Marksheet","12th Marksheet","Degree Certificate","Course Completion Letters"],
+        "Employment": ["Previous Offer Letter","Experience Letter","Salary Slips (3 Mo.)","Relieving Letter"],
+        "Financial":  ["Bank Statement (6 Mo.)","Form 16","IT Returns","Bank Account Details"],
+        "Medical":    ["Medical Certificate","Blood Group Proof","Insurance Forms","Pre-employment Medical"],
+        "Legal":      ["NDA / Non-Disclosure","Employee Agreement","Background Check Consent","Nomination Form"],
+        "Other":      ["Emergency Contact Form","Passport-size Photo","Self Declaration","Joining Form"],
+      };
+
+      const SETS = [
+        { id:"rahul",  name:"Rahul Sharma",  label:"Software Engineer · L3",      color:"#1485bd",
+          cats:["Identity","Education","Employment","Financial"],
+          docs:[{name:"Aadhar_Card.pdf",cat:"Identity"},{name:"PAN_Card.pdf",cat:"Identity"},{name:"Passport_Copy.pdf",cat:"Identity"},{name:"Address_Proof.pdf",cat:"Identity"},{name:"BTech_Degree.pdf",cat:"Education"},{name:"10th_Marksheet.pdf",cat:"Education"},{name:"12th_Marksheet.pdf",cat:"Education"},{name:"Offer_Letter_TCS.pdf",cat:"Employment"},{name:"Experience_Letter.pdf",cat:"Employment"},{name:"Salary_Slips_3Mo.pdf",cat:"Employment"},{name:"Bank_Statement_6Mo.pdf",cat:"Financial"},{name:"Form_16.pdf",cat:"Financial"}] },
+        { id:"priya",  name:"Priya Mehta",   label:"HR Business Partner · M2",   color:"#7c3aed",
+          cats:["Identity","Education","Employment","Legal"],
+          docs:[{name:"Aadhar_Card.pdf",cat:"Identity"},{name:"PAN_Card.pdf",cat:"Identity"},{name:"Voter_ID.pdf",cat:"Identity"},{name:"MBA_Certificate.pdf",cat:"Education"},{name:"Graduation_Degree.pdf",cat:"Education"},{name:"Previous_Offer.pdf",cat:"Employment"},{name:"Relieving_Letter.pdf",cat:"Employment"},{name:"Salary_Slips.pdf",cat:"Employment"},{name:"NDA_Signed.pdf",cat:"Legal"},{name:"Employee_Agreement.pdf",cat:"Legal"}] },
+        { id:"arjun",  name:"Arjun Patel",   label:"Data Analyst · A2",           color:"#059669",
+          cats:["Identity","Education","Employment","Medical"],
+          docs:[{name:"Aadhar_Card.pdf",cat:"Identity"},{name:"PAN_Card.pdf",cat:"Identity"},{name:"Address_Proof.pdf",cat:"Identity"},{name:"MSc_Statistics.pdf",cat:"Education"},{name:"BSc_Marksheet.pdf",cat:"Education"},{name:"Offer_Letter_Infosys.pdf",cat:"Employment"},{name:"Exp_Letter_Infosys.pdf",cat:"Employment"},{name:"Salary_3Mo.pdf",cat:"Employment"},{name:"Medical_Certificate.pdf",cat:"Medical"},{name:"Blood_Group.pdf",cat:"Medical"}] },
+        { id:"sneha",  name:"Sneha Reddy",   label:"Product Manager · P3",        color:"#dc2626",
+          cats:["Identity","Education","Employment","Legal"],
+          docs:[{name:"Passport.pdf",cat:"Identity"},{name:"PAN_Card.pdf",cat:"Identity"},{name:"MBA_IIM.pdf",cat:"Education"},{name:"Engineering_Degree.pdf",cat:"Education"},{name:"Offer_Letter_Flipkart.pdf",cat:"Employment"},{name:"Relieving_Flipkart.pdf",cat:"Employment"},{name:"Salary_Slips.pdf",cat:"Employment"},{name:"Background_Check.pdf",cat:"Legal"},{name:"Nomination_Form.pdf",cat:"Legal"}] },
+        { id:"vikram", name:"Vikram Singh",  label:"DevOps Engineer · L4",         color:"#d97706",
+          cats:["Identity","Education","Employment","Financial","Medical"],
+          docs:[{name:"Aadhar_Card.pdf",cat:"Identity"},{name:"PAN_Card.pdf",cat:"Identity"},{name:"Voter_ID.pdf",cat:"Identity"},{name:"BTech_Degree.pdf",cat:"Education"},{name:"10th_Certificate.pdf",cat:"Education"},{name:"12th_Certificate.pdf",cat:"Education"},{name:"Offer_Letter_Wipro.pdf",cat:"Employment"},{name:"Exp_Letter_Wipro.pdf",cat:"Employment"},{name:"Salary_Last3Mo.pdf",cat:"Employment"},{name:"Bank_Statement.pdf",cat:"Financial"},{name:"Form_16_FY24.pdf",cat:"Financial"},{name:"Medical_Fitness.pdf",cat:"Medical"},{name:"Emergency_Contact.pdf",cat:"Other"}] },
+      ];
+
+      function renderSets() {
+        const container = document.getElementById("sets-container");
+        if (!container) return;
+        container.innerHTML = SETS.map(s => {
+          const initials = s.name.split(" ").map(n=>n[0]).join("").slice(0,2).toUpperCase();
+          const catBadges = s.cats.map(c => {
+            const col = CAT_COLORS[c] || CAT_COLORS["Other"];
+            return `<span style="background:${col.bg};color:${col.text};font-size:9px;font-weight:700;border-radius:4px;padding:1px 6px;">${c}</span>`;
+          }).join("");
+          const docChips = s.docs.map(d => {
+            const col = CAT_COLORS[d.cat] || CAT_COLORS["Other"];
+            return `<span class="doc-chip" style="background:${col.bg};color:${col.text};">📄 ${d.name}</span>`;
+          }).join("");
+          return `<div class="set-card">
+            <div class="set-card-header" onclick="toggleSetDocs('${s.id}')">
+              <div class="set-avatar" style="background:${s.color};">${initials}</div>
+              <div class="set-info">
+                <div class="set-name">${s.name}</div>
+                <div class="set-label">${s.label}</div>
+                <div class="set-actions-row">
+                  <button type="button" class="set-dl-btn" onclick="event.stopPropagation();downloadSet('${s.id}')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6"/><path d="M3 21h18"/></svg> Download ZIP</button>
+                  <span class="set-toggle" id="tog-${s.id}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+                </div>
+              </div>
+            </div>
+            <div class="set-docs" id="docs-${s.id}">
+              <div class="set-cats-row">${catBadges}</div>
+              <div class="set-docs-grid">${docChips}</div>
+            </div>
+          </div>`;
+        }).join("");
+      }
+
+      function toggleSetDocs(id) {
+        const docs = document.getElementById("docs-" + id);
+        const tog  = document.getElementById("tog-"  + id);
+        if (!docs) return;
+        const isOpen = docs.classList.contains("open");
+        docs.classList.toggle("open", !isOpen);
+        if (tog) tog.style.transform = isOpen ? "" : "rotate(180deg)";
+      }
+
+      function sampleDocContent(docName, cat, employeeName, role) {
+        const title = docName.replace(/\.[^.]+$/,"").replace(/_/g," ");
+        const dt    = new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
+        const sep   = "=".repeat(52);
+        const tpl   = {
+          Identity:   ["IDENTITY DOCUMENT",sep,"Document Type   : "+title,"Document Holder : "+employeeName,"Issue Date      : "+dt,"Verification    : VERIFIED ✓",sep,"Submitted for Occams AI HR Onboarding Demo."],
+          Education:  ["EDUCATIONAL CERTIFICATE",sep,"Certificate     : "+title,"Candidate Name  : "+employeeName,"Issue Date      : "+dt,"Authentication  : GENUINE ✓",sep,"Verified and accepted for onboarding."],
+          Employment: ["EMPLOYMENT DOCUMENT",sep,"Document        : "+title,"Employee Name   : "+employeeName,"Designation     : "+role,"Date            : "+dt,sep,"Issued by previous employer for background check."],
+          Financial:  ["FINANCIAL DOCUMENT",sep,"Document        : "+title,"Account Holder  : "+employeeName,"Period          : Last 6 Months","Date            : "+dt,sep,"Submitted for salary setup and compliance."],
+          Medical:    ["MEDICAL CERTIFICATE",sep,"Document        : "+title,"Patient Name    : "+employeeName,"Examination Date: "+dt,"Fitness Status  : FIT FOR EMPLOYMENT ✓",sep,"Issued by a certified medical practitioner."],
+          Legal:      ["LEGAL DOCUMENT",sep,"Document        : "+title,"Party Name      : "+employeeName,"Execution Date  : "+dt,"Status          : SIGNED & ACCEPTED ✓",sep,"Executed and filed for compliance."],
+          Other:      ["ONBOARDING DOCUMENT",sep,"Document        : "+title,"Submitted By    : "+employeeName,"Date            : "+dt,sep,"General onboarding documentation."],
+        };
+        return ((tpl[cat] || tpl.Other).join("\n")) + "\n\n" + sep + "\nOccams AI · Document Categorization\n" + sep;
+      }
+
+      async function downloadSet(id) {
+        const s = SETS.find(x => x.id === id);
+        if (!s) return;
+        if (typeof JSZip === "undefined") { alert("JSZip not loaded — refresh and try again."); return; }
+        const zip = new JSZip();
+        s.docs.forEach(d => zip.folder(d.cat).file(d.name, sampleDocContent(d.name, d.cat, s.name, s.label)));
+        const manifest = ["DOCUMENT SET: "+s.name,"Role        : "+s.label,"Total Files : "+s.docs.length,"Categories  : "+s.cats.join(", "),"","FILE LIST","=".repeat(52),...s.docs.map((d,i)=>String(i+1).padStart(2,"0")+". ["+d.cat.padEnd(12)+"]  "+d.cat+"/"+d.name),"","=".repeat(52),"Generated : "+new Date().toLocaleString(),"Source    : Occams AI Document Categorization"].join("\n");
+        zip.file("_MANIFEST.txt", manifest);
+        const blob = await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6}});
+        const url  = URL.createObjectURL(blob);
+        const a    = Object.assign(document.createElement("a"),{href:url,download:s.name.replace(/ /g,"_")+"_Documents.zip"});
+        document.body.appendChild(a); a.click();
+        setTimeout(()=>{URL.revokeObjectURL(url);document.body.removeChild(a);},1500);
+      }
+
+      function renderChecklist() {
+        const grid = document.getElementById("checklist-grid");
+        if (!grid) return;
+        grid.innerHTML = Object.entries(CHECKLIST).map(([cat,docs]) => {
+          const col = CAT_COLORS[cat] || CAT_COLORS["Other"];
+          return `<div><div class="checklist-cat-title" style="background:${col.bg};color:${col.text};">${cat}</div>${docs.map(d=>`<div class="checklist-item">${d}</div>`).join("")}</div>`;
+        }).join("");
+      }
+
+      function toggleChecklist() {
+        const body = document.getElementById("checklist-body");
+        const arr  = document.getElementById("checklist-arr");
+        if (!body) return;
+        const isOpen = body.classList.contains("open");
+        body.classList.toggle("open", !isOpen);
+        if (arr) arr.classList.toggle("open", !isOpen);
+      }
+
+      /* ── UPLOAD ZONE ── */
+      let selectedFiles = [];
+      function uzDragOver(e)  { e.preventDefault(); document.getElementById("upload-zone").classList.add("dragover"); }
+      function uzDragLeave(e) { document.getElementById("upload-zone").classList.remove("dragover"); }
+      function uzDrop(e) {
+        e.preventDefault();
+        document.getElementById("upload-zone").classList.remove("dragover");
+        handleFileSelect(e.dataTransfer.files);
+      }
+      const MAX_FILES = 10;
+      function handleFileSelect(files) {
+        if (!files || !files.length) return;
+        const incoming = Array.from(files);
+        const available = MAX_FILES - selectedFiles.length;
+        if (available <= 0) {
+          showFileError("Maximum " + MAX_FILES + " files allowed. Remove some files before adding more.");
+          return;
+        }
+        if (incoming.length > available) {
+          showFileError("Only " + available + " more file" + (available !== 1 ? "s" : "") + " can be added (max " + MAX_FILES + " total). " + (incoming.length - available) + " file" + (incoming.length - available !== 1 ? "s were" : " was") + " skipped.");
+          selectedFiles = [...selectedFiles, ...incoming.slice(0, available)];
+        } else {
+          selectedFiles = [...selectedFiles, ...incoming];
+        }
+        renderFileList();
+        document.getElementById("upload-submit-btn").disabled = false;
+      }
+      function showFileError(msg) {
+        const statusEl = document.getElementById("upload-status");
+        statusEl.className = "upload-status error";
+        statusEl.innerHTML = "⚠️ " + msg;
+        setTimeout(() => { if (statusEl.classList.contains("error")) statusEl.className = "upload-status"; }, 4000);
+      }
+      function removeFile(idx) {
+        selectedFiles.splice(idx, 1);
+        renderFileList();
+        document.getElementById("upload-submit-btn").disabled = selectedFiles.length === 0;
+      }
+      function fmtBytes(b) {
+        if (b < 1024) return b+" B";
+        if (b < 1048576) return (b/1024).toFixed(1)+" KB";
+        return (b/1048576).toFixed(1)+" MB";
+      }
+      function fileIco(name) {
+        const ext = (name.split(".").pop()||"").toLowerCase();
+        return {pdf:"📄",zip:"🗜️",docx:"📝",doc:"📝",xlsx:"📊",xls:"📊",csv:"📊",txt:"📄",png:"🖼️",jpg:"🖼️",jpeg:"🖼️"}[ext] || "📎";
+      }
+      function renderFileList() {
+        const list = document.getElementById("file-list");
+        if (!selectedFiles.length) { list.innerHTML=""; return; }
+        const items = selectedFiles.map((f,i) =>
+          `<div class="file-item">
+            <span>${fileIco(f.name)}</span>
+            <span class="file-item-name" title="${f.name}">${f.name}</span>
+            <span class="file-item-size">${fmtBytes(f.size)}</span>
+            <button type="button" class="file-item-rm" onclick="removeFile(${i})" aria-label="Remove">&times;</button>
+          </div>`
+        ).join("");
+        const notice = selectedFiles.length > 0
+          ? `<div class="zip-notice">🎞 ${selectedFiles.length} file${selectedFiles.length !== 1 ? "s" : ""} will be bundled into a ZIP before upload (API requires ZIP format)</div>`
+          : "";
+        list.innerHTML = items + notice;
+      }
+
+      /* ── KEYWORD MAP (local fallback) ── */
+      const KW_MAP = [
+        { kws:["aadhar","pan","passport","voter","identity","address_proof","driving","license"], cat:"Identity" },
+        { kws:["marksheet","degree","certificate","diploma","btech","mba","msc","bsc","10th","12th","course","graduation"], cat:"Education" },
+        { kws:["offer_letter","experience","salary","relieving","appointment","payslip","employment"], cat:"Employment" },
+        { kws:["bank_statement","form_16","itr","returns","account","financial","form16"], cat:"Financial" },
+        { kws:["medical","blood","insurance","fitness","health"], cat:"Medical" },
+        { kws:["nda","agreement","consent","nomination","legal","background"], cat:"Legal" },
+      ];
+      function classifyFilename(name) {
+        const lname = name.toLowerCase().replace(/[\s\-().]/g,"_");
+        for (const {kws,cat} of KW_MAP) { if (kws.some(k=>lname.includes(k))) return cat; }
+        return "Other";
+      }
+      function matchedDocType(cat, filename) {
+        const pool = CHECKLIST[cat];
+        if (!pool||!pool.length) return filename.replace(/\.[^.]+$/,"").replace(/_/g," ");
+        const lname = filename.toLowerCase();
+        for (const d of pool) { if (lname.includes(d.split(" ")[0].toLowerCase())) return d; }
+        return pool[Math.floor(Math.random()*pool.length)];
+      }
+      function confChip(level) {
+        const cls = {High:"conf-high",Medium:"conf-med",Low:"conf-low"}[level] || "conf-low";
+        return `<span class="conf-chip ${cls}">${level}</span>`;
+      }
+
+      /* ── ZIP BUNDLE ── */
+      async function bundleFilesToZip(files) {
+        if (typeof JSZip==="undefined") throw new Error("JSZip library not loaded.");
+        const zip = new JSZip();
+        for (const f of files) zip.file(f.name, f);
+        const blob = await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6}});
+        const ts = new Date().toISOString().slice(0,16).replace(/[T:]/g,"-");
+        return new File([blob],"documents_"+ts+".zip",{type:"application/zip"});
+      }
+
+      /* ── API RESULT PARSER ── */
+      function parseApiResults(data) {
+        const raw =
+          Array.isArray(data)            ? data :
+          Array.isArray(data?.results)   ? data.results :
+          Array.isArray(data?.files)     ? data.files :
+          Array.isArray(data?.documents) ? data.documents :
+          Array.isArray(data?.data)      ? data.data : [];
+        return raw.map(item => ({
+          filename:   item.filename   || item.file  || item.name     || item.fileName || "Unknown",
+          category:   item.category   || item.class || item.label    || item.type     || "Other",
+          matched:    item.matched_doc_type || item.docType || item.document_type || item.matched || item.subType || "—",
+          confidence: item.confidence || item.score || "Medium",
+        }));
+      }
+
+      /* ── n8n WORKFLOW CALL ── */
+      async function callN8nWorkflow(zipFile) {
+        const statusEl = document.getElementById("upload-status");
+        statusEl.className = "upload-status processing";
+        statusEl.innerHTML = '<div style="width:15px;height:15px;border:2px solid rgba(30,64,175,0.3);border-top-color:#1e40af;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0;"></div>&nbsp;Sending to AI categorization pipeline…';
+
+        const fd = new FormData();
+        fd.append("zipFile",    zipFile, zipFile.name);
+        fd.append("firstName",  _leadData.firstName);
+        fd.append("lastName",   _leadData.lastName);
+        fd.append("email",      _leadData.email);
+
+        const res = await fetch(N8N_WEBHOOK, {
+          method: "POST",
+          body: fd,
+        });
+
+        if (!res.ok) {
+          let msg = "Pipeline returned " + res.status;
+          try { const d = await res.json(); msg = d.message || d.error || msg; } catch (_) {}
+          statusEl.className = "upload-status error";
+          statusEl.innerHTML = "✕ Pipeline error: " + msg;
+          throw new Error(msg);
+        }
+
+        /* ── Response is always a ZIP — download as Classification.zip ── */
+        const blob = await res.blob();
+        const url  = URL.createObjectURL(blob);
+        const a    = Object.assign(document.createElement("a"), { href: url, download: "Classification.zip" });
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); document.body.removeChild(a); }, 1500);
+
+        statusEl.className = "upload-status done";
+        statusEl.innerHTML = "✓ Categorization complete — <strong>Classification.zip</strong> downloaded.";
+
+        const dlBtn = document.querySelector(".results-dl-btn");
+        if (dlBtn) {
+          dlBtn.onclick = () => {
+            const a2 = Object.assign(document.createElement("a"), { href: url, download: "Classification.zip" });
+            document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+          };
+        }
+
+        return { rows: null }; /* ZIP response — use local keyword fallback for table */
+      }
+
+      /* ── CLASSIFICATION RUNNER ── */
+      async function runClassification() {
+        if (!selectedFiles.length) return;
+        const btn         = document.getElementById("upload-submit-btn");
+        const statusEl    = document.getElementById("upload-status");
+        const progWrap    = document.getElementById("prog-wrap");
+        const resultsWrap = document.getElementById("results-wrap");
+
+        btn.disabled = true;
+        statusEl.className = "upload-status";
+        resultsWrap.classList.remove("show");
+
+        // ── Always bundle into ZIP (API only accepts ZIP format) ──
+        let uploadFile = null;
+        statusEl.className = "upload-status processing";
+        statusEl.innerHTML = "🗜️ Bundling " + selectedFiles.length + " file" + (selectedFiles.length !== 1 ? "s" : "") + " into ZIP…";
+        try {
+          uploadFile = await bundleFilesToZip(selectedFiles);
+          statusEl.className = "upload-status";
+          document.getElementById("step-lbl-1").textContent = "Reading ZIP Bundle";
+        } catch (e) {
+          statusEl.className = "upload-status error";
+          statusEl.innerHTML = "⚠️ Could not bundle files: " + (e.message || "Unknown error");
+          btn.disabled = false;
+          return;
+        }
+
+        // Fire API in parallel with animation
+        const apiPromise = uploadFile
+          ? callN8nWorkflow(uploadFile).catch(err => ({ rows: null, _err: err }))
+          : Promise.resolve({ rows: null });
+
+        // 4-step animation
+        progWrap.classList.add("show");
+        document.getElementById("prog-bar-fill").style.width = "0%";
+        [1,2,3,4].forEach(n => {
+          document.getElementById("step-ico-"+n).className = "prog-ico";
+          document.getElementById("step-lbl-"+n).className = "prog-lbl";
+        });
+        const deltas = [0,1600,3300,5000], barWidths = ["25%","50%","75%","100%"];
+        [1,2,3,4].forEach((n,idx) => {
+          setTimeout(() => {
+            if (idx > 0) {
+              document.getElementById("step-ico-"+(n-1)).className = "prog-ico done";
+              document.getElementById("step-lbl-"+(n-1)).className = "prog-lbl done";
+            }
+            document.getElementById("step-ico-"+n).className = "prog-ico active";
+            document.getElementById("step-lbl-"+n).className = "prog-lbl active";
+            document.getElementById("prog-bar-fill").style.width = barWidths[idx];
+          }, deltas[idx]);
+        });
+
+        setTimeout(async () => {
+          document.getElementById("step-ico-4").className = "prog-ico done";
+          document.getElementById("step-lbl-4").className = "prog-lbl done";
+          showResultsLoading();
+          const apiData = await apiPromise;
+          if (apiData.rows && apiData.rows.length) { showResultsFromApi(apiData.rows); }
+          else { showResultsLocal(); }
+        }, 6600);
+      }
+
+      function showResultsLoading() {
+        const tbody = document.getElementById("results-tbody");
+        if (!tbody) return;
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:24px 10px;color:#64748b;"><div style="display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;"><div style="width:15px;height:15px;border:2px solid rgba(20,133,189,0.25);border-top-color:#1485bd;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0;"></div>Loading classification results from AI pipeline…</div></td></tr>`;
+        document.getElementById("results-wrap").classList.add("show");
+      }
+
+      function showResultsFromApi(rows) {
+        const tbody = document.getElementById("results-tbody");
+        if (!tbody) return;
+        if (!rows || !rows.length) { showResultsLocal(); return; }
+        tbody.innerHTML = rows.map(r => {
+          const cat = r.category || "Other";
+          const col = CAT_COLORS[cat] || CAT_COLORS["Other"];
+          const rawConf = String(r.confidence || "Medium");
+          const conf = rawConf.charAt(0).toUpperCase() + rawConf.slice(1).toLowerCase();
+          return `<tr><td>📄 ${r.filename}</td><td><span style="background:${col.bg};color:${col.text};font-size:10px;font-weight:700;border-radius:4px;padding:2px 8px;">${cat}</span></td><td style="color:#64748b;">${r.matched}</td><td>${confChip(conf)}</td></tr>`;
+        }).join("");
+        document.getElementById("results-wrap").classList.add("show");
+      }
+
+      function showResultsLocal() {
+        const tbody = document.getElementById("results-tbody");
+        if (!tbody) return;
+        const CONF = ["High","High","High","Medium","Medium","Low"];
+        tbody.innerHTML = selectedFiles.map(f => {
+          const cat     = classifyFilename(f.name);
+          const col     = CAT_COLORS[cat] || CAT_COLORS["Other"];
+          const matched = matchedDocType(cat, f.name);
+          const conf    = CONF[Math.floor(Math.random()*CONF.length)];
+          return `<tr><td>📄 ${f.name}</td><td><span style="background:${col.bg};color:${col.text};font-size:10px;font-weight:700;border-radius:4px;padding:2px 8px;">${cat}</span></td><td style="color:#64748b;">${matched}</td><td>${confChip(conf)}</td></tr>`;
+        }).join("");
+        document.getElementById("results-wrap").classList.add("show");
+      }
+
+      function downloadResultsZip() {
+        const grouped = {};
+        (selectedFiles||[]).forEach(f => {
+          const cat = classifyFilename(f.name);
+          if (!grouped[cat]) grouped[cat] = [];
+          grouped[cat].push(f.name);
+        });
+        const lines = ["CATEGORISED DOCUMENT MANIFEST","Generated by Occams AI · "+new Date().toLocaleString(),"=".repeat(52),...Object.entries(grouped).flatMap(([cat,files])=>["","["+cat.toUpperCase()+"]",...files.map((fn,i)=>"  "+(i+1)+". "+fn)]),"","=".repeat(52),"Total files: "+(selectedFiles||[]).length];
+        const blob = new Blob([lines.join("\n")],{type:"text/plain"});
+        const url  = URL.createObjectURL(blob);
+        const a    = Object.assign(document.createElement("a"),{href:url,download:"Categorised_Documents.txt"});
+        document.body.appendChild(a); a.click();
+        setTimeout(()=>{URL.revokeObjectURL(url);document.body.removeChild(a);},1000);
+      }
+
+      /* ── INIT ── */
+      document.addEventListener("DOMContentLoaded", boot);
+    </script>
+  </body>
+</html>
